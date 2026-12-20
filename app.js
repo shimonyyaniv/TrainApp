@@ -38,6 +38,9 @@ const MET = {
     markTip: 'Scrub to the first frame where you move and tap Set start, then to where you cross the finish and tap Set finish.',
     camMsg: 'Prop the phone on its side so you can see both marks.', goMsg: 'Explode!', readyMsg: 'Go to the start mark and get in your stance.',
     manualBtn: 'Use a stopwatch time instead',
+    /* estimates, standing start timed from first movement (light-gate studies start later, so their numbers read lower) */
+    bench: [['NBA', 1.05], ['G League', 1.10], ['NCAA D1', 1.15], ['High school varsity', 1.30]],
+    benchNote: 'Estimates for a 5 m burst timed from first movement, based on published sprint tests of pro, semi-pro and college players.',
   },
   'vertical': {
     title: 'Jump High', kick: 'Vertical jump', blurb: 'Get up higher and finish above the rim.',
@@ -48,6 +51,9 @@ const MET = {
     markTip: 'Scrub to the last frame where your toes touch the floor and tap Set take-off, then to the first frame they touch again and tap Set landing.',
     camMsg: 'Put the phone low, on its side, so it sees your feet clearly.', goMsg: 'Jump!', readyMsg: 'Stand on your spot, side-on to the phone.',
     manualBtn: 'Enter a measured height instead',
+    /* standing vertical (no step), stored in cm */
+    bench: [['NBA', 29.5 * 2.54], ['G League', 28 * 2.54], ['NCAA D1', 27 * 2.54], ['High school varsity', 22 * 2.54]],
+    benchNote: 'Standing vertical, no step. NBA is the Draft Combine median (2004–2023); the other levels are typical ranges.',
   },
 };
 const curSk = () => READY.includes(U.sk) ? U.sk : (READY.includes(S.skill) ? S.skill : 'first-step');
@@ -230,6 +236,29 @@ function heroStat() {
   return `<div class="stat"><div class="big">${m.fmt(best)}<small>${m.unit}</small></div><div class="meta">${meta}</div></div>`;
 }
 
+/* ---------- benchmarks: where he stands vs pro, college, high school ---------- */
+function nextLevel(v, sk = curSk()) {
+  const b = MET[sk].bench, above = b.filter(([, x]) => !isBetter(v, x, sk) && v !== x);
+  return above.length ? above[above.length - 1] : null;
+}
+function benchSection() {
+  const m = MX(), ts = testsOf(), best = ts.length ? bestOf(ts.map(val)) : null;
+  const rows = m.bench.map(([lv, x]) => ({ lv, x }));
+  if (best != null) rows.push({ lv: 'You', x: best, you: true });
+  rows.sort((a, b) => m.lower ? a.x - b.x : b.x - a.x);
+  const nx = best != null ? nextLevel(best) : null;
+  const top = best != null && !nx;
+  const head = best == null ? 'Take a test to see where you stand.'
+    : top ? 'You are at NBA level. Unreal.'
+    : `<b>${m.diff(Math.abs(nx[1] - best))}</b> to reach ${nx[0]}.`;
+  return `<section class="section pad"><h2>How you compare</h2>
+    <div class="bench">
+      <p class="bench-head">${head}</p>
+      ${rows.map(r => `<div class="brow${r.you ? ' you' : ''}"><span>${r.you ? esc(S.name) : r.lv}</span><b>${m.fmt(r.x)}${m.u}</b></div>`).join('')}
+      <p class="bench-note">${m.benchNote}</p>
+    </div></section>`;
+}
+
 function history() {
   const m = MX(), ts = testsOf();
   if (!ts.length) return '<div class="empty">Your measurements will show up here.</div>';
@@ -317,6 +346,7 @@ function renderHome() {
     </section>
     ${testsOf().length ? `<section class="section pad"><h2>Progress</h2>${chartBox()}</section>
     <section class="section pad"><h2>All measurements</h2>${history()}</section>` : ''}
+    ${benchSection()}
     ${badgesSection()}`;
   $('#app').innerHTML = `${header}${tab === 'training' ? training : results}
     <p class="foot pad">Saved on this phone only.</p>
@@ -840,6 +870,7 @@ function renderDone() {
       <div class="after" id="rv-after" hidden>
         ${m.sub(v) ? `<p class="subval">${m.sub(v)}</p>` : ''}
         <p class="line">${line}</p>
+        ${(() => { const nx = nextLevel(v, sk); return `<p class="nextlv">${nx ? `Next level: <b>${nx[0]}</b> at ${m.fmt(nx[1])}${m.u}` : 'NBA level!'}</p>`; })()}
         ${earned.length ? `<div class="newbadges"><span>Badge${earned.length > 1 ? 's' : ''} earned</span><div class="medals">${earned.map(x => medal(x)).join('')}</div></div>` : ''}
         <p class="muted">Added to your graph.</p>
         <button class="btn dark" data-act="m-home">See my graph</button>

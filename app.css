@@ -320,3 +320,15 @@ a.btn{text-decoration:none}
 .skilltabs button{min-height:44px;border-radius:12px;border:2px solid rgb(26 13 4/.25);background:transparent;color:var(--orange-ink);font-family:var(--f-head);font-weight:800;font-size:19px}
 .skilltabs [aria-selected=true]{background:var(--orange-ink);color:#fff;border-color:var(--orange-ink)}
 .done .subval{font-family:var(--f-head);font-weight:600;font-size:22px;margin-top:-6px}
+
+/* benchmarks */
+.bench{background:var(--card);border-radius:20px;padding:16px 16px 12px}
+.bench-head{margin:0 0 10px;font-size:15px}
+.bench-head b{color:var(--orange)}
+.brow{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:12px;font-size:15px}
+.brow + .brow{border-top:1px solid color-mix(in srgb,currentColor 10%,transparent)}
+.brow b{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800}
+.brow.you{background:var(--orange);color:var(--orange-ink);font-weight:700;border-top-color:transparent}
+.brow.you + .brow{border-top-color:transparent}
+.bench-note{margin:10px 2px 0;font-size:12px;opacity:.6;line-height:1.4}
+.nextlv{margin:4px 0 0;font-size:15px;opacity:.85}

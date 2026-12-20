@@ -26,6 +26,7 @@ A basketball training web app for one athlete, with two skills: **Burst exercise
 - **Motivation**: every measurement is revealed with a drumroll; a personal best gets a dark "New personal best!" screen,
   confetti and a fanfare. 25 badges (personal bests, time milestones under 1.30/1.20/1.10/1.00 s, jump gains of +2/+4 in and 20/24/28/32 in clubs, workouts done,
   perfect week, week streaks, drill levels) and a week streak on the Results tab.
+- **How you compare**: Results shows his best on a ladder against NBA, G League, NCAA D1 and high school varsity benchmarks, with the gap to the next level; each measurement shows the next level to reach.
 - **Levels**: each drill has 3 levels; it moves up after 3 completions or a "Too easy", down after "Too hard".
 
 ## Drill library (`drills.js`)
