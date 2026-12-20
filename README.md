@@ -24,7 +24,7 @@ Sources: NSCA *Developing Speed* (ed. Ian Jeffreys), NSCA *Developing Agility an
 NSCA Kinetic Select, and meta-analyses on plyometric and resisted-sprint training. Descriptions are our own words.
 
 ## Coming next
-1. Day-by-day drill program with an animated coach, per-set and session timers
+1. Animated coach for each drill
 2. Notifications and motivation
 3. Video analysis (parked)
 
