@@ -284,3 +284,27 @@ label.btn{cursor:pointer}
 .dp{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:14px;padding:0}
 .dp[aria-pressed=true]{border-color:var(--orange);background:var(--orange);color:var(--orange-ink)}
 a.btn{text-decoration:none}
+
+/* motivation */
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.done .after{display:grid;gap:10px;justify-items:center}
+.done .after[hidden]{display:none}
+.done.pb{background:var(--ink);color:var(--bg)}
+.done.pb .kick{color:var(--orange);font-size:28px;font-weight:800}
+.done.pb .big{color:var(--orange)}
+.done.pb .btn.dark{background:var(--orange);color:var(--orange-ink)}
+@media (prefers-reduced-motion:no-preference){#rv.pop{display:inline-block;animation:pop2 .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop2{from{transform:scale(.6)}}}
+.newbadges{display:grid;gap:8px;justify-items:center;width:100%;max-width:420px}
+.newbadges>span{font-weight:700}
+.newbadges .medal{background:rgb(255 255 255/.92);color:#1a0d04}
+.newbadges .medal span{color:#6b645d}
+.streaks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.streaks div{background:var(--card);border-radius:14px;padding:12px;font-size:14px;color:var(--mute)}
+.streaks b{display:block;font-family:var(--f-head);font-size:32px;line-height:1;color:var(--ink)}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:10px;width:100%}
+.medal{display:grid;justify-items:center;text-align:center;gap:2px;padding:12px 8px;border-radius:16px;background:var(--card)}
+.medal i{font-style:normal;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--orange-ink);font-family:var(--f-head);font-weight:800;font-size:18px;box-shadow:inset 0 0 0 4px rgb(0 0 0/.18),0 0 0 3px var(--card),0 0 0 5px var(--orange)}
+.medal b{font-family:var(--f-head);font-size:17px;line-height:1.1;margin-top:6px}
+.medal span{font-size:13px;color:var(--mute);line-height:1.25}
+.medal.off i{background:var(--line);color:var(--mute);box-shadow:inset 0 0 0 4px rgb(0 0 0/.06)}
+.medal.off b{color:var(--mute)}

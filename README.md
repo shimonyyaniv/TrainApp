@@ -19,6 +19,9 @@ A basketball training web app for one athlete, focused on the **first step**, th
 - **Schedule**: pick 2-5 training days a week and a time; the Training tab shows this week's plan with check marks
   and the next session. Reminders go into the phone's calendar (.ics with weekly repeat and alerts), so no server is needed.
 - **Re-test prompts**: a "Get your baseline" banner before the first test, and a "Re-test day" banner every 4 sessions.
+- **Motivation**: every measurement is revealed with a drumroll; a personal best gets a dark "New personal best!" screen,
+  confetti and a fanfare. 18 badges (personal bests, time milestones under 1.30/1.20/1.10/1.00 s, workouts done,
+  perfect week, week streaks, drill levels) and a week streak on the Results tab.
 - **Levels**: each drill has 3 levels; it moves up after 3 completions or a "Too easy", down after "Too hard".
 
 ## Drill library (`drills.js`)

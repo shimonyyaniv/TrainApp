@@ -1,7 +1,7 @@
 {
 /* ---------- storage (one player, on this phone) ---------- */
 const KEY = 'firststep.v1';
-const blank = () => ({ v: 1, name: '', skill: null, tests: [], workouts: [], levels: {}, equip: null, place: null, schedule: null });
+const blank = () => ({ v: 1, name: '', skill: null, tests: [], workouts: [], levels: {}, equip: null, place: null, schedule: null, badges: {} });
 let S = blank();
 try { const raw = localStorage.getItem(KEY); if (raw) S = { ...blank(), ...JSON.parse(raw) }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -217,6 +217,7 @@ function drawChart() {
 }
 
 function renderHome() {
+  checkBadges();
   const skill = SKILLS.find(s => s.id === S.skill) || SKILLS[0];
   const did = activeDays().has(todayKey());
   const tab = U.tab === 'results' ? 'results' : 'training';
@@ -250,7 +251,8 @@ function renderHome() {
       ${heroStat()}
     </section>
     ${S.tests.length ? `<section class="section pad"><h2>Progress</h2>${chartBox()}</section>
-    <section class="section pad"><h2>All measurements</h2>${history()}</section>` : ''}`;
+    <section class="section pad"><h2>All measurements</h2>${history()}</section>` : ''}
+    ${badgesSection()}`;
   $('#app').innerHTML = `${header}${tab === 'training' ? training : results}
     <p class="foot pad">Saved on this phone only.</p>
     <nav class="tabbar" aria-label="Main">
@@ -375,6 +377,102 @@ function schedAction(act, a) {
   else if (act === 's-save') { const t = $('#s-time')?.value || U.sdraft.time || '16:00';
     S.schedule = { days: U.sdraft.days, time: t, since: new Date().toISOString() }; save(); U.sdraft = null; U.view = 'sdone'; render(); scrollTo(0, 0); }
   else if (act === 's-clear') { S.schedule = null; save(); U.sdraft = null; U.view = null; render(); }
+}
+
+/* ---------- motivation: badges, week streak, reveal and celebration ---------- */
+const bestBefore = n => n > 0 ? Math.min(...S.tests.slice(0, n).map(t => t.seconds)) : null;
+const pbCount = () => S.tests.reduce((c, t, i) => c + (i > 0 && t.seconds < bestBefore(i) ? 1 : 0), 0);
+const bestTime = () => S.tests.length ? Math.min(...S.tests.map(t => t.seconds)) : null;
+const maxLevel = () => Math.max(1, ...Object.values(S.levels || {}).map(l => l.level || 1));
+
+/* weeks in a row with at least the planned number of sessions (2 if no schedule) */
+function weekStreak() {
+  const need = S.schedule?.days?.length || 2, now = new Date();
+  const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return dayKey(x); };
+  const perWeek = {};
+  [...new Set(S.workouts.map(w => dayKey(new Date(w.at))))].forEach(k => { const [y, m, d] = k.split('-').map(Number); const wk = monday(new Date(y, m - 1, d)); perWeek[wk] = (perWeek[wk] || 0) + 1; });
+  let n = 0; const w = new Date(now);
+  if ((perWeek[monday(w)] || 0) < need) w.setDate(w.getDate() - 7); // this week still in progress
+  while ((perWeek[monday(w)] || 0) >= need) { n++; w.setDate(w.getDate() - 7); }
+  return n;
+}
+function perfectWeek() {
+  const sc = S.schedule; if (!sc?.days?.length) return false;
+  const done = new Set(S.workouts.map(w => dayKey(new Date(w.at)))), now = new Date();
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  return WEEK.every((wd, i) => !sc.days.includes(wd) || done.has(dayKey(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i))));
+}
+
+const BADGES = [
+  { id: 'baseline', mark: '1st', name: 'Baseline set', hint: 'Do your first measurement', test: () => S.tests.length >= 1 },
+  { id: 'pb1', mark: 'PB', name: 'New best', hint: 'Beat your best time', test: () => pbCount() >= 1 },
+  { id: 'pb3', mark: 'PB×3', name: 'Hat trick', hint: 'Set 3 personal bests', test: () => pbCount() >= 3 },
+  { id: 'tenth', mark: '−0.1', name: 'Tenth faster', hint: '0.10 s faster than your baseline', test: () => S.tests.length > 1 && S.tests[0].seconds - bestTime() >= 0.1 },
+  { id: 'quarter', mark: '−0.25', name: 'Quarter second', hint: '0.25 s faster than your baseline', test: () => S.tests.length > 1 && S.tests[0].seconds - bestTime() >= 0.25 },
+  ...[1.3, 1.2, 1.1, 1.0].map(t => ({ id: 'sub' + t, mark: '<' + t.toFixed(1), name: `Under ${t.toFixed(2)}`, hint: `Run 5 m under ${t.toFixed(2)} s`, test: () => bestTime() != null && bestTime() < t })),
+  { id: 's1', mark: '1', name: 'First workout', hint: 'Finish a workout', test: () => S.workouts.length >= 1 },
+  { id: 's10', mark: '10', name: '10 workouts', hint: 'Finish 10 workouts', test: () => S.workouts.length >= 10 },
+  { id: 's25', mark: '25', name: '25 workouts', hint: 'Finish 25 workouts', test: () => S.workouts.length >= 25 },
+  { id: 's50', mark: '50', name: '50 workouts', hint: 'Finish 50 workouts', test: () => S.workouts.length >= 50 },
+  { id: 'perfect', mark: '7/7', name: 'Perfect week', hint: 'Train on every planned day of a week', test: perfectWeek },
+  { id: 'w3', mark: '3W', name: 'On a roll', hint: '3 weeks in a row on plan', test: () => weekStreak() >= 3 },
+  { id: 'w8', mark: '8W', name: 'Unstoppable', hint: '8 weeks in a row on plan', test: () => weekStreak() >= 8 },
+  { id: 'lv2', mark: 'L2', name: 'Level up', hint: 'Get any drill to level 2', test: () => maxLevel() >= 2 },
+  { id: 'lv3', mark: 'L3', name: 'Maxed out', hint: 'Get any drill to level 3', test: () => maxLevel() >= 3 },
+];
+
+/* award new badges; returns the ones just earned */
+function checkBadges() {
+  S.badges = S.badges || {};
+  const fresh = BADGES.filter(b => !S.badges[b.id] && b.test());
+  fresh.forEach(b => { S.badges[b.id] = new Date().toISOString(); });
+  if (fresh.length) save();
+  return fresh;
+}
+const medal = (b, on = true) => `<div class="medal${on ? '' : ' off'}"><i>${b.mark}</i><b>${b.name}</b><span>${on ? fmtDate(S.badges[b.id]) : b.hint}</span></div>`;
+
+function badgesSection() {
+  S.badges = S.badges || {};
+  const got = BADGES.filter(b => S.badges[b.id]).length, ws = weekStreak();
+  return `<section class="section pad"><h2>Badges</h2>
+    <div class="streaks"><div><b>${ws}</b>week streak</div><div><b>${S.workouts.length}</b>workouts</div><div><b>${got}/${BADGES.length}</b>badges</div></div>
+    <div class="medals">${BADGES.map(b => medal(b, !!S.badges[b.id])).join('')}</div></section>`;
+}
+
+/* sounds */
+function fanfare() { [[523, 0], [659, 140], [784, 280], [1047, 440]].forEach(([f, t]) => setTimeout(() => beep(f, t === 440 ? 700 : 160), t)); }
+
+/* confetti on a canvas over the screen */
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'); c.className = 'confetti'; document.body.appendChild(c);
+  const ctx = c.getContext('2d'), dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+  const cols = ['#1a0d04', '#ffffff', '#ffd23f', '#f26a1b', '#2b59ff'];
+  const ps = Array.from({ length: 140 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 12 - 4,
+    s: 6 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[Math.floor(Math.random() * cols.length)] }));
+  const t0 = performance.now();
+  const step = now => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ps.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
+    if (now - t0 < 3500) requestAnimationFrame(step); else c.remove();
+  };
+  requestAnimationFrame(step);
+}
+
+/* drumroll reveal of a time, then onDone() */
+function revealTime(el, seconds, onDone) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmtSec(seconds); return onDone(); }
+  const t0 = performance.now(), dur = 1800; let lastTick = 0;
+  const step = now => {
+    const k = (now - t0) / dur;
+    if (k >= 1) { el.textContent = fmtSec(seconds); el.classList.add('pop'); beep(1200, 160); return onDone(); }
+    const gap = 40 + 220 * k * k;                     // ticks slow down like a drumroll ending
+    if (now - lastTick > gap) { lastTick = now; el.textContent = (seconds + (Math.random() - .5) * 0.8 * (1 - k)).toFixed(2); beep(300 + 500 * k, 30); }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 /* ---------- sheets ---------- */
@@ -611,25 +709,39 @@ function markAction(act, a) {
 }
 
 function saveTest(seconds, method) {
-  const prev = S.tests[S.tests.length - 1];
-  S.tests.push({ id: Date.now().toString(36), at: new Date().toISOString(), seconds: Math.round(seconds * 1000) / 1000, method });
+  const prev = S.tests[S.tests.length - 1], prevBest = bestBefore(S.tests.length);
+  seconds = Math.round(seconds * 1000) / 1000;
+  S.tests.push({ id: Date.now().toString(36), at: new Date().toISOString(), seconds, method });
   save();
-  M.result = { seconds, prev: prev?.seconds ?? null, n: S.tests.length };
+  M.result = { seconds, prev: prev?.seconds ?? null, prevBest, n: S.tests.length, badges: checkBadges().map(b => b.id) };
   U.sel = S.tests.length - 1;
 }
 
 function renderDone() {
   if (!M.result) { U.view = 'measure'; return render(); }
-  const { seconds, prev, n } = M.result, d = prev == null ? null : prev - seconds;
+  const { seconds, prev, prevBest, n, badges = [] } = M.result, d = prev == null ? null : prev - seconds;
+  const pb = prevBest != null && seconds < prevBest - 0.0005;
   const line = d == null ? 'This is your baseline. Beat it next time.'
+    : pb ? `${fmtSec(prevBest - seconds)}s faster than your best.`
     : d > 0.004 ? `${fmtSec(d)}s faster than last time.` : d < -0.004 ? `${fmtSec(-d)}s slower than last time. Keep at it.` : 'Same as last time.';
-  $('#app').innerHTML = `<section class="done pad">
-      <span class="kick">Measurement #${n}</span>
-      <div class="big">${fmtSec(seconds)}<small>sec</small></div>
-      <p class="line">${line}</p>
-      <p class="muted">Added to your graph.</p>
-      <button class="btn dark" data-act="m-home">See my graph</button>
+  const earned = BADGES.filter(x => badges.includes(x.id));
+  $('#app').innerHTML = `<section class="done pad" id="reveal">
+      <span class="kick" id="rv-kick">Measurement #${n} · your time…</span>
+      <div class="big"><span id="rv">--</span><small>sec</small></div>
+      <div class="after" id="rv-after" hidden>
+        <p class="line">${line}</p>
+        ${earned.length ? `<div class="newbadges"><span>Badge${earned.length > 1 ? 's' : ''} earned</span><div class="medals">${earned.map(x => medal(x)).join('')}</div></div>` : ''}
+        <p class="muted">Added to your graph.</p>
+        <button class="btn dark" data-act="m-home">See my graph</button>
+      </div>
     </section>`;
+  revealTime($('#rv'), seconds, () => {
+    const after = $('#rv-after'); if (!after) return;
+    after.hidden = false;
+    $('#rv-kick').textContent = pb ? 'New personal best!' : `Measurement #${n}`;
+    if (pb) { $('#reveal').classList.add('pb'); confetti(); fanfare(); }
+    else if (earned.length) { confetti(); fanfare(); }
+  });
 }
 
 function stopwatchSheet() {
@@ -644,7 +756,7 @@ function stopwatchSheet() {
     const inp = el.querySelector('#secs'), b = el.querySelector('#b-save');
     const val = () => { const n = parseFloat(inp.value.replace(',', '.')); return n > 0 && n < 10 ? n : null; };
     inp.addEventListener('input', () => { b.disabled = !val(); });
-    const ok = e => { e?.preventDefault(); const n = val(); if (!n) return; saveTest(n, 'stopwatch'); closeSheet(); U.view = 'done'; render(); };
+    const ok = e => { e?.preventDefault(); const n = val(); if (!n) return; beep(1, 1); saveTest(n, 'stopwatch'); closeSheet(); U.view = 'done'; render(); };
     el.querySelector('#f-time').addEventListener('submit', ok);
     b.addEventListener('click', ok);
   });
@@ -661,7 +773,7 @@ function measureAction(act, a) {
   else if (act === 'm-rec') { U.view = 'rec'; render(); }
   else if (act === 'm-rec-go') recGo();
   else if (act === 'm-rec-cancel') { U.view = 'rec'; render(); }
-  else if (act === 'm-save') { const t = markTime(); if (!t) return; saveTest(t, 'video'); U.view = 'done'; render(); scrollTo(0, 0); }
+  else if (act === 'm-save') { const t = markTime(); if (!t) return; beep(1, 1); saveTest(t, 'video'); U.view = 'done'; render(); scrollTo(0, 0); }
   else markAction(act, a);
 }
 
@@ -840,7 +952,7 @@ function finishSession(partial) {
     S.workouts.push({ at: new Date().toISOString(), place: U.place || null, equip: U.equip || [], drills: P.results, complete: !partial });
     save();
   }
-  U.summary = { done: done.length, total: P.results.length, ups, partial: !!partial };
+  U.summary = { done: done.length, total: P.results.length, ups, partial: !!partial, badges: done.length ? checkBadges().map(b => b.id) : [] };
   U.plan = null; U.view = 'wdone'; render(); scrollTo(0, 0);
 }
 
@@ -851,9 +963,11 @@ function renderWDone() {
     <div class="big">${s.done}<small>/ ${s.total}</small></div>
     <p class="line">${s.done ? 'drills done. Nice work.' : 'No drills finished this time.'}</p>
     ${s.ups.length ? `<p>Level up: ${s.ups.map(id => esc(drillById(id).name)).join(', ')}</p>` : ''}
+    ${(s.badges || []).length ? `<div class="newbadges"><span>Badge${s.badges.length > 1 ? 's' : ''} earned</span><div class="medals">${BADGES.filter(x => s.badges.includes(x.id)).map(x => medal(x)).join('')}</div></div>` : ''}
     <p class="muted">${S.workouts.length} session${S.workouts.length === 1 ? '' : 's'} so far. Next time you get different drills.</p>
     <button class="btn dark" data-act="back">Done</button>
   </section>`;
+  if ((s.badges || []).length && !s.celebrated) { s.celebrated = true; confetti(); fanfare(); }
 }
 
 function trainAction(act, a) {
