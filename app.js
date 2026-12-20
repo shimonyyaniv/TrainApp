@@ -1,7 +1,7 @@
 {
 /* ---------- storage (one player, on this phone) ---------- */
 const KEY = 'firststep.v1';
-const blank = () => ({ v: 1, name: '', skill: null, tests: [], workouts: [], levels: {}, equip: null, place: null });
+const blank = () => ({ v: 1, name: '', skill: null, tests: [], workouts: [], levels: {}, equip: null, place: null, schedule: null });
 let S = blank();
 try { const raw = localStorage.getItem(KEY); if (raw) S = { ...blank(), ...JSON.parse(raw) }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -33,6 +33,7 @@ const ICONS = {
   stopwatch: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="23" r="13"/><path d="M20 23l5-6M16 4h8M20 4v6M31 10l3-3"/></svg>',
   program: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="30" height="27" rx="5"/><path d="M5 16h30M13 4v7M27 4v7M14 26l4 4 8-8"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
   training: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v6M7 8v12M21 8v12M25 11v6M7 14h14"/></svg>',
   trophy: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h12v7a6 6 0 0 1-12 0V4zM8 7H4v2a4 4 0 0 0 4 4M20 7h4v2a4 4 0 0 1-4 4M14 17v4M9 24h10M11 21h6"/></svg>',
@@ -239,7 +240,8 @@ function renderHome() {
           </div>
         </div>
       </article>
-    </section>`;
+    </section>
+    <section class="section pad stack">${retestBanner()}${weekStrip()}</section>`;
   const results = `
     <section class="hero pad">
       ${TROPHY}
@@ -256,6 +258,123 @@ function renderHome() {
       <button data-act="tab" data-tab="results" aria-current="${tab === 'results' ? 'page' : 'false'}">${ICONS.trophy}<span>Results</span></button>
     </nav>`;
   drawChart();
+}
+
+/* ---------- weekly schedule, re-test prompts, calendar reminders ---------- */
+const RETEST_EVERY = 4;                          // prompt a burst re-test every 4 sessions
+const WEEK = [1, 2, 3, 4, 5, 6, 0];              // Monday first
+const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const DAY_LETTER = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const SUGGEST = { 2: [2, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 4, 5] };
+const fmtTime = t => { const [h, m] = t.split(':').map(Number); return new Date(2000, 0, 1, h, m).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); };
+const workoutDays = () => new Set(S.workouts.map(w => dayKey(new Date(w.at))));
+
+function nextSession() {
+  const sc = S.schedule; if (!sc?.days?.length) return null;
+  const done = workoutDays(), d = new Date();
+  for (let i = 0; i < 14; i++) {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+    if (sc.days.includes(x.getDay()) && !(i === 0 && done.has(dayKey(x)))) return x;
+  }
+  return null;
+}
+
+function sessionsSinceTest() {
+  if (!S.tests.length) return null;
+  const last = new Date(S.tests[S.tests.length - 1].at);
+  return S.workouts.filter(w => new Date(w.at) > last).length;
+}
+
+function retestBanner() {
+  const n = sessionsSinceTest();
+  if (n === null) return `<div class="banner"><div><b>Get your baseline</b><span>Measure your burst before your first workout.</span></div><button class="btn dark" data-act="measure">Measure</button></div>`;
+  if (n >= RETEST_EVERY) return `<div class="banner"><div><b>Re-test day</b><span>${n} sessions since your last burst test. See how much faster you are.</span></div><button class="btn dark" data-act="measure">Measure</button></div>`;
+  return '';
+}
+
+function weekStrip() {
+  const sc = S.schedule;
+  if (!sc?.days?.length) return `<button class="setsched" data-act="s-open"><b>Set your training days</b><span>Pick how many days a week and get reminders.</span></button>`;
+  const now = new Date(), tk = todayKey(), done = workoutDays();
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const cells = WEEK.map((wd, i) => {
+    const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i), k = dayKey(d);
+    const plan = sc.days.includes(wd), did = done.has(k), past = k < tk;
+    const cls = ['wd', plan && 'plan', did && 'did', k === tk && 'today', past && plan && !did && 'miss'].filter(Boolean).join(' ');
+    return `<div class="${cls}" aria-label="${DAY_SHORT[wd]}${plan ? ', training day' : ''}${did ? ', done' : ''}"><span>${DAY_LETTER[wd]}</span><i>${did ? ICONS.check : ''}</i></div>`;
+  }).join('');
+  const nx = nextSession(), todayPlan = sc.days.includes(now.getDay()), todayDone = done.has(tk);
+  const line = todayDone ? 'Done for today. Nice work.'
+    : todayPlan ? `Today is a training day · ${fmtTime(sc.time)}`
+    : nx ? `Rest day. Next session ${DAY_SHORT[nx.getDay()]} ${fmtTime(sc.time)}` : '';
+  const weekDone = WEEK.filter((wd, i) => { const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i); return done.has(dayKey(d)); }).length;
+  return `<div class="week">
+    <div class="week-head"><h3>This week</h3><span>${weekDone} of ${sc.days.length} done</span><button class="linkbtn" data-act="s-open">Edit</button></div>
+    <div class="wds">${cells}</div>
+    <p class="week-line">${line}</p>
+  </div>`;
+}
+
+function renderSched() {
+  const sc = U.sdraft || (S.schedule ? { ...S.schedule, days: [...S.schedule.days] } : { days: [...SUGGEST[3]], time: '16:00' });
+  U.sdraft = sc;
+  const n = sc.days.length;
+  $('#app').innerHTML = bar('Training schedule') + `
+    <section class="pad guide">
+      <h2>How many days a week?</h2>
+      <div class="chips">${[2, 3, 4, 5].map(k => `<button class="chip" data-act="s-count" data-n="${k}" aria-pressed="${n === k}">${k} days</button>`).join('')}</div>
+      <h2>Which days?</h2>
+      <div class="daypick">${WEEK.map(wd => `<button class="dp" data-act="s-day" data-d="${wd}" aria-pressed="${sc.days.includes(wd)}" aria-label="${DAY_SHORT[wd]}">${DAY_SHORT[wd]}</button>`).join('')}</div>
+      <p class="muted small">Leave a rest day between sessions when you can. Your legs get faster while they recover.</p>
+      <div class="field"><label for="s-time">What time?</label><input type="time" id="s-time" value="${esc(sc.time)}"></div>
+      <p class="muted small">Every ${RETEST_EVERY} sessions the app asks you to re-test your burst, so your graph keeps growing.</p>
+      <button class="btn" data-act="s-save" ${n ? '' : 'disabled'}>Save schedule</button>
+      ${S.schedule ? '<button class="btn ghost" data-act="s-clear">Remove schedule</button>' : ''}
+    </section>`;
+  $('#s-time').addEventListener('input', e => { U.sdraft.time = e.target.value || '16:00'; });
+}
+
+function renderSchedDone() {
+  const sc = S.schedule; if (!sc) { U.view = null; return render(); }
+  const days = [...sc.days].sort((a, b) => WEEK.indexOf(a) - WEEK.indexOf(b)).map(d => DAY_SHORT[d]).join(', ');
+  $('#app').innerHTML = bar('Reminders', 's-open') + `
+    <section class="pad guide">
+      <h2>You're set: ${days} at ${fmtTime(sc.time)}</h2>
+      <p class="muted">Add your training days to your phone's calendar. You get an alert 15 minutes before and at the start of each session.</p>
+      <a class="btn" id="ics" download="first-step-training.ics">Add reminders to my calendar</a>
+      <p class="muted small">On iPhone, tap the button, then Add All. If you change your days later, delete the old events and add them again.</p>
+      <button class="btn ghost" data-act="back">Done</button>
+    </section>`;
+  const url = URL.createObjectURL(new Blob([icsFor(sc)], { type: 'text/calendar' }));
+  $('#ics').href = url;
+}
+
+function icsFor(sc) {
+  const BY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+  const [h, m] = sc.time.split(':').map(Number);
+  const first = nextSession() || new Date();
+  const start = new Date(first.getFullYear(), first.getMonth(), first.getDate(), h, m);
+  const end = new Date(start.getTime() + 30 * 60000);
+  const f = d => `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const link = location.href.split('#')[0];
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//First Step//Training//EN', 'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT', `UID:first-step-${Date.now()}@trainapp`, `DTSTAMP:${stamp}`,
+    `DTSTART:${f(start)}`, `DTEND:${f(end)}`,
+    `RRULE:FREQ=WEEKLY;BYDAY=${sc.days.map(d => BY[d]).join(',')}`,
+    'SUMMARY:First Step workout', `DESCRIPTION:Time to train. Open the app: ${link}`, `URL:${link}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:First Step workout in 15 minutes', 'TRIGGER:-PT15M', 'END:VALARM',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:First Step workout: time to train', 'TRIGGER:PT0M', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+
+function schedAction(act, a) {
+  if (act === 's-open') { U.sdraft = null; U.view = 'sched'; render(); scrollTo(0, 0); }
+  else if (act === 's-count') { U.sdraft.days = [...SUGGEST[+a.dataset.n]]; render(); }
+  else if (act === 's-day') { const d = +a.dataset.d, ds = U.sdraft.days; U.sdraft.days = ds.includes(d) ? ds.filter(x => x !== d) : [...ds, d]; render(); }
+  else if (act === 's-save') { const t = $('#s-time')?.value || U.sdraft.time || '16:00';
+    S.schedule = { days: U.sdraft.days, time: t, since: new Date().toISOString() }; save(); U.sdraft = null; U.view = 'sdone'; render(); scrollTo(0, 0); }
+  else if (act === 's-clear') { S.schedule = null; save(); U.sdraft = null; U.view = null; render(); }
 }
 
 /* ---------- sheets ---------- */
@@ -532,7 +651,7 @@ function stopwatchSheet() {
 }
 
 const VIEWS = { measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone,
-  equip: renderEquip, plan: renderPlan, play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
+  equip: renderEquip, sched: renderSched, sdone: renderSchedDone, plan: renderPlan, play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
 
 function measureAction(act, a) {
   if (act === 'm-start') { U.view = 'guide'; render(); scrollTo(0, 0); }
@@ -766,12 +885,14 @@ function settingsSheet() {
     <form id="f-rename" class="field" autocomplete="off"><label for="rename">Your name</label>
       <input id="rename" maxlength="30" value="${esc(S.name)}"></form>
     <button class="btn" id="b-rename">Save name</button>
+    <button class="btn ghost" id="b-sched">Training schedule</button>
     <button class="btn ghost" id="b-reset">Start over</button>
     <button class="btn ghost" data-close>Close</button>`, el => {
     const r = el.querySelector('#rename');
     const go = e => { e?.preventDefault(); const n = r.value.trim(); if (n) { S.name = n; save(); } closeSheet(); render(); };
     el.querySelector('#f-rename').addEventListener('submit', go);
     el.querySelector('#b-rename').addEventListener('click', go);
+    el.querySelector('#b-sched').addEventListener('click', () => { closeSheet(); schedAction('s-open'); });
     el.querySelector('#b-reset').addEventListener('click', () => {
       sheet(`<h2>Start over?</h2><p>This deletes your name, skill choice and every saved time on this phone.</p>
         <button class="btn" id="b-yes">Yes, delete everything</button><button class="btn ghost" data-close>Keep my data</button>`, el2 => {
@@ -790,6 +911,7 @@ $('#app').addEventListener('click', e => {
   else if (act === 'sel') { U.sel = +a.dataset.i; render(); }
   else if (act.startsWith('m-')) measureAction(act, a);
   else if (act.startsWith('t-')) trainAction(act, a);
+  else if (act.startsWith('s-')) schedAction(act, a);
   else if (act === 'settings') settingsSheet();
   else if (act === 'tab') { U.tab = a.dataset.tab; render(); scrollTo(0, 0); }
 });

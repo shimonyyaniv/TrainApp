@@ -16,6 +16,9 @@ A basketball training web app for one athlete, focused on the **first step**, th
   different categories, only drills his equipment allows, preferring the drills he hasn't done for longest.
   The player runs each drill with a get-ready countdown, work/rest timers with beeps, set dots, and audio/visual
   cues for reaction drills. After each drill: Too hard / Just right / Too easy. Every session is remembered.
+- **Schedule**: pick 2-5 training days a week and a time; the Training tab shows this week's plan with check marks
+  and the next session. Reminders go into the phone's calendar (.ics with weekly repeat and alerts), so no server is needed.
+- **Re-test prompts**: a "Get your baseline" banner before the first test, and a "Re-test day" banner every 4 sessions.
 - **Levels**: each drill has 3 levels; it moves up after 3 completions or a "Too easy", down after "Too hard".
 
 ## Drill library (`drills.js`)
