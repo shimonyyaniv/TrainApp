@@ -7,7 +7,7 @@ try { const raw = localStorage.getItem(KEY); if (raw) S = { ...blank(), ...JSON.
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 /* ui-only state (kept across hot reloads) */
-let U = { step: 0, draft: '', month: null, tab: 'training' };
+let U = { step: 0, draft: 'Etai', month: null, tab: 'training' };
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -58,6 +58,22 @@ const ATHLETE = `<svg class="athlete" viewBox="0 0 220 240" aria-hidden="true">
     <circle cx="186" cy="132" r="17" fill="#fff"/>
     <path d="M169 132h34M186 115v34M174 120c7 7 7 17 0 24M198 120c-7 7-7 17 0 24" fill="none" stroke="#1a0d04" stroke-width="2.5"/>
   </g>
+</svg>`;
+
+/* sprinter in the "set" position: hands down, hips up, about to explode */
+const SPRINT = `<svg viewBox="0 0 320 200" aria-hidden="true">
+  <rect width="320" height="200" fill="#f26a1b"/>
+  <g stroke="#1a0d04" stroke-opacity=".18" stroke-width="5"><path d="M0 172h320M250 172v28M262 172v28"/></g>
+  <g stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"><path d="M14 92h34M6 116h30M18 140h26"/></g>
+  <ellipse cx="160" cy="176" rx="96" ry="6" fill="#000" opacity=".16"/>
+  <g fill="none" stroke="#1a0d04" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 92l50 40-12 38" stroke-width="20"/>
+    <path d="M128 92l-34 28-30 46 -14 4" stroke-width="20"/>
+    <path d="M128 92l70 -12" stroke-width="30"/>
+    <path d="M196 84l12 46 2 40" stroke-width="13"/>
+    <path d="M188 86l-2 46 -6 38" stroke-width="13"/>
+  </g>
+  <circle cx="222" cy="98" r="15" fill="#1a0d04"/>
 </svg>`;
 
 const TROPHY = `<svg class="athlete" viewBox="0 0 220 240" aria-hidden="true">
@@ -199,22 +215,26 @@ function renderHome() {
   const skill = SKILLS.find(s => s.id === S.skill) || SKILLS[0];
   const did = activeDays().has(todayKey());
   const tab = U.tab === 'results' ? 'results' : 'training';
-  const header = `<header class="top pad"><span class="hi">Hey, ${esc(S.name)}</span>
+  const header = `<header class="top pad"><span class="hi">${tab === 'training' ? 'First Step' : 'Hey, ' + esc(S.name)}</span>
       <button class="iconbtn" data-act="settings" aria-label="Settings">${ICONS.gear}</button></header>`;
   const training = `
-    <section class="hero pad">
-      ${ATHLETE}
-      <div class="skillname">${did ? 'Nice work today' : 'Today'}</div>
-      <h1>${skill.name}</h1>
-      <p class="sub">Explode past your defender.</p>
-      <button class="btn dark cta" data-act="${S.tests.length ? 'program' : 'measure'}">${S.tests.length ? 'Start workout' : 'Start: baseline test'}</button>
+    <section class="welcome pad">
+      <h1>Hey, ${esc(S.name)}</h1>
+      <p class="sub">${did ? 'Nice work today. Keep it rolling.' : 'Ready to train?'}</p>
     </section>
-    <section class="section pad">
-      <h2>Train</h2>
-      <div class="tiles">
-        <button class="tile primary" data-act="measure">${ICONS.stopwatch}<b>Measure</b><span>Time your first step</span></button>
-        <button class="tile" data-act="program"><span class="soon">Soon</span>${ICONS.program}<b>Workout</b><span>Day-by-day drill program</span></button>
-      </div>
+    <section class="pad">
+      <article class="excard">
+        <div class="exart">${SPRINT}</div>
+        <div class="exbody">
+          <span class="exkick">${skill.name} · 3-yard burst</span>
+          <h2>Burst exercise</h2>
+          <p>Explode out of your stance and beat your defender.</p>
+          <div class="exbtns">
+            <button class="btn" data-act="${S.tests.length ? 'program' : 'measure'}">${S.tests.length ? 'Start' : 'Start: baseline test'}</button>
+            <button class="btn ghost" data-act="measure">${ICONS.stopwatch}Measure</button>
+          </div>
+        </div>
+      </article>
     </section>
     <section class="section pad"><h2>This month</h2>${calendar()}</section>`;
   const results = `
@@ -285,7 +305,7 @@ function settingsSheet() {
     el.querySelector('#b-reset').addEventListener('click', () => {
       sheet(`<h2>Start over?</h2><p>This deletes your name, skill choice and every saved time on this phone.</p>
         <button class="btn" id="b-yes">Yes, delete everything</button><button class="btn ghost" data-close>Keep my data</button>`, el2 => {
-        el2.querySelector('#b-yes').addEventListener('click', () => { S = blank(); save(); U = { step: 0, draft: '', month: null, tab: 'training' }; closeSheet(); render(); });
+        el2.querySelector('#b-yes').addEventListener('click', () => { S = blank(); save(); U = { step: 0, draft: 'Etai', month: null, tab: 'training' }; closeSheet(); render(); });
       });
     });
   });
