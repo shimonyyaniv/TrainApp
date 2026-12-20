@@ -1,6 +1,6 @@
 # Train App: First Step
 
-A basketball training web app for one athlete, focused on the **first step**, the explosive burst past a defender.
+A basketball training web app for one athlete, with two skills: **Burst exercise** (the first step, the explosive burst past a defender) and **Jump High** (vertical jump height).
 
 ## What it does (v0.1)
 - Onboarding: enter a name, pick a skill (First step for now; more skills coming)
@@ -9,6 +9,10 @@ A basketball training web app for one athlete, focused on the **first step**, th
 - **Measurement** (Measure on the Burst exercise card): setup guide (5 m marks, phone 4-5 m away on its side),
   record in-app after a 10-second countdown with beeps (or pick a Slo-Mo video), scrub to the first-movement and finish frames, save. Each measurement adds a point
   to the graph (x = measurement #1, #2, #3...); the list below shows each one's date. Stopwatch entry as a fallback.
+- **Jump High** card: its own drill program (plyometrics, jump technique, leg strength) and its own measurement.
+  Film a max jump from the side, mark the take-off and landing frames, and the app works out the height from
+  the time in the air (h = g·t²/8). Shown in inches with cm underneath; higher is better. A measured height can
+  also be typed in. The Results tab switches between the two skills, each with its own graph and history.
 - Data is saved on the phone only (localStorage); no sign-up
 
 - **Workout** (Start workout): asks where he trains (Home / Outside / Court / Gym) and what equipment he has,
@@ -20,12 +24,12 @@ A basketball training web app for one athlete, focused on the **first step**, th
   and the next session. Reminders go into the phone's calendar (.ics with weekly repeat and alerts), so no server is needed.
 - **Re-test prompts**: a "Get your baseline" banner before the first test, and a "Re-test day" banner every 4 sessions.
 - **Motivation**: every measurement is revealed with a drumroll; a personal best gets a dark "New personal best!" screen,
-  confetti and a fanfare. 18 badges (personal bests, time milestones under 1.30/1.20/1.10/1.00 s, workouts done,
+  confetti and a fanfare. 25 badges (personal bests, time milestones under 1.30/1.20/1.10/1.00 s, jump gains of +2/+4 in and 20/24/28/32 in clubs, workouts done,
   perfect week, week streaks, drill levels) and a week streak on the Results tab.
 - **Levels**: each drill has 3 levels; it moves up after 3 completions or a "Too easy", down after "Too hard".
 
 ## Drill library (`drills.js`)
-33 drills (17 main drills need no equipment). Each drill has: category, what it trains, goals, equipment, how-to steps, 3 levels (sets, work, rest) and a source.
+44 drills, 22 of them for Jump High. Each drill has: category, what it trains, goals, equipment, how-to steps, 3 levels (sets, work, rest) and a source.
 Sources: NSCA *Developing Speed* (ed. Ian Jeffreys), NSCA *Developing Agility and Quickness* 2nd ed. (ed. Jay Dawes),
 NSCA Kinetic Select, and meta-analyses on plyometric and resisted-sprint training. Descriptions are our own words.
 

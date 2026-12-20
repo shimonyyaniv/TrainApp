@@ -21,9 +21,44 @@ const fmtDate = iso => new Date(iso).toLocaleDateString(undefined, { month: 'sho
 const SKILLS = [
   { id: 'first-step', name: 'First step', desc: 'Explode past your defender', ready: true, icon: 'burst' },
   { id: 'handles', name: 'Ball handling', desc: 'Tight, fast handles under pressure', icon: 'ball' },
-  { id: 'vertical', name: 'Vertical jump', desc: 'Get up higher, faster', icon: 'jump' },
+  { id: 'vertical', name: 'Jump High', desc: 'Get up higher, faster', ready: true, icon: 'jump' },
   { id: 'defense', name: 'Defensive slides', desc: 'Stay in front of anyone', icon: 'slide' },
 ];
+
+/* ---------- per-skill measurement ---------- */
+const READY = ['first-step', 'vertical'];
+const cmToIn = cm => cm / 2.54;
+const MET = {
+  'first-step': {
+    title: 'Burst exercise', kick: '5 m burst', blurb: 'Explode out of your stance and beat your defender.',
+    lower: true, fmt: v => v.toFixed(2), unit: 'sec', u: 's', sub: () => '', disp: v => v, axisDp: 2,
+    note: 'Seconds · lower is faster', best: 'Your best burst', none: 'No time yet', better: 'faster', worse: 'slower',
+    diff: d => `${d.toFixed(2)}s`, measureTitle: 'Burst measurement', filmTitle: 'Film your burst', markTitle: 'Mark your burst',
+    marks: ['1 · First movement', '2 · Crosses finish'], setLbl: ['Set start', 'Set finish'], result: 'Your time',
+    markTip: 'Scrub to the first frame where you move and tap Set start, then to where you cross the finish and tap Set finish.',
+    camMsg: 'Prop the phone on its side so you can see both marks.', goMsg: 'Explode!', readyMsg: 'Go to the start mark and get in your stance.',
+    manualBtn: 'Use a stopwatch time instead',
+  },
+  'vertical': {
+    title: 'Jump High', kick: 'Vertical jump', blurb: 'Get up higher and finish above the rim.',
+    lower: false, fmt: cm => cmToIn(cm).toFixed(1), unit: 'in', u: ' in', sub: cm => `${Math.round(cm)} cm`, disp: cmToIn, axisDp: 1,
+    note: 'Inches · higher is better', best: 'Your best jump', none: 'No jump yet', better: 'higher', worse: 'lower',
+    diff: d => `${cmToIn(d).toFixed(1)} in`, measureTitle: 'Jump measurement', filmTitle: 'Film your jump', markTitle: 'Mark your jump',
+    marks: ['1 · Take-off', '2 · Landing'], setLbl: ['Set take-off', 'Set landing'], result: 'Your jump',
+    markTip: 'Scrub to the last frame where your toes touch the floor and tap Set take-off, then to the first frame they touch again and tap Set landing.',
+    camMsg: 'Put the phone low, on its side, so it sees your feet clearly.', goMsg: 'Jump!', readyMsg: 'Stand on your spot, side-on to the phone.',
+    manualBtn: 'Enter a measured height instead',
+  },
+};
+const curSk = () => READY.includes(U.sk) ? U.sk : (READY.includes(S.skill) ? S.skill : 'first-step');
+const MX = (sk = curSk()) => MET[sk];
+const val = t => t.v ?? t.seconds;
+const testsOf = (sk = curSk()) => S.tests.filter(t => (t.skill || 'first-step') === sk);
+const isBetter = (a, b, sk = curSk()) => MET[sk].lower ? a < b : a > b;
+const bestOf = (arr, sk = curSk()) => arr.length ? (MET[sk].lower ? Math.min(...arr) : Math.max(...arr)) : null;
+const gain = (from, to, sk = curSk()) => MET[sk].lower ? from - to : to - from;
+/* flight-time method: jump height = g · t² / 8 */
+const flightToCm = t => 9.81 * t * t / 8 * 100;
 
 const ICONS = {
   burst: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="9" r="4" fill="currentColor" stroke="none"/><path d="M25 15l-6 11 7 4 3 9M19 26l-8 6M24 18l8 5M4 18h8M2 25h7M6 32h5"/></svg>',
@@ -60,6 +95,27 @@ const ATHLETE = `<svg class="athlete" viewBox="0 0 220 240" aria-hidden="true">
 </svg>`;
 
 /* sprinter in the "set" position: hands down, hips up, about to explode */
+/* player in the air, reaching for the rim */
+const JUMPART = `<svg viewBox="0 0 320 200" aria-hidden="true">
+  <rect width="320" height="200" fill="#f26a1b"/>
+  <rect x="236" y="14" width="70" height="46" rx="3" fill="#fff" fill-opacity=".85" stroke="#1a0d04" stroke-width="4"/>
+  <rect x="258" y="32" width="26" height="18" fill="none" stroke="#1a0d04" stroke-width="3"/>
+  <path d="M244 62h40" stroke="#1a0d04" stroke-width="5" stroke-linecap="round"/>
+  <path d="M248 64l6 22h22l6-22" fill="none" stroke="#fff" stroke-width="2.5" stroke-opacity=".8"/>
+  <g stroke="#1a0d04" stroke-opacity=".18" stroke-width="5"><path d="M0 180h320"/></g>
+  <ellipse cx="160" cy="184" rx="44" ry="5" fill="#000" opacity=".14"/>
+  <g stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"><path d="M140 168v-22M160 172v-26M180 168v-22"/></g>
+  <g fill="none" stroke="#1a0d04" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 98l-8 26 -6 24" stroke-width="18"/>
+    <path d="M160 98l14 22 -10 24" stroke-width="18"/>
+    <path d="M166 50l-6 48" stroke-width="28"/>
+    <path d="M170 56l22 -22 16 -18" stroke-width="13"/>
+    <path d="M162 58l-20 14 -10 18" stroke-width="13"/>
+  </g>
+  <circle cx="172" cy="34" r="14" fill="#1a0d04"/>
+  <circle cx="216" cy="10" r="11" fill="#fff"/><path d="M205 10h22M216 -1v22" stroke="#1a0d04" stroke-width="2"/>
+</svg>`;
+
 const SPRINT = `<svg viewBox="0 0 320 200" aria-hidden="true">
   <rect width="320" height="200" fill="#f26a1b"/>
   <g stroke="#1a0d04" stroke-opacity=".18" stroke-width="5"><path d="M0 172h320M250 172v28M262 172v28"/></g>
@@ -161,28 +217,30 @@ function renderOnboarding() {
 }
 
 function heroStat() {
-  if (!S.tests.length) return `
-    <div class="stat"><div class="big">--<small>sec</small></div>
-      <div class="meta"><b>No time yet</b>Your first test sets the baseline we beat.</div></div>
+  const m = MX(), ts = testsOf();
+  if (!ts.length) return `
+    <div class="stat"><div class="big">--<small>${m.unit}</small></div>
+      <div class="meta"><b>${m.none}</b>Your first test sets the baseline we beat.</div></div>
     <button class="btn dark cta" data-act="measure">Take your baseline test</button>`;
-  const best = Math.min(...S.tests.map(t => t.seconds));
-  const first = S.tests[0], last = S.tests[S.tests.length - 1];
-  const diff = first.seconds - best;
-  const meta = S.tests.length > 1 && diff > 0
-    ? `<b>${fmtSec(diff)}s faster</b>than your first test on ${fmtDate(first.at)}`
-    : `<b>Personal best</b>Last test ${fmtDate(last.at)}`;
-  return `<div class="stat"><div class="big">${fmtSec(best)}<small>sec</small></div><div class="meta">${meta}</div></div>`;
+  const vals = ts.map(val), best = bestOf(vals);
+  const first = ts[0], last = ts[ts.length - 1], g = gain(val(first), best);
+  const meta = ts.length > 1 && g > 0
+    ? `<b>${m.diff(g)} ${m.better}</b>than your first test on ${fmtDate(first.at)}`
+    : `<b>Personal best</b>${m.sub(best) ? m.sub(best) + ' · ' : ''}Last test ${fmtDate(last.at)}`;
+  return `<div class="stat"><div class="big">${m.fmt(best)}<small>${m.unit}</small></div><div class="meta">${meta}</div></div>`;
 }
 
 function history() {
-  if (!S.tests.length) return '<div class="empty">Your measurements will show up here.</div>';
-  return `<div class="history">${S.tests.map((t, i) => ({ t, i })).reverse().map(({ t, i }) =>
-    `<button class="row${U.sel === i ? ' sel' : ''}" data-act="sel" data-i="${i}"><span class="num">#${i + 1}</span><b>${fmtSec(t.seconds)}s</b><span>${t.method === 'stopwatch' ? 'Stopwatch' : 'Video'} · ${fmtDate(t.at)}</span></button>`).join('')}</div>`;
+  const m = MX(), ts = testsOf();
+  if (!ts.length) return '<div class="empty">Your measurements will show up here.</div>';
+  const how = t => t.method === 'stopwatch' ? 'Stopwatch' : t.method === 'manual' ? 'Measured' : 'Video';
+  return `<div class="history">${ts.map((t, i) => ({ t, i })).reverse().map(({ t, i }) =>
+    `<button class="row${U.sel === i ? ' sel' : ''}" data-act="sel" data-i="${i}"><span class="num">#${i + 1}</span><b>${m.fmt(val(t))}${m.u}</b><span>${how(t)} · ${fmtDate(t.at)}</span></button>`).join('')}</div>`;
 }
 
 /* ---------- progress chart: x = measurement number, y = seconds ---------- */
 function chartBox() {
-  return `<div class="chartbox"><div class="chart-note">Seconds · lower is faster</div><svg id="chart" role="img" aria-label="Burst time for each measurement"></svg></div>`;
+  return `<div class="chartbox"><div class="chart-note">${MX().note}</div><svg id="chart" role="img" aria-label="${MX().kick} for each measurement"></svg></div>`;
 }
 let chartRO = null;
 function drawChart() {
@@ -191,22 +249,23 @@ function drawChart() {
   if (!svg) return;
   const paint = () => {
     const W = svg.clientWidth || 320, H = 220, L = 40, R = 18, T = 34, B = 34;
-    const pts = S.tests.map(t => t.seconds), n = pts.length;
+    const m = MX(), ts = testsOf(), pts = ts.map(t => m.disp(val(t))), n = pts.length;
+    if (!n) return;
     let lo = Math.min(...pts), hi = Math.max(...pts);
-    const padv = Math.max(0.05, (hi - lo) * 0.25); lo = Math.max(0, lo - padv); hi = hi + padv;
+    const padv = Math.max(m.lower ? 0.05 : 1, (hi - lo) * 0.25); lo = Math.max(0, lo - padv); hi = hi + padv;
     const step = (hi - lo) / 3;
     const x = i => n === 1 ? L + (W - L - R) / 2 : L + (W - L - R) * i / (n - 1);
     const y = v => T + (H - T - B) * (hi - v) / (hi - lo);
     const every = Math.ceil(n / Math.max(1, Math.floor((W - L - R) / 34)));
     let g = '';
     for (let k = 0; k <= 3; k++) { const v = lo + step * k, yy = y(v);
-      g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" class="grid"/><text x="${L - 8}" y="${yy + 4}" class="ax" text-anchor="end">${v.toFixed(2)}</text>`; }
+      g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" class="grid"/><text x="${L - 8}" y="${yy + 4}" class="ax" text-anchor="end">${v.toFixed(m.axisDp)}</text>`; }
     pts.forEach((_, i) => { if (i % every === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 10}" class="ax" text-anchor="middle">#${i + 1}</text>`; });
     const line = n > 1 ? `<polyline class="ln" points="${pts.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>` : '';
     const sel = U.sel != null && U.sel < n ? U.sel : n - 1;
-    const dots = pts.map((v, i) => `<g class="pt${i === sel ? ' on' : ''}" data-act="sel" data-i="${i}" tabindex="0" role="button" aria-label="Measurement ${i + 1}: ${fmtSec(v)} seconds, ${fmtDate(S.tests[i].at)}">
+    const dots = pts.map((v, i) => `<g class="pt${i === sel ? ' on' : ''}" data-act="sel" data-i="${i}" tabindex="0" role="button" aria-label="Measurement ${i + 1}: ${m.fmt(val(ts[i]))} ${m.unit}, ${fmtDate(ts[i].at)}">
       <circle cx="${x(i)}" cy="${y(v)}" r="20" class="hit"/><circle cx="${x(i)}" cy="${y(v)}" r="${i === sel ? 8 : 6}" class="dot"/></g>`).join('');
-    const sx = x(sel), sy = y(pts[sel]), lbl = `#${sel + 1} · ${fmtSec(pts[sel])}s · ${fmtDate(S.tests[sel].at)}`;
+    const sx = x(sel), sy = y(pts[sel]), lbl = `#${sel + 1} · ${m.fmt(val(ts[sel]))}${m.u} · ${fmtDate(ts[sel].at)}`;
     const tw = lbl.length * 7.4 + 16, tx = Math.min(Math.max(sx - tw / 2, 4), W - tw - 4), ty = 2;
     const tip = `<g class="tip"><line x1="${sx}" x2="${sx}" y1="${ty + 26}" y2="${sy - 9}" class="guide"/><rect x="${tx}" y="${ty}" width="${tw}" height="26" rx="8"/><text x="${tx + tw / 2}" y="${ty + 17}" text-anchor="middle">${lbl}</text></g>`;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
@@ -216,10 +275,28 @@ function drawChart() {
   chartRO = new ResizeObserver(paint); chartRO.observe(svg);
 }
 
+function skillCard(sk) {
+  const m = MET[sk];
+  return `<section class="pad cardwrap">
+      <article class="excard">
+        <div class="exart">${sk === 'vertical' ? JUMPART : SPRINT}</div>
+        <div class="exbody">
+          <span class="exkick">${m.kick}</span>
+          <h2>${m.title}</h2>
+          <p>${m.blurb}</p>
+          ${retestBanner(sk)}
+          <div class="exbtns">
+            <button class="btn" data-act="t-start" data-sk="${sk}">Start workout</button>
+            <button class="btn ghost" data-act="measure" data-sk="${sk}">${ICONS.stopwatch}Measure</button>
+          </div>
+        </div>
+      </article>
+    </section>`;
+}
+
 function renderHome() {
   checkBadges();
-  const skill = SKILLS.find(s => s.id === S.skill) || SKILLS[0];
-  const did = activeDays().has(todayKey());
+  const did = activeDays().has(todayKey()), m = MX();
   const tab = U.tab === 'results' ? 'results' : 'training';
   const header = `<header class="top pad"><span class="hi">${tab === 'training' ? 'First Step' : 'Hey, ' + esc(S.name)}</span>
       <button class="iconbtn" data-act="settings" aria-label="Settings">${ICONS.gear}</button></header>`;
@@ -228,29 +305,17 @@ function renderHome() {
       <h1>Hey, ${esc(S.name)}</h1>
       <p class="sub">${did ? 'Nice work today. Keep it rolling.' : 'Ready to train?'}</p>
     </section>
-    <section class="pad">
-      <article class="excard">
-        <div class="exart">${SPRINT}</div>
-        <div class="exbody">
-          <span class="exkick">${skill.name} · 5 m burst</span>
-          <h2>Burst exercise</h2>
-          <p>Explode out of your stance and beat your defender.</p>
-          <div class="exbtns">
-            <button class="btn" data-act="t-start">Start workout</button>
-            <button class="btn ghost" data-act="measure">${ICONS.stopwatch}Measure</button>
-          </div>
-        </div>
-      </article>
-    </section>
-    <section class="section pad stack">${retestBanner()}${weekStrip()}</section>`;
+    ${READY.map(sk => skillCard(sk)).join('')}
+    <section class="section pad stack">${weekStrip()}</section>`;
   const results = `
+    <div class="skilltabs pad" role="tablist">${READY.map(sk => `<button role="tab" data-act="r-sk" data-sk="${sk}" aria-selected="${sk === curSk()}">${MET[sk].title}</button>`).join('')}</div>
     <section class="hero pad">
       ${TROPHY}
-      <div class="skillname">${skill.name} · 5 m burst</div>
-      <h1>${S.tests.length ? 'Your best burst' : 'Get your number'}</h1>
+      <div class="skillname">${m.title} · ${m.kick}</div>
+      <h1>${testsOf().length ? m.best : 'Get your number'}</h1>
       ${heroStat()}
     </section>
-    ${S.tests.length ? `<section class="section pad"><h2>Progress</h2>${chartBox()}</section>
+    ${testsOf().length ? `<section class="section pad"><h2>Progress</h2>${chartBox()}</section>
     <section class="section pad"><h2>All measurements</h2>${history()}</section>` : ''}
     ${badgesSection()}`;
   $('#app').innerHTML = `${header}${tab === 'training' ? training : results}
@@ -281,16 +346,16 @@ function nextSession() {
   return null;
 }
 
-function sessionsSinceTest() {
-  if (!S.tests.length) return null;
-  const last = new Date(S.tests[S.tests.length - 1].at);
-  return S.workouts.filter(w => new Date(w.at) > last).length;
+function sessionsSinceTest(sk) {
+  const ts = testsOf(sk); if (!ts.length) return null;
+  const last = new Date(ts[ts.length - 1].at);
+  return S.workouts.filter(w => (w.skill || 'first-step') === sk && new Date(w.at) > last).length;
 }
 
-function retestBanner() {
-  const n = sessionsSinceTest();
-  if (n === null) return `<div class="banner"><div><b>Get your baseline</b><span>Measure your burst before your first workout.</span></div><button class="btn dark" data-act="measure">Measure</button></div>`;
-  if (n >= RETEST_EVERY) return `<div class="banner"><div><b>Re-test day</b><span>${n} sessions since your last burst test. See how much faster you are.</span></div><button class="btn dark" data-act="measure">Measure</button></div>`;
+function retestBanner(sk) {
+  const n = sessionsSinceTest(sk), what = sk === 'vertical' ? 'jump' : 'burst';
+  if (n === null) return `<button class="minibanner" data-act="measure" data-sk="${sk}"><b>Get your baseline</b><span>Measure your ${what} before your first workout.</span></button>`;
+  if (n >= RETEST_EVERY) return `<button class="minibanner" data-act="measure" data-sk="${sk}"><b>Re-test day</b><span>${n} sessions since your last ${what} test.</span></button>`;
   return '';
 }
 
@@ -380,9 +445,11 @@ function schedAction(act, a) {
 }
 
 /* ---------- motivation: badges, week streak, reveal and celebration ---------- */
-const bestBefore = n => n > 0 ? Math.min(...S.tests.slice(0, n).map(t => t.seconds)) : null;
-const pbCount = () => S.tests.reduce((c, t, i) => c + (i > 0 && t.seconds < bestBefore(i) ? 1 : 0), 0);
-const bestTime = () => S.tests.length ? Math.min(...S.tests.map(t => t.seconds)) : null;
+const bestBefore = (n, sk = 'first-step') => n > 0 ? bestOf(testsOf(sk).slice(0, n).map(val), sk) : null;
+const pbCount = (sk = 'first-step') => testsOf(sk).reduce((c, t, i) => c + (i > 0 && isBetter(val(t), bestBefore(i, sk), sk) ? 1 : 0), 0);
+const bestTime = () => bestOf(testsOf('first-step').map(val), 'first-step');
+const bestJump = () => bestOf(testsOf('vertical').map(val), 'vertical');
+const jumpGain = () => testsOf('vertical').length > 1 ? bestJump() - val(testsOf('vertical')[0]) : 0;
 const maxLevel = () => Math.max(1, ...Object.values(S.levels || {}).map(l => l.level || 1));
 
 /* weeks in a row with at least the planned number of sessions (2 if no schedule) */
@@ -404,12 +471,17 @@ function perfectWeek() {
 }
 
 const BADGES = [
-  { id: 'baseline', mark: '1st', name: 'Baseline set', hint: 'Do your first measurement', test: () => S.tests.length >= 1 },
+  { id: 'baseline', mark: '1st', name: 'Baseline set', hint: 'Do your first measurement', test: () => testsOf('first-step').length >= 1 },
   { id: 'pb1', mark: 'PB', name: 'New best', hint: 'Beat your best time', test: () => pbCount() >= 1 },
   { id: 'pb3', mark: 'PB×3', name: 'Hat trick', hint: 'Set 3 personal bests', test: () => pbCount() >= 3 },
-  { id: 'tenth', mark: '−0.1', name: 'Tenth faster', hint: '0.10 s faster than your baseline', test: () => S.tests.length > 1 && S.tests[0].seconds - bestTime() >= 0.1 },
-  { id: 'quarter', mark: '−0.25', name: 'Quarter second', hint: '0.25 s faster than your baseline', test: () => S.tests.length > 1 && S.tests[0].seconds - bestTime() >= 0.25 },
+  { id: 'tenth', mark: '−0.1', name: 'Tenth faster', hint: '0.10 s faster than your baseline', test: () => testsOf('first-step').length > 1 && val(testsOf('first-step')[0]) - bestTime() >= 0.1 },
+  { id: 'quarter', mark: '−0.25', name: 'Quarter second', hint: '0.25 s faster than your baseline', test: () => testsOf('first-step').length > 1 && val(testsOf('first-step')[0]) - bestTime() >= 0.25 },
   ...[1.3, 1.2, 1.1, 1.0].map(t => ({ id: 'sub' + t, mark: '<' + t.toFixed(1), name: `Under ${t.toFixed(2)}`, hint: `Run 5 m under ${t.toFixed(2)} s`, test: () => bestTime() != null && bestTime() < t })),
+  { id: 'jbase', mark: 'J1', name: 'Jump baseline', hint: 'Measure your first jump', test: () => testsOf('vertical').length >= 1 },
+  { id: 'jpb', mark: 'JPB', name: 'Higher than ever', hint: 'Beat your best jump', test: () => pbCount('vertical') >= 1 },
+  { id: 'j2', mark: '+2"', name: 'Two inches up', hint: 'Jump 2 in higher than your baseline', test: () => jumpGain() >= 2 * 2.54 },
+  { id: 'j4', mark: '+4"', name: 'Four inches up', hint: 'Jump 4 in higher than your baseline', test: () => jumpGain() >= 4 * 2.54 },
+  ...[20, 24, 28, 32].map(n => ({ id: 'j' + n, mark: n + '"', name: `${n} inch club`, hint: `Jump ${n} in or higher`, test: () => bestJump() != null && bestJump() >= n * 2.54 - 0.01 })),
   { id: 's1', mark: '1', name: 'First workout', hint: 'Finish a workout', test: () => S.workouts.length >= 1 },
   { id: 's10', mark: '10', name: '10 workouts', hint: 'Finish 10 workouts', test: () => S.workouts.length >= 10 },
   { id: 's25', mark: '25', name: '25 workouts', hint: 'Finish 25 workouts', test: () => S.workouts.length >= 25 },
@@ -462,14 +534,14 @@ function confetti() {
 }
 
 /* drumroll reveal of a time, then onDone() */
-function revealTime(el, seconds, onDone) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmtSec(seconds); return onDone(); }
+function revealTime(el, v, fmt, onDone) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmt(v); return onDone(); }
   const t0 = performance.now(), dur = 1800; let lastTick = 0;
   const step = now => {
     const k = (now - t0) / dur;
-    if (k >= 1) { el.textContent = fmtSec(seconds); el.classList.add('pop'); beep(1200, 160); return onDone(); }
+    if (k >= 1) { el.textContent = fmt(v); el.classList.add('pop'); beep(1200, 160); return onDone(); }
     const gap = 40 + 220 * k * k;                     // ticks slow down like a drumroll ending
-    if (now - lastTick > gap) { lastTick = now; el.textContent = (seconds + (Math.random() - .5) * 0.8 * (1 - k)).toFixed(2); beep(300 + 500 * k, 30); }
+    if (now - lastTick > gap) { lastTick = now; el.textContent = fmt(v * (1 + (Math.random() - .5) * 0.6 * (1 - k))); beep(300 + 500 * k, 30); }
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -522,6 +594,30 @@ const SETUP = `<svg class="setup" viewBox="0 0 340 250" role="img" aria-label="S
   <text x="170" y="244" text-anchor="middle" font-family="Barlow, system-ui, sans-serif" font-weight="700" font-size="14" fill="#1a0d04">Phone on its side</text>
 </svg>`;
 
+/* side view: phone low on the floor 2–3 m away, filming the feet */
+const SETUP_J = `<svg class="setup" viewBox="0 0 340 250" role="img" aria-label="Side view: phone propped low on the floor 2 to 3 metres away, filming the jumper's feet">
+  <rect width="340" height="250" fill="var(--wood)"/>
+  <rect y="196" width="340" height="54" fill="var(--wood2)"/>
+  <path d="M74 186L250 120V230Z" fill="#fff" fill-opacity=".35"/>
+  <g fill="none" stroke="#1a0d04" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 112l-2 44" stroke-width="20"/><path d="M260 154l-8 22 2 18M260 154l8 22 -2 18" stroke-width="13"/>
+    <path d="M262 118l-14 18 4 16M262 118l14 18 -4 16" stroke-width="10"/>
+  </g>
+  <circle cx="263" cy="98" r="12" fill="#1a0d04"/>
+  <path d="M232 70v-22M262 64v-22M292 70v-22" stroke="#1a0d04" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+  <rect x="56" y="176" width="34" height="20" rx="4" fill="#1a0d04"/><circle cx="86" cy="186" r="3.5" fill="#fff"/>
+  <path d="M74 214h186M74 208v12M260 208v12" stroke="#1a0d04" stroke-width="2.5" fill="none"/>
+  <rect x="140" y="203" width="56" height="22" rx="6" fill="var(--wood2)"/>
+  <text x="168" y="220" text-anchor="middle" font-family="Barlow Condensed, system-ui, sans-serif" font-weight="800" font-size="18" fill="#1a0d04">2–3 m</text>
+  <text x="73" y="166" text-anchor="middle" font-family="Barlow, system-ui, sans-serif" font-weight="700" font-size="14" fill="#1a0d04">Phone low</text>
+</svg>`;
+const GUIDE_J = [
+  ['Hard, flat floor', 'Pick a spot with room above your head. No mats or grass.'],
+  ['Phone low and sideways', 'Stand the phone on its side on the floor, 2–3 m away, so your feet are clearly in the frame.'],
+  ['Same jump every time', 'Quick dip, swing your arms and jump straight up as high as you can. Land on the same spot, legs straight at touch-down.'],
+  ['Jump on GO', 'Tap Start, get to your spot. After the 3-2-1 beeps, one max jump. Recording stops by itself.'],
+];
+
 const GUIDE_STEPS = [
   ['Mark 5 metres', 'Put a cone, shoe or tape at the start and another 5 m away at the finish.'],
   ['Prop up the phone', 'Stand it on its side (landscape), 4–5 m from the middle of the line, leaning on a bottle or bag. Check that both marks are in the frame.'],
@@ -530,7 +626,7 @@ const GUIDE_STEPS = [
 ];
 
 function renderMeasurePage() {
-  const n = S.tests.length;
+  const m = MX(), ts = testsOf(), n = ts.length;
   const body = !n ? `
     <section class="mempty pad">
       <div class="mempty-art">${ICONS.stopwatch}</div>
@@ -539,35 +635,37 @@ function renderMeasurePage() {
       <button class="btn" data-act="m-start">Start to measure</button>
     </section>` : `
     <section class="mhead pad">
-      <div><span>Latest</span><b>${fmtSec(S.tests[n - 1].seconds)}<small>s</small></b></div>
-      <div><span>Best</span><b>${fmtSec(Math.min(...S.tests.map(t => t.seconds)))}<small>s</small></b></div>
+      <div><span>Latest</span><b>${m.fmt(val(ts[n - 1]))}<small>${m.u}</small></b></div>
+      <div><span>Best</span><b>${m.fmt(bestOf(ts.map(val)))}<small>${m.u}</small></b></div>
       <div><span>Measurements</span><b>${n}</b></div>
     </section>
     <section class="pad">${chartBox()}</section>
     <section class="section pad"><button class="btn" data-act="m-start">New measurement</button></section>
     <section class="section pad"><h2>All measurements</h2>${history()}</section>`;
-  $('#app').innerHTML = bar('Burst measurement') + body + '<p class="foot pad">Saved on this phone only.</p>';
+  $('#app').innerHTML = bar(m.measureTitle) + body + '<p class="foot pad">Saved on this phone only.</p>';
   drawChart();
 }
 
 function renderGuide() {
+  const j = curSk() === 'vertical';
   $('#app').innerHTML = bar('How to measure', 'm-home') + `
     <section class="pad guide">
-      ${SETUP}
-      <ol class="steps">${GUIDE_STEPS.map(([h, p], i) => `<li><span class="stepn">${i + 1}</span><div><b>${h}</b><p>${p}</p></div></li>`).join('')}</ol>
+      ${j ? SETUP_J : SETUP}
+      <ol class="steps">${(j ? GUIDE_J : GUIDE_STEPS).map(([h, p], i) => `<li><span class="stepn">${i + 1}</span><div><b>${h}</b><p>${p}</p></div></li>`).join('')}</ol>
+      ${j ? '<p class="muted small">How it works: the app times how long you are in the air and turns that into height, the same flight-time method used in research-tested jump apps.</p>' : ''}
       <button class="btn" data-act="m-film">I'm set up</button>
     </section>`;
 }
 
 function renderFilm() {
-  $('#app').innerHTML = bar('Film your burst', 'm-start') + `
+  $('#app').innerHTML = bar(MX().filmTitle, 'm-start') + `
     <section class="pad guide">
       <h2>Ready to film?</h2>
       <p class="muted">The app opens the camera. Tap Start, put the phone down, and you get a 10-second countdown to get in position.</p>
       <button class="btn" data-act="m-rec">Open camera</button>
       <label class="btn ghost" for="vid-pick">Choose a Slo-Mo video instead</label>
       <input type="file" id="vid-pick" accept="video/*" hidden>
-      <button class="linkbtn" data-act="m-stopwatch">Use a stopwatch time instead</button>
+      <button class="linkbtn" data-act="m-stopwatch">${MX().manualBtn}</button>
     </section>`;
   $('#vid-pick').addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; resetM(); M.url = URL.createObjectURL(f); U.view = 'mark'; render(); });
 }
@@ -602,7 +700,7 @@ function renderRec() {
     <div class="rec-top pad"><button class="iconbtn" data-act="m-film" aria-label="Back">${ICONS.back}</button><span id="rec-state">Camera</span><span style="width:44px"></span></div>
     <div class="rec-count" id="rec-count" aria-live="assertive"></div>
     <div class="rec-bottom pad">
-      <p id="rec-msg">Prop the phone on its side so you can see both marks.</p>
+      <p id="rec-msg">${MX().camMsg}</p>
       <button class="btn" id="b-rec" data-act="m-rec-go" disabled>Start 10-second countdown</button>
     </div>
   </section>`;
@@ -626,12 +724,12 @@ function recGo() {
   beep(1, 1); // unlock audio inside the tap
   navigator.wakeLock?.request?.('screen').then(l => { R.lock = l; }).catch(() => {});
   const b = $('#b-rec'); b.textContent = 'Cancel'; b.dataset.act = 'm-rec-cancel'; b.classList.add('ghost');
-  $('#rec-msg').textContent = 'Go to the start mark and get in your stance.';
+  $('#rec-msg').textContent = MX().readyMsg;
   const show = n => { const c = $('#rec-count'); if (c) { c.textContent = n; c.classList.toggle('go', n === 'GO'); } };
   for (let i = 0; i <= COUNT; i++) {
     R.timers.push(setTimeout(() => {
       const left = COUNT - i;
-      if (left === 0) { show('GO'); beep(1320, 600); $('#rec-msg').textContent = 'Explode!'; }
+      if (left === 0) { show('GO'); beep(1320, 600); $('#rec-msg').textContent = MX().goMsg; }
       else { show(left); if (left <= 3) beep(880, 180); }
       if (left === PRE_ROLL) startRecording();
     }, i * 1000));
@@ -658,7 +756,8 @@ const FRAME = 1 / 30;
 
 function renderMark() {
   if (!M.url) { U.view = 'film'; return render(); }
-  $('#app').innerHTML = bar('Mark your burst', 'm-film') + `
+  const m = MX();
+  $('#app').innerHTML = bar(m.markTitle, 'm-film') + `
     <section class="pad mark">
       <div class="vwrap"><video id="vid" src="${M.url}" playsinline muted preload="auto"></video></div>
       <input type="range" id="scrub" min="0" max="1" step="0.001" value="0" aria-label="Video position">
@@ -668,13 +767,13 @@ function renderMark() {
         <button class="btn ghost" data-act="m-step" data-d="1" aria-label="Forward one frame">+ frame</button>
       </div>
       <div class="marks">
-        <button class="markbtn" data-act="m-set" data-k="start"><span>1 · First movement</span><b id="t-start">Set start</b></button>
-        <button class="markbtn" data-act="m-set" data-k="finish"><span>2 · Crosses finish</span><b id="t-finish">Set finish</b></button>
+        <button class="markbtn" data-act="m-set" data-k="start"><span>${m.marks[0]}</span><b id="t-start">${m.setLbl[0]}</b></button>
+        <button class="markbtn" data-act="m-set" data-k="finish"><span>${m.marks[1]}</span><b id="t-finish">${m.setLbl[1]}</b></button>
       </div>
       <fieldset class="seg" ${M.live ? 'hidden' : ''}><legend>What kind of video is it?</legend>
         ${FACTORS.map(([f, l]) => `<label><input type="radio" name="factor" value="${f}" ${M.factor === f ? 'checked' : ''}><span>${l}</span></label>`).join('')}
       </fieldset>
-      <div class="result"><span>Your time</span><b id="t-result">--</b><p id="t-hint" class="muted small"></p></div>
+      <div class="result"><span>${m.result}</span><b id="t-result">--</b><p id="t-hint" class="muted small"></p></div>
       <button class="btn" id="b-save-m" data-act="m-save" disabled>Save measurement</button>
     </section>`;
   const v = $('#vid'), sc = $('#scrub');
@@ -688,17 +787,26 @@ function renderMark() {
 }
 
 function markTime() { return M.start != null && M.finish != null && M.finish > M.start ? (M.finish - M.start) / M.factor : null; }
+/* the value to save: seconds for the burst, centimetres for the jump */
+function markValue() {
+  const t = markTime(); if (!t) return null;
+  if (curSk() !== 'vertical') return t;
+  return t >= 0.15 && t <= 1.2 ? flightToCm(t) : null;
+}
 
 function updateMark() {
-  const f = x => x == null ? null : `${x.toFixed(2)}s in video`;
-  $('#t-start').textContent = f(M.start) || 'Set start';
-  $('#t-finish').textContent = f(M.finish) || 'Set finish';
-  const t = markTime(), hint = $('#t-hint');
-  $('#t-result').textContent = t ? `${fmtSec(t)}s` : '--';
-  $('#b-save-m').disabled = !t;
-  hint.textContent = M.start != null && M.finish != null && M.finish <= M.start ? 'The finish has to come after the start.'
-    : t && t > 2.5 && M.factor === 1 ? 'That looks slow for 5 m. If the video plays in slow motion, pick the Slo-Mo option above.'
-    : t ? '' : 'Scrub to the first frame where you move and tap Set start, then to where you cross the finish and tap Set finish.';
+  const m = MX(), f = x => x == null ? null : `${x.toFixed(2)}s in video`;
+  $('#t-start').textContent = f(M.start) || m.setLbl[0];
+  $('#t-finish').textContent = f(M.finish) || m.setLbl[1];
+  const t = markTime(), v = markValue(), hint = $('#t-hint'), j = curSk() === 'vertical';
+  $('#t-result').textContent = v ? `${m.fmt(v)}${m.u}` : '--';
+  $('#b-save-m').disabled = !v;
+  hint.textContent = M.start != null && M.finish != null && M.finish <= M.start ? `The ${j ? 'landing' : 'finish'} has to come after the ${j ? 'take-off' : 'start'}.`
+    : j && t && !v ? (t < 0.15 ? 'That is too short for a jump. Check your two frames.' : 'That is too long for a jump. If the video plays in slow motion, pick the Slo-Mo option above.')
+    : j && v && v > 110 && M.factor === 1 ? `${m.sub(v)}? That is very high. If the video plays in slow motion, pick the Slo-Mo option above.`
+    : j && v ? `${m.sub(v)} · ${t.toFixed(3)} s in the air`
+    : !j && t && t > 2.5 && M.factor === 1 ? 'That looks slow for 5 m. If the video plays in slow motion, pick the Slo-Mo option above.'
+    : v ? '' : m.markTip;
 }
 
 function markAction(act, a) {
@@ -708,34 +816,36 @@ function markAction(act, a) {
   else if (act === 'm-set') { M[a.dataset.k] = v.currentTime; updateMark(); }
 }
 
-function saveTest(seconds, method) {
-  const prev = S.tests[S.tests.length - 1], prevBest = bestBefore(S.tests.length);
-  seconds = Math.round(seconds * 1000) / 1000;
-  S.tests.push({ id: Date.now().toString(36), at: new Date().toISOString(), seconds, method });
+function saveTest(v, method) {
+  const sk = curSk(), ts = testsOf(sk), prev = ts[ts.length - 1], prevBest = bestOf(ts.map(val), sk);
+  v = Math.round(v * 1000) / 1000;
+  S.tests.push({ id: Date.now().toString(36), at: new Date().toISOString(), skill: sk, v, ...(sk === 'first-step' ? { seconds: v } : {}), method });
   save();
-  M.result = { seconds, prev: prev?.seconds ?? null, prevBest, n: S.tests.length, badges: checkBadges().map(b => b.id) };
-  U.sel = S.tests.length - 1;
+  M.result = { sk, v, prev: prev ? val(prev) : null, prevBest, n: ts.length + 1, badges: checkBadges().map(b => b.id) };
+  U.sel = ts.length;
 }
 
 function renderDone() {
   if (!M.result) { U.view = 'measure'; return render(); }
-  const { seconds, prev, prevBest, n, badges = [] } = M.result, d = prev == null ? null : prev - seconds;
-  const pb = prevBest != null && seconds < prevBest - 0.0005;
+  const { sk, v, prev, prevBest, n, badges = [] } = M.result, m = MET[sk];
+  const d = prev == null ? null : gain(prev, v, sk), eps = m.lower ? 0.004 : 0.4;
+  const pb = prevBest != null && isBetter(v, prevBest, sk) && Math.abs(v - prevBest) > eps / 8;
   const line = d == null ? 'This is your baseline. Beat it next time.'
-    : pb ? `${fmtSec(prevBest - seconds)}s faster than your best.`
-    : d > 0.004 ? `${fmtSec(d)}s faster than last time.` : d < -0.004 ? `${fmtSec(-d)}s slower than last time. Keep at it.` : 'Same as last time.';
+    : pb ? `${m.diff(gain(prevBest, v, sk))} ${m.better} than your best.`
+    : d > eps ? `${m.diff(d)} ${m.better} than last time.` : d < -eps ? `${m.diff(-d)} ${m.worse} than last time. Keep at it.` : 'Same as last time.';
   const earned = BADGES.filter(x => badges.includes(x.id));
   $('#app').innerHTML = `<section class="done pad" id="reveal">
-      <span class="kick" id="rv-kick">Measurement #${n} · your time…</span>
-      <div class="big"><span id="rv">--</span><small>sec</small></div>
+      <span class="kick" id="rv-kick">Measurement #${n} · ${m.result.toLowerCase()}…</span>
+      <div class="big"><span id="rv">--</span><small>${m.unit}</small></div>
       <div class="after" id="rv-after" hidden>
+        ${m.sub(v) ? `<p class="subval">${m.sub(v)}</p>` : ''}
         <p class="line">${line}</p>
         ${earned.length ? `<div class="newbadges"><span>Badge${earned.length > 1 ? 's' : ''} earned</span><div class="medals">${earned.map(x => medal(x)).join('')}</div></div>` : ''}
         <p class="muted">Added to your graph.</p>
         <button class="btn dark" data-act="m-home">See my graph</button>
       </div>
     </section>`;
-  revealTime($('#rv'), seconds, () => {
+  revealTime($('#rv'), v, m.fmt, () => {
     const after = $('#rv-after'); if (!after) return;
     after.hidden = false;
     $('#rv-kick').textContent = pb ? 'New personal best!' : `Measurement #${n}`;
@@ -745,7 +855,15 @@ function renderDone() {
 }
 
 function stopwatchSheet() {
-  sheet(`<h2>Enter a stopwatch time</h2>
+  const j = curSk() === 'vertical';
+  sheet(j ? `<h2>Enter a measured height</h2>
+    <p>For example from a wall test: mark your standing reach, jump and touch as high as you can, and measure the difference.</p>
+    <form id="f-time" class="field" autocomplete="off">
+      <label for="secs">Jump height in inches</label>
+      <input id="secs" inputmode="decimal" placeholder="e.g. 21.5" enterkeyhint="done">
+    </form>
+    <button class="btn" id="b-save" disabled>Save jump</button>
+    <button class="btn ghost" data-close>Cancel</button>` : `<h2>Enter a stopwatch time</h2>
     <p>Have someone time your 5 m burst, from your first movement to crossing the finish.</p>
     <form id="f-time" class="field" autocomplete="off">
       <label for="secs">Time in seconds</label>
@@ -754,9 +872,9 @@ function stopwatchSheet() {
     <button class="btn" id="b-save" disabled>Save time</button>
     <button class="btn ghost" data-close>Cancel</button>`, el => {
     const inp = el.querySelector('#secs'), b = el.querySelector('#b-save');
-    const val = () => { const n = parseFloat(inp.value.replace(',', '.')); return n > 0 && n < 10 ? n : null; };
-    inp.addEventListener('input', () => { b.disabled = !val(); });
-    const ok = e => { e?.preventDefault(); const n = val(); if (!n) return; beep(1, 1); saveTest(n, 'stopwatch'); closeSheet(); U.view = 'done'; render(); };
+    const read = () => { const n = parseFloat(inp.value.replace(',', '.')); return j ? (n >= 2 && n <= 60 ? n * 2.54 : null) : (n > 0 && n < 10 ? n : null); };
+    inp.addEventListener('input', () => { b.disabled = !read(); });
+    const ok = e => { e?.preventDefault(); const n = read(); if (!n) return; beep(1, 1); saveTest(n, j ? 'manual' : 'stopwatch'); closeSheet(); U.view = 'done'; render(); };
     el.querySelector('#f-time').addEventListener('submit', ok);
     b.addEventListener('click', ok);
   });
@@ -773,7 +891,7 @@ function measureAction(act, a) {
   else if (act === 'm-rec') { U.view = 'rec'; render(); }
   else if (act === 'm-rec-go') recGo();
   else if (act === 'm-rec-cancel') { U.view = 'rec'; render(); }
-  else if (act === 'm-save') { const t = markTime(); if (!t) return; beep(1, 1); saveTest(t, 'video'); U.view = 'done'; render(); scrollTo(0, 0); }
+  else if (act === 'm-save') { const t = markValue(); if (!t) return; beep(1, 1); saveTest(t, 'video'); U.view = 'done'; render(); scrollTo(0, 0); }
   else markAction(act, a);
 }
 
@@ -791,7 +909,7 @@ const fmtMin = s => `${Math.max(1, Math.round(s / 60))} min`;
 
 function buildSession(equip) {
   const have = new Set(equip), used = new Set(), plan = [];
-  const fits = d => d.goals.includes(S.skill) && d.equip.every(e => have.has(e));
+  const fits = d => d.goals.includes(curSk()) && d.equip.every(e => have.has(e));
   // when each drill was last done (session index); never done = -1. Picking the oldest keeps sessions different.
   const last = {};
   S.workouts.forEach((w, i) => (w.drills || []).forEach(x => { last[x.id] = i; }));
@@ -949,7 +1067,7 @@ function finishSession(partial) {
       else if (r.feel === 'hard' && st.level > 1) { st.level--; st.count = 0; }
       S.levels[r.id] = st;
     });
-    S.workouts.push({ at: new Date().toISOString(), place: U.place || null, equip: U.equip || [], drills: P.results, complete: !partial });
+    S.workouts.push({ at: new Date().toISOString(), skill: curSk(), place: U.place || null, equip: U.equip || [], drills: P.results, complete: !partial });
     save();
   }
   U.summary = { done: done.length, total: P.results.length, ups, partial: !!partial, badges: done.length ? checkBadges().map(b => b.id) : [] };
@@ -1020,6 +1138,8 @@ function settingsSheet() {
 $('#app').addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a || a.disabled) return;
   const act = a.dataset.act;
+  if (a.dataset.sk && READY.includes(a.dataset.sk)) { if (U.sk !== a.dataset.sk) U.sel = null; U.sk = a.dataset.sk; }
+  if (act === 'r-sk') { render(); return; }
   if (act === 'measure') go('measure');
   else if (act === 'back') go(null);
   else if (act === 'sel') { U.sel = +a.dataset.i; render(); }

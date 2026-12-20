@@ -308,3 +308,15 @@ a.btn{text-decoration:none}
 .medal span{font-size:13px;color:var(--mute);line-height:1.25}
 .medal.off i{background:var(--line);color:var(--mute);box-shadow:inset 0 0 0 4px rgb(0 0 0/.06)}
 .medal.off b{color:var(--mute)}
+
+/* multiple skills */
+.cardwrap+.cardwrap{margin-top:16px}
+.cardwrap:first-of-type .excard{margin-top:-46px}
+.cardwrap+.cardwrap .excard{margin-top:0}
+.minibanner{display:grid;gap:1px;text-align:start;width:100%;padding:10px 14px;border-radius:12px;border:0;background:var(--orange);color:var(--orange-ink)}
+.minibanner b{font-family:var(--f-head);font-size:19px;line-height:1.1}
+.minibanner span{font-size:14px;font-weight:500}
+.skilltabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-bottom:10px;background:var(--orange)}
+.skilltabs button{min-height:44px;border-radius:12px;border:2px solid rgb(26 13 4/.25);background:transparent;color:var(--orange-ink);font-family:var(--f-head);font-weight:800;font-size:19px}
+.skilltabs [aria-selected=true]{background:var(--orange-ink);color:#fff;border-color:var(--orange-ink)}
+.done .subval{font-family:var(--f-head);font-weight:600;font-size:22px;margin-top:-6px}
