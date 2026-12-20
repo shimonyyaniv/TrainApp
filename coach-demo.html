@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coach style test</title>
+<meta name="claude:search" content="A side-by-side test page for choosing the coach style in a basketball training app. An animated illustrated figure performs the wall drill, next to a panel where a real-person video clip of the same drill can be loaded and played for comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+main{max-width:980px;margin:0 auto;padding-bottom:40px}
+.intro{background:var(--orange);color:var(--orange-ink);padding-top:24px;padding-bottom:24px}
+.intro p{font-weight:500;max-width:40em;margin-top:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;padding-top:20px}
+.panel{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.panel h2{font-size:26px}
+.panel .meta{padding:14px 16px 16px;display:grid;gap:10px}
+.stage{aspect-ratio:1;background:#111;display:grid;place-items:center;position:relative}
+.stage svg,.stage video{width:100%;height:100%;display:block;object-fit:contain}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.ctrls .btn{width:auto;flex:1 1 auto;font-size:17px;min-height:44px;padding:0 14px}
+.ctrls .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ph{color:#fff;text-align:center;padding:24px;display:grid;gap:12px;justify-items:center}
+.ph p{opacity:.8;max-width:22em}
+ol{margin:0;padding-left:20px}
+.muted{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <section class="intro pad">
+    <h1>Which coach works better?</h1>
+    <p>Same drill, two styles: the Wall drill. Watch both on Etai's phone, then pick one.</p>
+  </section>
+  <div class="cols pad">
+    <article class="panel">
+      <div class="stage"><svg id="coach" role="img" aria-label="Animated figure doing the wall drill"></svg></div>
+      <div class="meta">
+        <h2>Illustration</h2>
+        <div class="ctrls" role="group" aria-label="Level">
+          <button class="btn ghost" id="l1" aria-pressed="true">Level 1: switch & hold</button>
+          <button class="btn ghost" id="l2" aria-pressed="false">Level 2: fast switches</button>
+        </div>
+        <div class="ctrls">
+          <button class="btn ghost" id="play">Pause</button>
+          <button class="btn ghost" id="slow" aria-pressed="false">Slow motion</button>
+        </div>
+        <p class="muted">Tiny file size, works offline, matches the app's look. Every drill needs its own key poses drawn.</p>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="stage" id="vstage">
+        <div class="ph">
+          <b style="font-family:var(--f-head);font-size:24px">Real person</b>
+          <p>Load a short clip of someone doing the wall drill to compare it here.</p>
+          <label class="btn" for="vfile" style="width:auto">Choose a clip</label>
+          <input type="file" id="vfile" accept="video/*" hidden>
+        </div>
+      </div>
+      <div class="meta">
+        <h2>Real person</h2>
+        <p class="muted">Easiest to copy and most realistic. Each clip is about 1–3 MB, so these would load from the internet when a drill comes up.</p>
+        <p class="muted">Ways to get clips: film Etai or a coach doing each drill once, use an AI video generator, or license stock footage.</p>
+      </div>
+    </article>
+  </div>
+  <section class="pad" style="padding-top:20px">
+    <h2>Wall drill</h2>
+    <ol>
+      <li>Hands on the wall, body leaning about 45°, straight line from head to heel.</li>
+      <li>Drive one knee up, toes pulled up.</li>
+      <li>Punch it back down and switch legs.</li>
+    </ol>
+    <p class="muted" style="margin-top:8px">Source: NSCA, Developing Speed (ed. I. Jeffreys).</p>
+  </section>
+</main>
+<script src="coach.js"></script>
+<script>
+{
+  const c = makeCoach(document.getElementById('coach'), 'wall1');
+  const l1 = document.getElementById('l1'), l2 = document.getElementById('l2'), play = document.getElementById('play'), slow = document.getElementById('slow');
+  const lvl = n => { c.setAnim(n === 1 ? 'wall1' : 'wall2'); l1.setAttribute('aria-pressed', n === 1); l2.setAttribute('aria-pressed', n === 2); };
+  l1.onclick = () => lvl(1); l2.onclick = () => lvl(2);
+  play.onclick = () => { play.textContent = c.toggle() ? 'Pause' : 'Play'; };
+  slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', on); c.setSpeed(on ? 0.35 : 1); };
+  document.getElementById('vfile').onchange = e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const v = document.createElement('video');
+    v.src = URL.createObjectURL(f); v.loop = true; v.muted = true; v.playsInline = true; v.autoplay = true; v.controls = true;
+    const st = document.getElementById('vstage'); st.innerHTML = ''; st.appendChild(v);
+  };
+}
+</script>
+</body>
+</html>
