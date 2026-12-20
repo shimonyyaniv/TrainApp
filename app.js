@@ -7,7 +7,7 @@ try { const raw = localStorage.getItem(KEY); if (raw) S = { ...blank(), ...JSON.
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 /* ui-only state (kept across hot reloads) */
-let U = { step: 0, draft: 'Etai', tab: 'training' };
+let U = { step: 0, draft: 'Etai', tab: 'training', view: null, sel: null };
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -32,6 +32,7 @@ const ICONS = {
   slide: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="9" r="4" fill="currentColor" stroke="none"/><path d="M22 15v11M10 18l12 2 12-2M22 26l-9 10M22 26l9 10M3 40h6M35 40h6"/></svg>',
   stopwatch: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="23" r="13"/><path d="M20 23l5-6M16 4h8M20 4v6M31 10l3-3"/></svg>',
   program: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="30" height="27" rx="5"/><path d="M5 16h30M13 4v7M27 4v7M14 26l4 4 8-8"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
   training: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v6M7 8v12M21 8v12M25 11v6M7 14h14"/></svg>',
   trophy: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h12v7a6 6 0 0 1-12 0V4zM8 7H4v2a4 4 0 0 0 4 4M20 7h4v2a4 4 0 0 1-4 4M14 17v4M9 24h10M11 21h6"/></svg>',
@@ -101,6 +102,7 @@ const activeDays = () => {
 /* ---------- views ---------- */
 function render() {
   if (!S.name || !S.skill) return renderOnboarding();
+  if (U.view && VIEWS[U.view]) return VIEWS[U.view]();
   renderHome();
 }
 
@@ -170,9 +172,45 @@ function heroStat() {
 }
 
 function history() {
-  if (!S.tests.length) return '<div class="empty">Your test times will show up here.</div>';
-  return `<div class="history">${S.tests.slice(-5).reverse().map(t =>
-    `<div class="row"><div><b>${fmtSec(t.seconds)}s</b></div><span>${esc(t.method === 'stopwatch' ? 'Stopwatch' : 'Slow-mo')} · ${fmtDate(t.at)}</span></div>`).join('')}</div>`;
+  if (!S.tests.length) return '<div class="empty">Your measurements will show up here.</div>';
+  return `<div class="history">${S.tests.map((t, i) => ({ t, i })).reverse().map(({ t, i }) =>
+    `<button class="row${U.sel === i ? ' sel' : ''}" data-act="sel" data-i="${i}"><span class="num">#${i + 1}</span><b>${fmtSec(t.seconds)}s</b><span>${t.method === 'stopwatch' ? 'Stopwatch' : 'Video'} · ${fmtDate(t.at)}</span></button>`).join('')}</div>`;
+}
+
+/* ---------- progress chart: x = measurement number, y = seconds ---------- */
+function chartBox() {
+  return `<div class="chartbox"><div class="chart-note">Seconds · lower is faster</div><svg id="chart" role="img" aria-label="Burst time for each measurement"></svg></div>`;
+}
+let chartRO = null;
+function drawChart() {
+  const svg = document.getElementById('chart');
+  chartRO?.disconnect(); chartRO = null;
+  if (!svg) return;
+  const paint = () => {
+    const W = svg.clientWidth || 320, H = 220, L = 40, R = 18, T = 34, B = 34;
+    const pts = S.tests.map(t => t.seconds), n = pts.length;
+    let lo = Math.min(...pts), hi = Math.max(...pts);
+    const padv = Math.max(0.05, (hi - lo) * 0.25); lo = Math.max(0, lo - padv); hi = hi + padv;
+    const step = (hi - lo) / 3;
+    const x = i => n === 1 ? L + (W - L - R) / 2 : L + (W - L - R) * i / (n - 1);
+    const y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+    const every = Math.ceil(n / Math.max(1, Math.floor((W - L - R) / 34)));
+    let g = '';
+    for (let k = 0; k <= 3; k++) { const v = lo + step * k, yy = y(v);
+      g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" class="grid"/><text x="${L - 8}" y="${yy + 4}" class="ax" text-anchor="end">${v.toFixed(2)}</text>`; }
+    pts.forEach((_, i) => { if (i % every === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 10}" class="ax" text-anchor="middle">#${i + 1}</text>`; });
+    const line = n > 1 ? `<polyline class="ln" points="${pts.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>` : '';
+    const sel = U.sel != null && U.sel < n ? U.sel : n - 1;
+    const dots = pts.map((v, i) => `<g class="pt${i === sel ? ' on' : ''}" data-act="sel" data-i="${i}" tabindex="0" role="button" aria-label="Measurement ${i + 1}: ${fmtSec(v)} seconds, ${fmtDate(S.tests[i].at)}">
+      <circle cx="${x(i)}" cy="${y(v)}" r="20" class="hit"/><circle cx="${x(i)}" cy="${y(v)}" r="${i === sel ? 8 : 6}" class="dot"/></g>`).join('');
+    const sx = x(sel), sy = y(pts[sel]), lbl = `#${sel + 1} · ${fmtSec(pts[sel])}s · ${fmtDate(S.tests[sel].at)}`;
+    const tw = lbl.length * 7.4 + 16, tx = Math.min(Math.max(sx - tw / 2, 4), W - tw - 4), ty = 2;
+    const tip = `<g class="tip"><line x1="${sx}" x2="${sx}" y1="${ty + 26}" y2="${sy - 9}" class="guide"/><rect x="${tx}" y="${ty}" width="${tw}" height="26" rx="8"/><text x="${tx + tw / 2}" y="${ty + 17}" text-anchor="middle">${lbl}</text></g>`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+    svg.innerHTML = g + line + dots + tip;
+  };
+  paint();
+  chartRO = new ResizeObserver(paint); chartRO.observe(svg);
 }
 
 function renderHome() {
@@ -190,7 +228,7 @@ function renderHome() {
       <article class="excard">
         <div class="exart">${SPRINT}</div>
         <div class="exbody">
-          <span class="exkick">${skill.name} · 3-yard burst</span>
+          <span class="exkick">${skill.name} · 5 m burst</span>
           <h2>Burst exercise</h2>
           <p>Explode out of your stance and beat your defender.</p>
           <div class="exbtns">
@@ -203,17 +241,19 @@ function renderHome() {
   const results = `
     <section class="hero pad">
       ${TROPHY}
-      <div class="skillname">${skill.name} · 3-yard burst</div>
+      <div class="skillname">${skill.name} · 5 m burst</div>
       <h1>${S.tests.length ? 'Your best burst' : 'Get your number'}</h1>
       ${heroStat()}
     </section>
-    <section class="section pad"><h2>Recent tests</h2>${history()}</section>`;
+    ${S.tests.length ? `<section class="section pad"><h2>Progress</h2>${chartBox()}</section>
+    <section class="section pad"><h2>All measurements</h2>${history()}</section>` : ''}`;
   $('#app').innerHTML = `${header}${tab === 'training' ? training : results}
     <p class="foot pad">Saved on this phone only.</p>
     <nav class="tabbar" aria-label="Main">
       <button data-act="tab" data-tab="training" aria-current="${tab === 'training' ? 'page' : 'false'}">${ICONS.training}<span>Training</span></button>
       <button data-act="tab" data-tab="results" aria-current="${tab === 'results' ? 'page' : 'false'}">${ICONS.trophy}<span>Results</span></button>
     </nav>`;
+  drawChart();
 }
 
 /* ---------- sheets ---------- */
@@ -227,24 +267,200 @@ function sheet(html, bind) {
 }
 function closeSheet() { const el = $('#sheet'); el.hidden = true; el.innerHTML = ''; }
 
-function measureSheet() {
-  sheet(`<h2>Log a time</h2>
-    <p>The slow-motion video test is coming in the next build. For now, have someone time a 3-yard burst from triple threat and enter it here.</p>
+/* ---------- measurement flow ---------- */
+/* M holds the video being marked; it is not saved (a reload sends you back to pick the video) */
+const M = { url: null, start: null, finish: null, factor: 1, result: null };
+const resetM = () => { if (M.url) URL.revokeObjectURL(M.url); Object.assign(M, { url: null, start: null, finish: null, factor: 1, result: null }); };
+
+function go(view) {
+  if (view === 'measure' || view === null) resetM();
+  U.view = view; render(); scrollTo(0, 0);
+}
+
+const bar = (title, back = 'back') => `<header class="mbar pad">
+  <button class="iconbtn" data-act="${back}" aria-label="Back">${ICONS.back}</button><h3>${title}</h3><span style="width:44px"></span></header>`;
+
+/* top-down picture of the setup: two marks 5 m apart, phone 4–5 m off the middle, field of view covering both */
+const SETUP = `<svg class="setup" viewBox="0 0 340 250" role="img" aria-label="Setup from above: start and finish marks 5 metres apart, phone propped 4 to 5 metres from the middle, filming from the side">
+  <rect width="340" height="250" fill="var(--wood)"/>
+  <g stroke="var(--wood2)" stroke-width="2">${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${i * 22 + 6}h340"/>`).join('')}</g>
+  <path d="M170 206L32 66H308Z" fill="#fff" fill-opacity=".38"/>
+  <path d="M40 62h260" stroke="#1a0d04" stroke-width="3" stroke-dasharray="8 7" opacity=".55"/>
+  <g fill="#f26a1b" stroke="#1a0d04" stroke-width="3" stroke-linejoin="round"><path d="M60 46l12 26H48z"/><path d="M280 46l12 26h-24z"/></g>
+  <circle cx="60" cy="40" r="11" fill="#1a0d04"/><path d="M71 40h28M84 31l12 9-12 9" stroke="#1a0d04" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Barlow, system-ui, sans-serif" font-weight="700" font-size="15" fill="#1a0d04">
+    <text x="60" y="94" text-anchor="middle">Start</text><text x="280" y="94" text-anchor="middle">Finish</text>
+  </g>
+  <g stroke="#1a0d04" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M60 22h220M60 16v12M280 16v12"/>
+    <path d="M196 76v118M190 76h12M190 194h12"/>
+  </g>
+  <g font-family="Barlow Condensed, system-ui, sans-serif" font-weight="800" fill="#1a0d04">
+    <rect x="150" y="10" width="40" height="22" rx="6" fill="var(--wood)"/><text x="170" y="27" text-anchor="middle" font-size="18">5 m</text>
+    <text x="204" y="140" font-size="18">4–5 m</text>
+  </g>
+  <rect x="146" y="200" width="48" height="26" rx="6" fill="#1a0d04"/><circle cx="170" cy="203" r="4" fill="#fff"/>
+  <text x="170" y="244" text-anchor="middle" font-family="Barlow, system-ui, sans-serif" font-weight="700" font-size="14" fill="#1a0d04">Phone on its side</text>
+</svg>`;
+
+const GUIDE_STEPS = [
+  ['Mark 5 metres', 'Put a cone, shoe or tape at the start and another 5 m away at the finish.'],
+  ['Prop up the phone', 'Stand it on its side (landscape), 4–5 m from the middle of the line, leaning on a bottle or bag. Check that both marks are in the frame.'],
+  ['Film in Slo-Mo', 'Open the Camera app, pick Slo-Mo and start recording. Then walk to the start mark.'],
+  ['Stand still, then explode', 'Hold your stance for a second, then burst past the finish mark. Stop the recording.'],
+];
+
+function renderMeasurePage() {
+  const n = S.tests.length;
+  const body = !n ? `
+    <section class="mempty pad">
+      <div class="mempty-art">${ICONS.stopwatch}</div>
+      <h2>No measurements yet</h2>
+      <p>Your first measurement is your baseline. Every one after it adds a point to your graph.</p>
+      <button class="btn" data-act="m-start">Start to measure</button>
+    </section>` : `
+    <section class="mhead pad">
+      <div><span>Latest</span><b>${fmtSec(S.tests[n - 1].seconds)}<small>s</small></b></div>
+      <div><span>Best</span><b>${fmtSec(Math.min(...S.tests.map(t => t.seconds)))}<small>s</small></b></div>
+      <div><span>Measurements</span><b>${n}</b></div>
+    </section>
+    <section class="pad">${chartBox()}</section>
+    <section class="section pad"><button class="btn" data-act="m-start">New measurement</button></section>
+    <section class="section pad"><h2>All measurements</h2>${history()}</section>`;
+  $('#app').innerHTML = bar('Burst measurement') + body + '<p class="foot pad">Saved on this phone only.</p>';
+  drawChart();
+}
+
+function renderGuide() {
+  $('#app').innerHTML = bar('How to measure', 'm-home') + `
+    <section class="pad guide">
+      ${SETUP}
+      <ol class="steps">${GUIDE_STEPS.map(([h, p], i) => `<li><span class="stepn">${i + 1}</span><div><b>${h}</b><p>${p}</p></div></li>`).join('')}</ol>
+      <button class="btn" data-act="m-film">I'm set up</button>
+    </section>`;
+}
+
+function renderFilm() {
+  $('#app').innerHTML = bar('Add your video', 'm-start') + `
+    <section class="pad guide">
+      <h2>Got your burst on video?</h2>
+      <p class="muted">Pick the Slo-Mo video you just filmed. Next, you'll mark the moment you start moving and the moment you cross the finish.</p>
+      <label class="btn" for="vid-pick">Choose video</label>
+      <input type="file" id="vid-pick" accept="video/*" hidden>
+      <label class="btn ghost" for="vid-rec">Record now</label>
+      <input type="file" id="vid-rec" accept="video/*" capture="environment" hidden>
+      <p class="muted small">Record now films at normal speed, which is less precise. The Camera app's Slo-Mo is best.</p>
+      <button class="linkbtn" data-act="m-stopwatch">Use a stopwatch time instead</button>
+    </section>`;
+  const onPick = e => { const f = e.target.files?.[0]; if (!f) return; resetM(); M.url = URL.createObjectURL(f); U.view = 'mark'; render(); };
+  $('#vid-pick').addEventListener('change', onPick);
+  $('#vid-rec').addEventListener('change', onPick);
+}
+
+const FACTORS = [[1, 'Normal speed'], [4, 'Slo-Mo 120'], [8, 'Slo-Mo 240']];
+const FRAME = 1 / 30;
+
+function renderMark() {
+  if (!M.url) { U.view = 'film'; return render(); }
+  $('#app').innerHTML = bar('Mark your burst', 'm-film') + `
+    <section class="pad mark">
+      <div class="vwrap"><video id="vid" src="${M.url}" playsinline muted preload="auto"></video></div>
+      <input type="range" id="scrub" min="0" max="1" step="0.001" value="0" aria-label="Video position">
+      <div class="frames">
+        <button class="btn ghost" data-act="m-step" data-d="-1" aria-label="Back one frame">− frame</button>
+        <button class="btn ghost" data-act="m-play" id="b-play">Play</button>
+        <button class="btn ghost" data-act="m-step" data-d="1" aria-label="Forward one frame">+ frame</button>
+      </div>
+      <div class="marks">
+        <button class="markbtn" data-act="m-set" data-k="start"><span>1 · First movement</span><b id="t-start">Set start</b></button>
+        <button class="markbtn" data-act="m-set" data-k="finish"><span>2 · Crosses finish</span><b id="t-finish">Set finish</b></button>
+      </div>
+      <fieldset class="seg"><legend>What kind of video is it?</legend>
+        ${FACTORS.map(([f, l]) => `<label><input type="radio" name="factor" value="${f}" ${M.factor === f ? 'checked' : ''}><span>${l}</span></label>`).join('')}
+      </fieldset>
+      <div class="result"><span>Your time</span><b id="t-result">--</b><p id="t-hint" class="muted small"></p></div>
+      <button class="btn" id="b-save-m" data-act="m-save" disabled>Save measurement</button>
+    </section>`;
+  const v = $('#vid'), sc = $('#scrub');
+  v.addEventListener('loadedmetadata', () => { sc.max = v.duration || 1; });
+  v.addEventListener('timeupdate', () => { sc.value = v.currentTime; });
+  v.addEventListener('pause', () => { $('#b-play').textContent = 'Play'; });
+  v.addEventListener('play', () => { $('#b-play').textContent = 'Pause'; });
+  sc.addEventListener('input', () => { v.pause(); v.currentTime = +sc.value; });
+  document.querySelectorAll('input[name=factor]').forEach(r => r.addEventListener('change', () => { M.factor = +r.value; updateMark(); }));
+  updateMark();
+}
+
+function markTime() { return M.start != null && M.finish != null && M.finish > M.start ? (M.finish - M.start) / M.factor : null; }
+
+function updateMark() {
+  const f = x => x == null ? null : `${x.toFixed(2)}s in video`;
+  $('#t-start').textContent = f(M.start) || 'Set start';
+  $('#t-finish').textContent = f(M.finish) || 'Set finish';
+  const t = markTime(), hint = $('#t-hint');
+  $('#t-result').textContent = t ? `${fmtSec(t)}s` : '--';
+  $('#b-save-m').disabled = !t;
+  hint.textContent = M.start != null && M.finish != null && M.finish <= M.start ? 'The finish has to come after the start.'
+    : t && t > 2.5 && M.factor === 1 ? 'That looks slow for 5 m. If the video plays in slow motion, pick the Slo-Mo option above.'
+    : t ? '' : 'Scrub to the first frame where you move and tap Set start, then to where you cross the finish and tap Set finish.';
+}
+
+function markAction(act, a) {
+  const v = $('#vid'); if (!v) return;
+  if (act === 'm-play') v.paused ? v.play().catch(() => {}) : v.pause();
+  else if (act === 'm-step') { v.pause(); v.currentTime = Math.min(Math.max(0, v.currentTime + FRAME * +a.dataset.d), v.duration || 0); }
+  else if (act === 'm-set') { M[a.dataset.k] = v.currentTime; updateMark(); }
+}
+
+function saveTest(seconds, method) {
+  const prev = S.tests[S.tests.length - 1];
+  S.tests.push({ id: Date.now().toString(36), at: new Date().toISOString(), seconds: Math.round(seconds * 1000) / 1000, method });
+  save();
+  M.result = { seconds, prev: prev?.seconds ?? null, n: S.tests.length };
+  U.sel = S.tests.length - 1;
+}
+
+function renderDone() {
+  if (!M.result) { U.view = 'measure'; return render(); }
+  const { seconds, prev, n } = M.result, d = prev == null ? null : prev - seconds;
+  const line = d == null ? 'This is your baseline. Beat it next time.'
+    : d > 0.004 ? `${fmtSec(d)}s faster than last time.` : d < -0.004 ? `${fmtSec(-d)}s slower than last time. Keep at it.` : 'Same as last time.';
+  $('#app').innerHTML = `<section class="done pad">
+      <span class="kick">Measurement #${n}</span>
+      <div class="big">${fmtSec(seconds)}<small>sec</small></div>
+      <p class="line">${line}</p>
+      <p class="muted">Added to your graph.</p>
+      <button class="btn dark" data-act="m-home">See my graph</button>
+    </section>`;
+}
+
+function stopwatchSheet() {
+  sheet(`<h2>Enter a stopwatch time</h2>
+    <p>Have someone time your 5 m burst, from your first movement to crossing the finish.</p>
     <form id="f-time" class="field" autocomplete="off">
       <label for="secs">Time in seconds</label>
-      <input id="secs" inputmode="decimal" placeholder="e.g. 0.85" enterkeyhint="done">
+      <input id="secs" inputmode="decimal" placeholder="e.g. 1.25" enterkeyhint="done">
     </form>
     <button class="btn" id="b-save" disabled>Save time</button>
     <button class="btn ghost" data-close>Cancel</button>`, el => {
     const inp = el.querySelector('#secs'), b = el.querySelector('#b-save');
     const val = () => { const n = parseFloat(inp.value.replace(',', '.')); return n > 0 && n < 10 ? n : null; };
     inp.addEventListener('input', () => { b.disabled = !val(); });
-    const go = e => { e?.preventDefault(); const n = val(); if (!n) return;
-      S.tests.push({ id: Date.now().toString(36), at: new Date().toISOString(), seconds: n, method: 'stopwatch' });
-      save(); closeSheet(); render(); };
-    el.querySelector('#f-time').addEventListener('submit', go);
-    b.addEventListener('click', go);
+    const ok = e => { e?.preventDefault(); const n = val(); if (!n) return; saveTest(n, 'stopwatch'); closeSheet(); U.view = 'done'; render(); };
+    el.querySelector('#f-time').addEventListener('submit', ok);
+    b.addEventListener('click', ok);
   });
+}
+
+const VIEWS = { measure: renderMeasurePage, guide: renderGuide, film: renderFilm, mark: renderMark, done: renderDone };
+
+function measureAction(act, a) {
+  if (act === 'm-start') { U.view = 'guide'; render(); scrollTo(0, 0); }
+  else if (act === 'm-home') go('measure');
+  else if (act === 'm-film') { U.view = 'film'; render(); scrollTo(0, 0); }
+  else if (act === 'm-stopwatch') stopwatchSheet();
+  else if (act === 'm-save') { const t = markTime(); if (!t) return; saveTest(t, 'video'); U.view = 'done'; render(); scrollTo(0, 0); }
+  else markAction(act, a);
 }
 
 function programSheet() {
@@ -267,7 +483,7 @@ function settingsSheet() {
     el.querySelector('#b-reset').addEventListener('click', () => {
       sheet(`<h2>Start over?</h2><p>This deletes your name, skill choice and every saved time on this phone.</p>
         <button class="btn" id="b-yes">Yes, delete everything</button><button class="btn ghost" data-close>Keep my data</button>`, el2 => {
-        el2.querySelector('#b-yes').addEventListener('click', () => { S = blank(); save(); U = { step: 0, draft: 'Etai', tab: 'training' }; closeSheet(); render(); });
+        el2.querySelector('#b-yes').addEventListener('click', () => { S = blank(); save(); resetM(); U = { step: 0, draft: 'Etai', tab: 'training', view: null, sel: null }; closeSheet(); render(); });
       });
     });
   });
@@ -277,12 +493,18 @@ function settingsSheet() {
 $('#app').addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a || a.disabled) return;
   const act = a.dataset.act;
-  if (act === 'measure') measureSheet();
+  if (act === 'measure') go('measure');
+  else if (act === 'back') go(null);
+  else if (act === 'sel') { U.sel = +a.dataset.i; render(); }
+  else if (act.startsWith('m-')) measureAction(act, a);
   else if (act === 'program') programSheet();
   else if (act === 'settings') settingsSheet();
   else if (act === 'tab') { U.tab = a.dataset.tab; render(); scrollTo(0, 0); }
 });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('g.pt')) { e.preventDefault(); U.sel = +e.target.dataset.i; render(); }
+});
 
 /* ---------- start ---------- */
 const hot = self.claude?.hot;

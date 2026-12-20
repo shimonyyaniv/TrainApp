@@ -5,14 +5,16 @@ A basketball training web app for one athlete, focused on the **first step**, th
 ## What it does (v0.1)
 - Onboarding: enter a name, pick a skill (First step for now; more skills coming)
 - **Training** tab: start the session, Measure / Workout tiles
-- **Results** tab: best burst time, improvement since the first test, recent tests
+- **Results** tab: best burst time, improvement since the first test, progress graph, all measurements
+- **Measurement** (Measure on the Burst exercise card): setup guide (5 m marks, phone 4-5 m away on its side),
+  pick or record a video, scrub to the first-movement and finish frames, save. Each measurement adds a point
+  to the graph (x = measurement #1, #2, #3...); the list below shows each one's date. Stopwatch entry as a fallback.
 - Data is saved on the phone only (localStorage); no sign-up
 
 ## Coming next
-1. Measurement: slow-motion video frame-count test (plus stopwatch entry)
-2. Day-by-day drill program with an animated coach, per-set and session timers
-3. Notifications and motivation
-4. Video analysis (parked)
+1. Day-by-day drill program with an animated coach, per-set and session timers
+2. Notifications and motivation
+3. Video analysis (parked)
 
 ## Install on a phone
 It's a static installable web app (PWA): no build step. Host the folder on any HTTPS static host
