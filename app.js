@@ -549,7 +549,7 @@ function measureAction(act, a) {
 /* ---------- training: equipment check, session builder, player ---------- */
 const TARGET_SEC = 20 * 60;           // aim for about 20 minutes
 const LEVEL_UP_AFTER = 3;             // completions at a level before moving up
-const CAT_NAME = { warmup: 'Warm-up', accel: 'Acceleration', power: 'Power', reaction: 'Reaction', footwork: 'Footwork', resisted: 'Resisted' };
+const CAT_NAME = { warmup: 'Warm-up', accel: 'Acceleration', power: 'Power', strength: 'Strength', reaction: 'Reaction', footwork: 'Footwork', resisted: 'Resisted' };
 
 const drillById = id => DRILLS.find(d => d.id === id);
 const lvlOf = id => Math.min(3, Math.max(1, S.levels?.[id]?.level || 1));
@@ -573,7 +573,7 @@ function buildSession(equip) {
   };
   pick(['warmup']); pick(['warmup']);
   // with few drills available (e.g. at home) use at most half of them, so the next session can be different
-  const MAINS = ['accel', 'power', 'reaction', 'footwork', 'resisted'];
+  const MAINS = ['accel', 'power', 'strength', 'reaction', 'footwork', 'resisted'];
   const maxMain = Math.max(3, Math.floor(DRILLS.filter(d => fits(d) && MAINS.includes(d.cat)).length / 2));
   let mains = 0;
   const room = () => mains < maxMain && planSec(plan) < TARGET_SEC - 180;
@@ -638,7 +638,7 @@ function enterPhase(ph) {
 function scheduleCue(d) {
   const lvl = cur().p.level;
   if (d.cue === 'beep') P.cueAt = Date.now() + (1500 + Math.random() * 2500);
-  if (d.cue === 'arrow') P.cueAt = Date.now() + (lvl >= 2 ? 1200 : 2000) + Math.random() * 1200;
+  if (d.cue !== 'beep') P.cueAt = Date.now() + (lvl >= 2 ? 1200 : 2000) + Math.random() * 1200;
 }
 function tick() {
   if (P.paused) { P.end += 200; if (P.cueAt) P.cueAt += 200; return; }
@@ -653,9 +653,14 @@ function tick() {
 }
 function fireCue() {
   const { d, p } = cur(), el = $('#p-cue');
+  const gap = () => Date.now() + (p.level >= 3 ? 1500 : p.level === 2 ? 2000 : 2800) + Math.random() * 1200;
   if (d.cue === 'beep') { beep(1500, 500); P.cueShown = 'GO'; P.cueAt = 0; }
-  else { const dir = Math.random() < 0.5 ? '←' : '→'; beep(dir === '←' ? 700 : 1100, 200); P.cueShown = dir;
-    P.cueAt = Date.now() + (p.level >= 2 ? 1500 : 2500) + Math.random() * 1000; }
+  else if (d.cue === 'beeps') { beep(1500, 350); P.cueShown = 'GO'; P.cueAt = gap(); }
+  else {
+    const dirs = d.cue === 'arrow4' ? (p.level === 1 ? ['↑', '←', '→'] : ['↑', '↓', '←', '→']) : ['←', '→'];
+    const dir = dirs[Math.floor(Math.random() * dirs.length)];
+    beep({ '←': 700, '→': 1100, '↑': 1400, '↓': 500 }[dir], 200); P.cueShown = dir; P.cueAt = gap();
+  }
   if (el) { el.textContent = P.cueShown; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 }
 function nextPhase() {
@@ -683,7 +688,7 @@ function renderPlay() {
         <button class="btn ghost" data-act="t-feel" data-f="easy">Too easy</button></div></div>` : `
       <div class="p-phase">${label}</div>
       <div class="p-time" id="p-time">${P.left}</div>
-      <div class="p-cue" id="p-cue" aria-live="assertive">${P.phase === 'work' && d.cue ? (P.cueShown || (d.cue === 'beep' ? 'Wait…' : '')) : ''}</div>
+      <div class="p-cue" id="p-cue" aria-live="assertive">${P.phase === 'work' && d.cue ? (P.cueShown || (/beep/.test(d.cue) ? 'Wait…' : '')) : ''}</div>
       <ul class="p-how">${d.how.map(h => `<li>${h}</li>`).join('')}</ul>
       <div class="p-ctrl">
         <button class="btn ghost" data-act="t-pause">${P.paused ? 'Resume' : 'Pause'}</button>

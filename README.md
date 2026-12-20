@@ -19,7 +19,7 @@ A basketball training web app for one athlete, focused on the **first step**, th
 - **Levels**: each drill has 3 levels; it moves up after 3 completions or a "Too easy", down after "Too hard".
 
 ## Drill library (`drills.js`)
-Each drill has: category, what it trains, goals, equipment, how-to steps, 3 levels (sets, work, rest) and a source.
+33 drills (17 main drills need no equipment). Each drill has: category, what it trains, goals, equipment, how-to steps, 3 levels (sets, work, rest) and a source.
 Sources: NSCA *Developing Speed* (ed. Ian Jeffreys), NSCA *Developing Agility and Quickness* 2nd ed. (ed. Jay Dawes),
 NSCA Kinetic Select, and meta-analyses on plyometric and resisted-sprint training. Descriptions are our own words.
 

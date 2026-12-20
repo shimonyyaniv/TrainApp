@@ -6,7 +6,8 @@
     equip                equipment it needs (empty = nothing). Keys are in EQUIPMENT below.
     how                  short steps, in our own words
     levels               3 levels, each { label, sets, work, rest, note }  (work/rest in seconds)
-    cue                  optional in-set cue the app gives: 'beep' (random GO) or 'arrow' (random left/right)
+    cue                  optional in-set cue: 'beep' (one random GO), 'beeps' (repeated random GOs),
+                         'arrow' (random left/right), 'arrow4' (random forward/back/left/right)
     source               where the drill comes from
 */
 const EQUIPMENT = [
@@ -35,6 +36,7 @@ const SRC = {
   resisted: 'Resisted sprint training meta-analyses (Sports Medicine Open 2024; Frontiers in Physiology 2025)',
   steps: 'Initial step patterns for multidirectional acceleration (Journal of Human Kinetics)',
   warm: 'Standard dynamic warm-up (NSCA)',
+  strength: 'NSCA, Essentials of Strength Training and Conditioning (single-leg and isometric work)',
 };
 
 const DRILLS = [
@@ -195,5 +197,90 @@ const DRILLS = [
       { label: 'Slide 2, sprint 5 m', sets: 4, work: 12, rest: 40 },
       { label: 'Slide 3, sprint 5 m, both sides', sets: 5, work: 12, rest: 45 },
       { label: 'Slide 4, sprint 10 m', sets: 5, work: 15, rest: 60 }],
+    source: SRC.agility },
+  /* ---------- no equipment, small room (about 3 m) ---------- */
+  { id: 'leanstep', name: 'Lean & 2-step burst', cat: 'accel', trains: ['acceleration', 'first-step'], goals: ['first-step'], equip: [],
+    how: ['Stand tall, then lean forward from the ankles.', 'Catch the fall with 2 short, explosive steps.', 'Walk back and repeat. Fits in a small room.'],
+    levels: [
+      { label: 'From standing', sets: 3, work: 20, rest: 30, note: '4–5 reps per set' },
+      { label: 'From your basketball stance', sets: 4, work: 20, rest: 30 },
+      { label: 'From triple threat, 3 steps', sets: 4, work: 20, rest: 40 }],
+    source: SRC.speed },
+  { id: 'squatjump', name: 'Squat jumps', cat: 'power', trains: ['jump', 'first-step'], goals: ['first-step', 'vertical'], equip: [],
+    how: ['Feet shoulder width, sit into a half squat.', 'Explode straight up, arms swing high.', 'Land soft, reset, and go again.'],
+    levels: [
+      { label: 'Pause 2 s at the bottom', sets: 3, work: 20, rest: 40, note: '5 jumps per set' },
+      { label: 'Jump, land, jump again', sets: 3, work: 20, rest: 45 },
+      { label: 'Fast, minimal ground time', sets: 4, work: 15, rest: 45 }],
+    source: SRC.plyo },
+  { id: 'linehops', name: 'Line hops', cat: 'power', trains: ['jump', 'lateral', 'first-step'], goals: ['first-step', 'defense'], equip: [],
+    how: ['Pick a line on the floor, or imagine one.', 'Hop side to side over it, feet together.', 'Tiny, quick hops on the balls of your feet.'],
+    levels: [
+      { label: 'Two feet, side to side', sets: 3, work: 15, rest: 30 },
+      { label: 'Two feet, side to side and front to back', sets: 3, work: 20, rest: 30 },
+      { label: 'One foot, side to side', sets: 4, work: 15, rest: 30, note: 'Switch feet each set' }],
+    source: SRC.plyo },
+  { id: 'singlehop', name: 'Single-leg hops', cat: 'power', trains: ['jump', 'first-step'], goals: ['first-step', 'vertical'], equip: [],
+    how: ['Stand on one leg.', 'Hop forward, land on the same leg and hold 2 s.', 'Knee stays over the toes on every landing.'],
+    levels: [
+      { label: 'Small hops, stick each one', sets: 3, work: 20, rest: 40, note: '10 s each leg' },
+      { label: 'Longer hops, stick each one', sets: 3, work: 20, rest: 40 },
+      { label: '3 hops in a row, then hold', sets: 4, work: 20, rest: 45 }],
+    source: SRC.plyo },
+  { id: 'glutebridge', name: 'Single-leg glute bridge', cat: 'strength', trains: ['first-step', 'acceleration'], goals: ['first-step'], equip: [],
+    how: ['Lie on your back, one foot flat, the other leg up.', 'Drive through the heel and lift your hips high.', 'Squeeze at the top, lower slowly.'],
+    levels: [
+      { label: 'Two feet, 2 s squeeze', sets: 2, work: 30, rest: 30 },
+      { label: 'One leg, switch each set', sets: 4, work: 25, rest: 25 },
+      { label: 'One leg, 5 s hold at the top', sets: 4, work: 30, rest: 25 }],
+    source: SRC.strength },
+  { id: 'isosplit', name: 'Split squat hold', cat: 'strength', trains: ['first-step', 'acceleration'], goals: ['first-step'], equip: [],
+    how: ['Long lunge, back knee just off the floor.', 'Chest up, front shin vertical.', 'Hold it. Push the floor away hard.'],
+    levels: [
+      { label: 'Hold 20 s each side', sets: 2, work: 40, rest: 30 },
+      { label: 'Hold 30 s each side, lower', sets: 2, work: 60, rest: 30 },
+      { label: 'Slow split squats, 3 s down', sets: 3, work: 40, rest: 30 }],
+    source: SRC.strength },
+  { id: 'calfraise', name: 'Single-leg calf raises', cat: 'strength', trains: ['first-step', 'jump'], goals: ['first-step', 'vertical'], equip: [],
+    how: ['Stand on one leg, lightly touching a wall or door for balance.', 'Rise as high as you can on the ball of the foot.', 'Lower slowly.'],
+    levels: [
+      { label: 'Two feet, slow', sets: 2, work: 30, rest: 20 },
+      { label: 'One leg, switch each set', sets: 4, work: 25, rest: 20 },
+      { label: 'One leg, fast up, 3 s down', sets: 4, work: 30, rest: 20 }],
+    source: SRC.strength },
+  { id: 'reactstep', name: 'Reaction first step', cat: 'reaction', trains: ['reaction', 'first-step'], goals: ['first-step'], equip: [], cue: 'beeps',
+    how: ['Get in your stance and stay ready.', 'Every time the phone beeps, explode 2 steps forward.', 'Back to your spot, wait for the next beep.'],
+    levels: [
+      { label: 'From your stance', sets: 3, work: 20, rest: 40 },
+      { label: 'From triple threat', sets: 4, work: 20, rest: 40 },
+      { label: 'Faster beeps', sets: 4, work: 25, rest: 40 }],
+    source: SRC.agility },
+  { id: 'fourway', name: 'Four-way reaction', cat: 'reaction', trains: ['reaction', 'first-step', 'lateral'], goals: ['first-step', 'defense'], equip: [], cue: 'arrow4',
+    how: ['Stance facing the phone.', 'An arrow shows forward, back, left or right.', 'Explode 2 steps that way, then back to the middle.'],
+    levels: [
+      { label: 'Forward, left, right', sets: 3, work: 20, rest: 40 },
+      { label: 'All four directions', sets: 4, work: 20, rest: 40 },
+      { label: 'All four, faster arrows', sets: 4, work: 25, rest: 40 }],
+    source: SRC.agility },
+  { id: 'shadowjab', name: 'Shadow jab & go', cat: 'footwork', trains: ['first-step'], goals: ['first-step'], equip: [],
+    how: ['Triple threat, hands where the ball would be.', 'Jab, then push off into a long, low first step.', 'Two steps, reset. Alternate sides.'],
+    levels: [
+      { label: 'Slow, perfect form', sets: 3, work: 20, rest: 30 },
+      { label: 'Full speed jab & go', sets: 4, work: 20, rest: 35 },
+      { label: 'Jab, cross-over step, go', sets: 4, work: 20, rest: 35 }],
+    source: SRC.steps },
+  { id: 'fastfeet', name: 'Fast feet to first step', cat: 'footwork', trains: ['first-step', 'reaction'], goals: ['first-step', 'defense'], equip: [], cue: 'beeps',
+    how: ['Stance, chop your feet as fast as you can.', 'On the beep, explode one big first step.', 'Back to fast feet straight away.'],
+    levels: [
+      { label: 'Fast feet, step forward', sets: 3, work: 20, rest: 40 },
+      { label: 'Step forward or sideways, you choose', sets: 3, work: 25, rest: 40 },
+      { label: 'Faster beeps', sets: 4, work: 25, rest: 40 }],
+    source: SRC.agility },
+  { id: 'dropstep', name: 'Drop step & recover', cat: 'footwork', trains: ['lateral', 'first-step'], goals: ['first-step', 'defense'], equip: [],
+    how: ['Defensive stance.', 'Swing one foot back and open the hips (drop step).', 'Two quick slides, then back to the middle. Alternate sides.'],
+    levels: [
+      { label: 'Controlled', sets: 3, work: 20, rest: 30 },
+      { label: 'Quick, stay low', sets: 3, work: 20, rest: 30 },
+      { label: 'Drop step into a 2-step sprint', sets: 4, work: 20, rest: 35 }],
     source: SRC.agility },
 ];
