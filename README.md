@@ -11,6 +11,18 @@ A basketball training web app for one athlete, focused on the **first step**, th
   to the graph (x = measurement #1, #2, #3...); the list below shows each one's date. Stopwatch entry as a fallback.
 - Data is saved on the phone only (localStorage); no sign-up
 
+- **Workout** (Start workout): asks where he trains (Home / Outside / Court / Gym) and what equipment he has,
+  then builds a ~20-minute session from the drill library (`drills.js`): 2 warm-ups plus main drills from
+  different categories, only drills his equipment allows, preferring the drills he hasn't done for longest.
+  The player runs each drill with a get-ready countdown, work/rest timers with beeps, set dots, and audio/visual
+  cues for reaction drills. After each drill: Too hard / Just right / Too easy. Every session is remembered.
+- **Levels**: each drill has 3 levels; it moves up after 3 completions or a "Too easy", down after "Too hard".
+
+## Drill library (`drills.js`)
+Each drill has: category, what it trains, goals, equipment, how-to steps, 3 levels (sets, work, rest) and a source.
+Sources: NSCA *Developing Speed* (ed. Ian Jeffreys), NSCA *Developing Agility and Quickness* 2nd ed. (ed. Jay Dawes),
+NSCA Kinetic Select, and meta-analyses on plyometric and resisted-sprint training. Descriptions are our own words.
+
 ## Coming next
 1. Day-by-day drill program with an animated coach, per-set and session timers
 2. Notifications and motivation

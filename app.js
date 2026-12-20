@@ -1,7 +1,7 @@
 {
 /* ---------- storage (one player, on this phone) ---------- */
 const KEY = 'firststep.v1';
-const blank = () => ({ v: 1, name: '', skill: null, tests: [], workouts: [] });
+const blank = () => ({ v: 1, name: '', skill: null, tests: [], workouts: [], levels: {}, equip: null, place: null });
 let S = blank();
 try { const raw = localStorage.getItem(KEY); if (raw) S = { ...blank(), ...JSON.parse(raw) }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -102,6 +102,7 @@ const activeDays = () => {
 /* ---------- views ---------- */
 function render() {
   if (U.view !== 'rec' && typeof stopCamera === 'function') stopCamera();
+  if (U.view !== 'play' && typeof P === 'object') clearInterval(P.timer);
   if (!S.name || !S.skill) return renderOnboarding();
   if (U.view && VIEWS[U.view]) return VIEWS[U.view]();
   renderHome();
@@ -233,7 +234,7 @@ function renderHome() {
           <h2>Burst exercise</h2>
           <p>Explode out of your stance and beat your defender.</p>
           <div class="exbtns">
-            <button class="btn" data-act="${S.tests.length ? 'program' : 'measure'}">${S.tests.length ? 'Start' : 'Start: baseline test'}</button>
+            <button class="btn" data-act="t-start">Start workout</button>
             <button class="btn ghost" data-act="measure">${ICONS.stopwatch}Measure</button>
           </div>
         </div>
@@ -530,7 +531,8 @@ function stopwatchSheet() {
   });
 }
 
-const VIEWS = { measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone };
+const VIEWS = { measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone,
+  equip: renderEquip, plan: renderPlan, play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
 
 function measureAction(act, a) {
   if (act === 'm-start') { U.view = 'guide'; render(); scrollTo(0, 0); }
@@ -544,10 +546,214 @@ function measureAction(act, a) {
   else markAction(act, a);
 }
 
-function programSheet() {
-  sheet(`<h2>Workout program</h2>
-    <p>Coming soon: a day-by-day first-step program with a coach who does every drill with you, a timer for each set and one for the whole session.</p>
-    <button class="btn" data-close>Got it</button>`);
+/* ---------- training: equipment check, session builder, player ---------- */
+const TARGET_SEC = 20 * 60;           // aim for about 20 minutes
+const LEVEL_UP_AFTER = 3;             // completions at a level before moving up
+const CAT_NAME = { warmup: 'Warm-up', accel: 'Acceleration', power: 'Power', reaction: 'Reaction', footwork: 'Footwork', resisted: 'Resisted' };
+
+const drillById = id => DRILLS.find(d => d.id === id);
+const lvlOf = id => Math.min(3, Math.max(1, S.levels?.[id]?.level || 1));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const drillSec = (d, level) => { const L = d.levels[level - 1]; return L.sets * (L.work + L.rest) - L.rest + 20; };
+const planSec = plan => plan.reduce((t, p) => t + drillSec(drillById(p.id), p.level), 0);
+const fmtMin = s => `${Math.max(1, Math.round(s / 60))} min`;
+
+function buildSession(equip) {
+  const have = new Set(equip), used = new Set(), plan = [];
+  const fits = d => d.goals.includes(S.skill) && d.equip.every(e => have.has(e));
+  // when each drill was last done (session index); never done = -1. Picking the oldest keeps sessions different.
+  const last = {};
+  S.workouts.forEach((w, i) => (w.drills || []).forEach(x => { last[x.id] = i; }));
+  const pick = cats => {
+    const pool = DRILLS.filter(d => fits(d) && cats.includes(d.cat) && !used.has(d.id));
+    if (!pool.length) return false;
+    const oldest = Math.min(...pool.map(d => last[d.id] ?? -1));
+    const d = shuffle(pool.filter(x => (last[x.id] ?? -1) === oldest))[0];
+    used.add(d.id); plan.push({ id: d.id, level: lvlOf(d.id) }); return true;
+  };
+  pick(['warmup']); pick(['warmup']);
+  // with few drills available (e.g. at home) use at most half of them, so the next session can be different
+  const MAINS = ['accel', 'power', 'reaction', 'footwork', 'resisted'];
+  const maxMain = Math.max(3, Math.floor(DRILLS.filter(d => fits(d) && MAINS.includes(d.cat)).length / 2));
+  let mains = 0;
+  const room = () => mains < maxMain && planSec(plan) < TARGET_SEC - 180;
+  for (const c of shuffle(MAINS)) if (room() && pick([c])) mains++;
+  while (room() && pick(MAINS)) mains++;
+  return plan;
+}
+
+/* equipment question */
+function renderEquip() {
+  const sel = new Set(U.equip || S.equip || PLACES[0].equip);
+  const place = U.place || S.place || null;
+  $('#app').innerHTML = bar('Before you start') + `
+    <section class="pad guide">
+      <h2>Where are you training today?</h2>
+      <div class="places">${PLACES.map(p => `<button class="place" data-act="t-place" data-id="${p.id}" aria-pressed="${place === p.id}"><b>${p.name}</b><span>${p.desc}</span></button>`).join('')}</div>
+      <h2 style="margin-top:8px">What do you have?</h2>
+      <div class="equips">${EQUIPMENT.map(e => `<label class="equip"><input type="checkbox" id="eq-${e.id}" value="${e.id}" ${sel.has(e.id) ? 'checked' : ''}><span>${e.name}</span></label>`).join('')}</div>
+      <button class="btn" data-act="t-build">Build my session</button>
+    </section>`;
+  document.querySelectorAll('.equip input').forEach(i => i.addEventListener('change', () => { U.equip = [...document.querySelectorAll('.equip input:checked')].map(x => x.value); }));
+}
+
+/* session preview */
+function renderPlan() {
+  if (!U.plan?.length) { U.view = 'equip'; return render(); }
+  const eq = U.equip || [];
+  $('#app').innerHTML = bar("Today's session", 't-equip') + `
+    <section class="pad guide">
+      <div class="planhead"><div><b>${fmtMin(planSec(U.plan))}</b><span>${U.plan.length} drills</span></div>
+        <p class="muted small">${eq.length ? 'With: ' + eq.map(id => EQUIPMENT.find(e => e.id === id)?.short).join(', ') : 'No equipment'}</p></div>
+      <ol class="plan">${U.plan.map((p, i) => { const d = drillById(p.id), L = d.levels[p.level - 1];
+        return `<li><span class="pnum">${i + 1}</span><div><b>${d.name}</b><span class="lv">Level ${p.level} · ${L.label}</span>
+          <span class="muted small">${CAT_NAME[d.cat]} · ${L.sets} × ${L.work}s, rest ${L.rest}s</span></div></li>`; }).join('')}</ol>
+      <button class="btn" data-act="t-play">Start session</button>
+      <button class="btn ghost" data-act="t-shuffle">Shuffle drills</button>
+    </section>`;
+}
+
+/* ---------- player ---------- */
+const P = { i: 0, set: 1, phase: 'ready', end: 0, left: 0, paused: false, timer: null, cueAt: 0, cueShown: '', results: [] };
+const READY_SEC = 10;
+
+function startSession() {
+  Object.assign(P, { i: 0, set: 1, phase: 'ready', paused: false, results: U.plan.map(p => ({ id: p.id, level: p.level, done: false, feel: null })) });
+  navigator.wakeLock?.request?.('screen').then(l => { R.lock = l; }).catch(() => {});
+  beep(1, 1);
+  U.view = 'play'; enterPhase('ready');
+}
+function cur() { const p = U.plan[P.i], d = drillById(p.id); return { p, d, L: d.levels[p.level - 1] }; }
+function enterPhase(ph) {
+  P.phase = ph;
+  const { L, d } = cur();
+  const sec = ph === 'ready' ? READY_SEC : ph === 'work' ? L.work : ph === 'rest' ? L.rest : 0;
+  P.end = Date.now() + sec * 1000; P.left = sec;
+  P.cueShown = ''; P.cueAt = 0;
+  if (ph === 'work') { beep(1320, 450); if (d.cue) scheduleCue(d); }
+  renderPlay();
+  clearInterval(P.timer);
+  if (sec) P.timer = setInterval(tick, 200);
+}
+function scheduleCue(d) {
+  const lvl = cur().p.level;
+  if (d.cue === 'beep') P.cueAt = Date.now() + (1500 + Math.random() * 2500);
+  if (d.cue === 'arrow') P.cueAt = Date.now() + (lvl >= 2 ? 1200 : 2000) + Math.random() * 1200;
+}
+function tick() {
+  if (P.paused) { P.end += 200; if (P.cueAt) P.cueAt += 200; return; }
+  const left = Math.ceil((P.end - Date.now()) / 1000);
+  if (left !== P.left) {
+    P.left = left;
+    if ((P.phase === 'ready' || P.phase === 'rest') && left > 0 && left <= 3) beep(880, 150);
+    const t = $('#p-time'); if (t) t.textContent = Math.max(0, left);
+  }
+  if (P.phase === 'work' && P.cueAt && Date.now() >= P.cueAt) fireCue();
+  if (Date.now() >= P.end) nextPhase();
+}
+function fireCue() {
+  const { d, p } = cur(), el = $('#p-cue');
+  if (d.cue === 'beep') { beep(1500, 500); P.cueShown = 'GO'; P.cueAt = 0; }
+  else { const dir = Math.random() < 0.5 ? '←' : '→'; beep(dir === '←' ? 700 : 1100, 200); P.cueShown = dir;
+    P.cueAt = Date.now() + (p.level >= 2 ? 1500 : 2500) + Math.random() * 1000; }
+  if (el) { el.textContent = P.cueShown; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+}
+function nextPhase() {
+  const { L } = cur();
+  if (P.phase === 'ready') return enterPhase('work');
+  if (P.phase === 'work') { beep(660, 120); setTimeout(() => beep(660, 120), 180);
+    if (P.set < L.sets) return enterPhase('rest');
+    P.results[P.i].done = true; return enterPhase('rate'); }
+  if (P.phase === 'rest') { P.set++; return enterPhase('work'); }
+}
+function nextDrill() {
+  clearInterval(P.timer);
+  if (P.i + 1 >= U.plan.length) return finishSession();
+  P.i++; P.set = 1; enterPhase('ready');
+}
+
+function renderPlay() {
+  const { d, L, p } = cur(), n = U.plan.length;
+  const label = { ready: 'Get ready', work: 'Go', rest: 'Rest', rate: 'Drill done' }[P.phase];
+  const dots = Array.from({ length: L.sets }, (_, k) => `<i class="${k + 1 < P.set || (k + 1 === P.set && P.phase === 'rate') ? 'fin' : k + 1 === P.set ? 'on' : ''}"></i>`).join('');
+  const body = P.phase === 'rate' ? `
+      <div class="p-rate"><h2>How was ${esc(d.name)}?</h2>
+        <div class="rates"><button class="btn ghost" data-act="t-feel" data-f="hard">Too hard</button>
+        <button class="btn" data-act="t-feel" data-f="ok">Just right</button>
+        <button class="btn ghost" data-act="t-feel" data-f="easy">Too easy</button></div></div>` : `
+      <div class="p-phase">${label}</div>
+      <div class="p-time" id="p-time">${P.left}</div>
+      <div class="p-cue" id="p-cue" aria-live="assertive">${P.phase === 'work' && d.cue ? (P.cueShown || (d.cue === 'beep' ? 'Wait…' : '')) : ''}</div>
+      <ul class="p-how">${d.how.map(h => `<li>${h}</li>`).join('')}</ul>
+      <div class="p-ctrl">
+        <button class="btn ghost" data-act="t-pause">${P.paused ? 'Resume' : 'Pause'}</button>
+        <button class="btn ghost" data-act="t-skip">${P.phase === 'ready' ? 'Start now' : P.phase === 'rest' ? 'Skip rest' : 'Next set'}</button>
+      </div>`;
+  $('#app').innerHTML = `<section class="play ph-${P.phase}">
+    <header class="p-top pad"><button class="iconbtn" data-act="t-quit" aria-label="End session">✕</button><span>Drill ${P.i + 1} of ${n}</span><span style="width:44px"></span></header>
+    <div class="pad p-main">
+      <div class="p-name"><h1>${d.name}</h1><span>Level ${p.level} · ${L.label}${L.note ? ' · ' + L.note : ''}</span></div>
+      <div class="p-sets" aria-label="Set ${P.set} of ${L.sets}">${dots}<span>Set ${Math.min(P.set, L.sets)} of ${L.sets}</span></div>
+      ${body}
+    </div></section>`;
+}
+
+function finishSession(partial) {
+  clearInterval(P.timer);
+  R.lock?.release?.().catch(() => {}); R.lock = null;
+  const done = P.results.filter(r => r.done);
+  const ups = [];
+  if (done.length) {
+    S.levels = S.levels || {};
+    done.forEach(r => {
+      const st = S.levels[r.id] || { level: r.level, count: 0 };
+      if (st.level !== r.level) { st.level = r.level; st.count = 0; }
+      st.count++;
+      if (r.feel === 'easy' || (r.feel !== 'hard' && st.count >= LEVEL_UP_AFTER)) { if (st.level < 3) { st.level++; ups.push(r.id); } st.count = 0; }
+      else if (r.feel === 'hard' && st.level > 1) { st.level--; st.count = 0; }
+      S.levels[r.id] = st;
+    });
+    S.workouts.push({ at: new Date().toISOString(), place: U.place || null, equip: U.equip || [], drills: P.results, complete: !partial });
+    save();
+  }
+  U.summary = { done: done.length, total: P.results.length, ups, partial: !!partial };
+  U.plan = null; U.view = 'wdone'; render(); scrollTo(0, 0);
+}
+
+function renderWDone() {
+  const s = U.summary; if (!s) { U.view = null; return render(); }
+  $('#app').innerHTML = `<section class="done pad">
+    <span class="kick">${s.partial ? 'Session ended' : 'Session complete'}</span>
+    <div class="big">${s.done}<small>/ ${s.total}</small></div>
+    <p class="line">${s.done ? 'drills done. Nice work.' : 'No drills finished this time.'}</p>
+    ${s.ups.length ? `<p>Level up: ${s.ups.map(id => esc(drillById(id).name)).join(', ')}</p>` : ''}
+    <p class="muted">${S.workouts.length} session${S.workouts.length === 1 ? '' : 's'} so far. Next time you get different drills.</p>
+    <button class="btn dark" data-act="back">Done</button>
+  </section>`;
+}
+
+function trainAction(act, a) {
+  if (act === 't-start') { U.view = 'equip'; render(); scrollTo(0, 0); }
+  else if (act === 't-equip') { U.view = 'equip'; render(); }
+  else if (act === 't-place') {
+    const pl = PLACES.find(p => p.id === a.dataset.id); U.place = pl.id; U.equip = [...pl.equip];
+    document.querySelectorAll('.place').forEach(b => b.setAttribute('aria-pressed', b === a));
+    document.querySelectorAll('.equip input').forEach(i => { i.checked = pl.equip.includes(i.value); });
+  }
+  else if (act === 't-build' || act === 't-shuffle') {
+    if (act === 't-build') { U.equip = [...document.querySelectorAll('.equip input:checked')].map(x => x.value); S.equip = U.equip; S.place = U.place || null; save(); }
+    U.plan = buildSession(U.equip || []); U.view = 'plan'; render(); scrollTo(0, 0);
+  }
+  else if (act === 't-play') startSession();
+  else if (act === 't-pause') { P.paused = !P.paused; a.textContent = P.paused ? 'Resume' : 'Pause'; }
+  else if (act === 't-skip') { if (P.phase === 'ready') enterPhase('work'); else if (P.phase === 'work' || P.phase === 'rest') nextPhase(); }
+  else if (act === 't-feel') { P.results[P.i].feel = a.dataset.f; nextDrill(); }
+  else if (act === 't-quit') {
+    sheet(`<h2>End this session?</h2><p>Drills you finished are saved.</p>
+      <button class="btn" id="b-end">End session</button><button class="btn ghost" data-close id="b-keep">Keep going</button>`, el => {
+      el.querySelector('#b-end').addEventListener('click', () => { closeSheet(); finishSession(true); });
+    });
+  }
 }
 
 function settingsSheet() {
@@ -578,7 +784,7 @@ $('#app').addEventListener('click', e => {
   else if (act === 'back') go(null);
   else if (act === 'sel') { U.sel = +a.dataset.i; render(); }
   else if (act.startsWith('m-')) measureAction(act, a);
-  else if (act === 'program') programSheet();
+  else if (act.startsWith('t-')) trainAction(act, a);
   else if (act === 'settings') settingsSheet();
   else if (act === 'tab') { U.tab = a.dataset.tab; render(); scrollTo(0, 0); }
 });
