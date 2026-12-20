@@ -7,7 +7,7 @@ A basketball training web app for one athlete, focused on the **first step**, th
 - **Training** tab: start the session, Measure / Workout tiles
 - **Results** tab: best burst time, improvement since the first test, progress graph, all measurements
 - **Measurement** (Measure on the Burst exercise card): setup guide (5 m marks, phone 4-5 m away on its side),
-  pick or record a video, scrub to the first-movement and finish frames, save. Each measurement adds a point
+  record in-app after a 10-second countdown with beeps (or pick a Slo-Mo video), scrub to the first-movement and finish frames, save. Each measurement adds a point
   to the graph (x = measurement #1, #2, #3...); the list below shows each one's date. Stopwatch entry as a fallback.
 - Data is saved on the phone only (localStorage); no sign-up
 

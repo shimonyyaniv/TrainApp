@@ -101,6 +101,7 @@ const activeDays = () => {
 };
 /* ---------- views ---------- */
 function render() {
+  if (U.view !== 'rec' && typeof stopCamera === 'function') stopCamera();
   if (!S.name || !S.skill) return renderOnboarding();
   if (U.view && VIEWS[U.view]) return VIEWS[U.view]();
   renderHome();
@@ -269,8 +270,8 @@ function closeSheet() { const el = $('#sheet'); el.hidden = true; el.innerHTML =
 
 /* ---------- measurement flow ---------- */
 /* M holds the video being marked; it is not saved (a reload sends you back to pick the video) */
-const M = { url: null, start: null, finish: null, factor: 1, result: null };
-const resetM = () => { if (M.url) URL.revokeObjectURL(M.url); Object.assign(M, { url: null, start: null, finish: null, factor: 1, result: null }); };
+const M = { url: null, start: null, finish: null, factor: 1, result: null, live: false };
+const resetM = () => { if (M.url) URL.revokeObjectURL(M.url); Object.assign(M, { url: null, start: null, finish: null, factor: 1, result: null, live: false }); };
 
 function go(view) {
   if (view === 'measure' || view === null) resetM();
@@ -306,8 +307,8 @@ const SETUP = `<svg class="setup" viewBox="0 0 340 250" role="img" aria-label="S
 const GUIDE_STEPS = [
   ['Mark 5 metres', 'Put a cone, shoe or tape at the start and another 5 m away at the finish.'],
   ['Prop up the phone', 'Stand it on its side (landscape), 4–5 m from the middle of the line, leaning on a bottle or bag. Check that both marks are in the frame.'],
-  ['Film in Slo-Mo', 'Open the Camera app, pick Slo-Mo and start recording. Then walk to the start mark.'],
-  ['Stand still, then explode', 'Hold your stance for a second, then burst past the finish mark. Stop the recording.'],
+  ['Start the countdown', 'Tap Start. You get 10 seconds to walk to the start mark and get in your stance. It beeps on 3, 2, 1.'],
+  ['Explode on GO', 'Burst past the finish mark. Recording stops by itself a few seconds later.'],
 ];
 
 function renderMeasurePage() {
@@ -341,20 +342,97 @@ function renderGuide() {
 }
 
 function renderFilm() {
-  $('#app').innerHTML = bar('Add your video', 'm-start') + `
+  $('#app').innerHTML = bar('Film your burst', 'm-start') + `
     <section class="pad guide">
-      <h2>Got your burst on video?</h2>
-      <p class="muted">Pick the Slo-Mo video you just filmed. Next, you'll mark the moment you start moving and the moment you cross the finish.</p>
-      <label class="btn" for="vid-pick">Choose video</label>
+      <h2>Ready to film?</h2>
+      <p class="muted">The app opens the camera. Tap Start, put the phone down, and you get a 10-second countdown to get in position.</p>
+      <button class="btn" data-act="m-rec">Open camera</button>
+      <label class="btn ghost" for="vid-pick">Choose a Slo-Mo video instead</label>
       <input type="file" id="vid-pick" accept="video/*" hidden>
-      <label class="btn ghost" for="vid-rec">Record now</label>
-      <input type="file" id="vid-rec" accept="video/*" capture="environment" hidden>
-      <p class="muted small">Record now films at normal speed, which is less precise. The Camera app's Slo-Mo is best.</p>
       <button class="linkbtn" data-act="m-stopwatch">Use a stopwatch time instead</button>
     </section>`;
-  const onPick = e => { const f = e.target.files?.[0]; if (!f) return; resetM(); M.url = URL.createObjectURL(f); U.view = 'mark'; render(); };
-  $('#vid-pick').addEventListener('change', onPick);
-  $('#vid-rec').addEventListener('change', onPick);
+  $('#vid-pick').addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; resetM(); M.url = URL.createObjectURL(f); U.view = 'mark'; render(); });
+}
+
+/* ---------- in-app recording with a 10-second countdown ---------- */
+const COUNT = 10, PRE_ROLL = 2, AFTER_GO = 6; // start recording 2 s before GO, stop 6 s after
+const R = { stream: null, rec: null, chunks: [], timers: [], audio: null, lock: null };
+function stopCamera() {
+  R.timers.forEach(clearTimeout); R.timers = [];
+  if (R.rec && R.rec.state !== 'inactive') { R.rec.onstop = null; try { R.rec.stop(); } catch (e) {} }
+  R.rec = null; R.chunks = [];
+  R.stream?.getTracks().forEach(t => t.stop()); R.stream = null;
+  R.lock?.release?.().catch(() => {}); R.lock = null;
+}
+function beep(freq, ms) {
+  try {
+    const ac = R.audio || (R.audio = new (window.AudioContext || window.webkitAudioContext)());
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = freq; o.connect(g); g.connect(ac.destination);
+    g.gain.setValueAtTime(0.4, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + ms / 1000);
+    o.start(); o.stop(ac.currentTime + ms / 1000);
+  } catch (e) {}
+}
+function pickMime() {
+  const opts = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+  return window.MediaRecorder && opts.find(m => MediaRecorder.isTypeSupported?.(m)) || '';
+}
+
+function renderRec() {
+  $('#app').innerHTML = `<section class="rec">
+    <video id="cam" playsinline muted autoplay></video>
+    <div class="rec-top pad"><button class="iconbtn" data-act="m-film" aria-label="Back">${ICONS.back}</button><span id="rec-state">Camera</span><span style="width:44px"></span></div>
+    <div class="rec-count" id="rec-count" aria-live="assertive"></div>
+    <div class="rec-bottom pad">
+      <p id="rec-msg">Prop the phone on its side so you can see both marks.</p>
+      <button class="btn" id="b-rec" data-act="m-rec-go" disabled>Start 10-second countdown</button>
+    </div>
+  </section>`;
+  stopCamera();
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return recFail('This browser can\'t record here.');
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } }, audio: false })
+    .then(st => {
+      if (U.view !== 'rec') { st.getTracks().forEach(t => t.stop()); return; }
+      R.stream = st; const v = $('#cam'); v.srcObject = st; v.play?.().catch(() => {});
+      $('#b-rec').disabled = false;
+    })
+    .catch(() => recFail('The camera is blocked. Allow camera access for this site in Settings, or choose a video instead.'));
+}
+function recFail(msg) {
+  const m = $('#rec-msg'); if (m) m.textContent = msg;
+  const b = $('#b-rec'); if (b) { b.textContent = 'Choose a video instead'; b.disabled = false; b.dataset.act = 'm-film'; }
+}
+
+function recGo() {
+  if (!R.stream) return;
+  beep(1, 1); // unlock audio inside the tap
+  navigator.wakeLock?.request?.('screen').then(l => { R.lock = l; }).catch(() => {});
+  const b = $('#b-rec'); b.textContent = 'Cancel'; b.dataset.act = 'm-rec-cancel'; b.classList.add('ghost');
+  $('#rec-msg').textContent = 'Go to the start mark and get in your stance.';
+  const show = n => { const c = $('#rec-count'); if (c) { c.textContent = n; c.classList.toggle('go', n === 'GO'); } };
+  for (let i = 0; i <= COUNT; i++) {
+    R.timers.push(setTimeout(() => {
+      const left = COUNT - i;
+      if (left === 0) { show('GO'); beep(1320, 600); $('#rec-msg').textContent = 'Explode!'; }
+      else { show(left); if (left <= 3) beep(880, 180); }
+      if (left === PRE_ROLL) startRecording();
+    }, i * 1000));
+  }
+  R.timers.push(setTimeout(() => { if (R.rec && R.rec.state !== 'inactive') R.rec.stop(); }, (COUNT + AFTER_GO) * 1000));
+}
+function startRecording() {
+  const mime = pickMime();
+  try { R.rec = new MediaRecorder(R.stream, mime ? { mimeType: mime } : undefined); } catch (e) { return recFail('Recording failed to start.'); }
+  R.chunks = [];
+  R.rec.ondataavailable = e => { if (e.data?.size) R.chunks.push(e.data); };
+  R.rec.onstop = () => {
+    const blob = new Blob(R.chunks, { type: R.rec?.mimeType || mime || 'video/webm' });
+    stopCamera(); resetM();
+    M.url = URL.createObjectURL(blob); M.factor = 1; M.live = true;
+    U.view = 'mark'; render();
+  };
+  R.rec.start(250);
+  const st = $('#rec-state'); if (st) { st.textContent = '● Recording'; st.classList.add('on'); }
 }
 
 const FACTORS = [[1, 'Normal speed'], [4, 'Slo-Mo 120'], [8, 'Slo-Mo 240']];
@@ -375,7 +453,7 @@ function renderMark() {
         <button class="markbtn" data-act="m-set" data-k="start"><span>1 · First movement</span><b id="t-start">Set start</b></button>
         <button class="markbtn" data-act="m-set" data-k="finish"><span>2 · Crosses finish</span><b id="t-finish">Set finish</b></button>
       </div>
-      <fieldset class="seg"><legend>What kind of video is it?</legend>
+      <fieldset class="seg" ${M.live ? 'hidden' : ''}><legend>What kind of video is it?</legend>
         ${FACTORS.map(([f, l]) => `<label><input type="radio" name="factor" value="${f}" ${M.factor === f ? 'checked' : ''}><span>${l}</span></label>`).join('')}
       </fieldset>
       <div class="result"><span>Your time</span><b id="t-result">--</b><p id="t-hint" class="muted small"></p></div>
@@ -408,7 +486,7 @@ function updateMark() {
 function markAction(act, a) {
   const v = $('#vid'); if (!v) return;
   if (act === 'm-play') v.paused ? v.play().catch(() => {}) : v.pause();
-  else if (act === 'm-step') { v.pause(); v.currentTime = Math.min(Math.max(0, v.currentTime + FRAME * +a.dataset.d), v.duration || 0); }
+  else if (act === 'm-step') { v.pause(); v.currentTime = Math.min(Math.max(0, v.currentTime + (M.live ? 1 / 60 : FRAME) * +a.dataset.d), v.duration || 0); }
   else if (act === 'm-set') { M[a.dataset.k] = v.currentTime; updateMark(); }
 }
 
@@ -452,13 +530,16 @@ function stopwatchSheet() {
   });
 }
 
-const VIEWS = { measure: renderMeasurePage, guide: renderGuide, film: renderFilm, mark: renderMark, done: renderDone };
+const VIEWS = { measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone };
 
 function measureAction(act, a) {
   if (act === 'm-start') { U.view = 'guide'; render(); scrollTo(0, 0); }
   else if (act === 'm-home') go('measure');
   else if (act === 'm-film') { U.view = 'film'; render(); scrollTo(0, 0); }
   else if (act === 'm-stopwatch') stopwatchSheet();
+  else if (act === 'm-rec') { U.view = 'rec'; render(); }
+  else if (act === 'm-rec-go') recGo();
+  else if (act === 'm-rec-cancel') { U.view = 'rec'; render(); }
   else if (act === 'm-save') { const t = markTime(); if (!t) return; saveTest(t, 'video'); U.view = 'done'; render(); scrollTo(0, 0); }
   else markAction(act, a);
 }
