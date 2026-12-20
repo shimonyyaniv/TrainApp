@@ -4,7 +4,7 @@ A basketball training web app for one athlete, focused on the **first step**, th
 
 ## What it does (v0.1)
 - Onboarding: enter a name, pick a skill (First step for now; more skills coming)
-- **Training** tab: start the session, Measure / Workout tiles, a monthly calendar with check marks and a streak
+- **Training** tab: start the session, Measure / Workout tiles
 - **Results** tab: best burst time, improvement since the first test, recent tests
 - Data is saved on the phone only (localStorage); no sign-up
 

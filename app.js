@@ -7,7 +7,7 @@ try { const raw = localStorage.getItem(KEY); if (raw) S = { ...blank(), ...JSON.
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 /* ui-only state (kept across hot reloads) */
-let U = { step: 0, draft: 'Etai', month: null, tab: 'training' };
+let U = { step: 0, draft: 'Etai', tab: 'training' };
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -33,11 +33,8 @@ const ICONS = {
   stopwatch: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="23" r="13"/><path d="M20 23l5-6M16 4h8M20 4v6M31 10l3-3"/></svg>',
   program: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="30" height="27" rx="5"/><path d="M5 16h30M13 4v7M27 4v7M14 26l4 4 8-8"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
-  prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
-  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   training: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v6M7 8v12M21 8v12M25 11v6M7 14h14"/></svg>',
   trophy: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h12v7a6 6 0 0 1-12 0V4zM8 7H4v2a4 4 0 0 0 4 4M20 7h4v2a4 4 0 0 1-4 4M14 17v4M9 24h10M11 21h6"/></svg>',
-  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
 };
 
 /* athlete exploding out of a triple-threat stance, ball low on the drive side */
@@ -101,14 +98,6 @@ const activeDays = () => {
   S.workouts.forEach(w => set.add(dayKey(new Date(w.at))));
   return set;
 };
-const streaks = days => {
-  let cur = 0; const d = new Date();
-  if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1); // today not done yet keeps yesterday's streak alive
-  while (days.has(dayKey(d))) { cur++; d.setDate(d.getDate() - 1); }
-  const now = new Date(), thisMonth = [...days].filter(k => k.startsWith(`${now.getFullYear()}-${pad2(now.getMonth() + 1)}`)).length;
-  return { cur, thisMonth, total: days.size };
-};
-
 /* ---------- views ---------- */
 function render() {
   if (!S.name || !S.skill) return renderOnboarding();
@@ -180,31 +169,6 @@ function heroStat() {
   return `<div class="stat"><div class="big">${fmtSec(best)}<small>sec</small></div><div class="meta">${meta}</div></div>`;
 }
 
-function calendar() {
-  const now = new Date();
-  if (!U.month) U.month = { y: now.getFullYear(), m: now.getMonth() };
-  const { y, m } = U.month;
-  const first = new Date(y, m, 1), daysIn = new Date(y, m + 1, 0).getDate();
-  const days = activeDays(), tk = todayKey();
-  const cells = [];
-  for (let i = 0; i < first.getDay(); i++) cells.push('<div class="day out"></div>');
-  for (let d = 1; d <= daysIn; d++) {
-    const date = new Date(y, m, d), k = dayKey(date);
-    const cls = ['day', days.has(k) && 'done', k === tk && 'today', date > now && k !== tk && 'future'].filter(Boolean).join(' ');
-    cells.push(`<div class="${cls}" aria-label="${date.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}${days.has(k) ? ', trained' : ''}">${days.has(k) ? ICONS.check : d}</div>`);
-  }
-  const st = streaks(days);
-  const label = first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-  const atNow = y === now.getFullYear() && m === now.getMonth();
-  return `<div class="cal">
-    <div class="cal-head"><h3>${label}</h3><div class="nav">
-      <button class="iconbtn" data-act="prev" aria-label="Previous month">${ICONS.prev}</button>
-      <button class="iconbtn" data-act="next" aria-label="Next month" ${atNow ? 'disabled style="opacity:.3"' : ''}>${ICONS.next}</button></div></div>
-    <div class="cal-grid">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => `<div class="dow">${d}</div>`).join('')}${cells.join('')}</div>
-    <div class="streak"><div><b>${st.cur}</b>day streak</div><div><b>${st.thisMonth}</b>days this month</div><div><b>${st.total}</b>days total</div></div>
-  </div>`;
-}
-
 function history() {
   if (!S.tests.length) return '<div class="empty">Your test times will show up here.</div>';
   return `<div class="history">${S.tests.slice(-5).reverse().map(t =>
@@ -235,8 +199,7 @@ function renderHome() {
           </div>
         </div>
       </article>
-    </section>
-    <section class="section pad"><h2>This month</h2>${calendar()}</section>`;
+    </section>`;
   const results = `
     <section class="hero pad">
       ${TROPHY}
@@ -244,8 +207,7 @@ function renderHome() {
       <h1>${S.tests.length ? 'Your best burst' : 'Get your number'}</h1>
       ${heroStat()}
     </section>
-    <section class="section pad"><h2>Recent tests</h2>${history()}</section>
-    <section class="section pad"><h2>Training days</h2>${calendar()}</section>`;
+    <section class="section pad"><h2>Recent tests</h2>${history()}</section>`;
   $('#app').innerHTML = `${header}${tab === 'training' ? training : results}
     <p class="foot pad">Saved on this phone only.</p>
     <nav class="tabbar" aria-label="Main">
@@ -305,7 +267,7 @@ function settingsSheet() {
     el.querySelector('#b-reset').addEventListener('click', () => {
       sheet(`<h2>Start over?</h2><p>This deletes your name, skill choice and every saved time on this phone.</p>
         <button class="btn" id="b-yes">Yes, delete everything</button><button class="btn ghost" data-close>Keep my data</button>`, el2 => {
-        el2.querySelector('#b-yes').addEventListener('click', () => { S = blank(); save(); U = { step: 0, draft: 'Etai', month: null, tab: 'training' }; closeSheet(); render(); });
+        el2.querySelector('#b-yes').addEventListener('click', () => { S = blank(); save(); U = { step: 0, draft: 'Etai', tab: 'training' }; closeSheet(); render(); });
       });
     });
   });
@@ -319,10 +281,6 @@ $('#app').addEventListener('click', e => {
   else if (act === 'program') programSheet();
   else if (act === 'settings') settingsSheet();
   else if (act === 'tab') { U.tab = a.dataset.tab; render(); scrollTo(0, 0); }
-  else if (act === 'prev' || act === 'next') {
-    const d = new Date(U.month.y, U.month.m + (act === 'prev' ? -1 : 1), 1);
-    U.month = { y: d.getFullYear(), m: d.getMonth() }; render();
-  }
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
 
