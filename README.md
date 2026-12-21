@@ -21,7 +21,7 @@ Design: see [DESIGN.md](DESIGN.md) (the "Night" design system: dark, lime accent
   then builds a ~20-minute session from the drill library (`drills.js`): 2 warm-ups plus main drills from
   different categories, only drills his equipment allows, preferring the drills he hasn't done for longest.
   The player runs each drill with a get-ready countdown, work/rest timers with beeps, set dots, and audio/visual
-  cues for reaction drills. After each drill: Too hard / Just right / Too easy. Every session is remembered.
+  cues for reaction drills. No question after each drill: a thumbs-down button on the drill screen flags a drill only if the athlete wants to, and the recap asks once "How did today feel?" (Too hard / Just right / Too easy). Drills with a coach clip show it next to the timer, muted with a sound toggle. Every session is remembered.
 - **Schedule**: pick 2-5 training days a week and a time; the Training tab shows this week's plan with check marks
   and the next session. Reminders go into the phone's calendar (.ics with weekly repeat and alerts), so no server is needed.
 - **Re-test prompts**: a "Get your baseline" banner before the first test, and a "Re-test day" banner every 4 sessions.
@@ -29,7 +29,7 @@ Design: see [DESIGN.md](DESIGN.md) (the "Night" design system: dark, lime accent
   confetti and a fanfare. 25 badges (personal bests, time milestones under 1.30/1.20/1.10/1.00 s, jump gains of +2/+4 in and 20/24/28/32 in clubs, workouts done,
   perfect week, week streaks, drill levels) and a week streak on the Results tab.
 - **How you compare**: Results shows his best on a ladder against NBA, G League, NCAA D1 and high school varsity benchmarks, with the gap to the next level; each measurement shows the next level to reach.
-- **Drill levels**: each drill has 3 levels; it moves up after 3 completions or a "Too easy", down after "Too hard".
+- **Drill levels**: each drill has 3 levels; it moves up after 3 completions and down a level when thumbed down. The session answer tunes that: "Too hard" holds back that session's level-ups, "Too easy" moves every drill done (and not thumbed down) up a level.
 - **Skill levels** (bar tests): each skill has 7 levels, named after where that performance plays: Rookie, Middle school, JV,
   Varsity, College D1, G League, NBA. A card at the top of Training shows the level and a progress bar to the next one.
   The first measurement places him; after that he moves up only by passing the next level's bar in a measurement.

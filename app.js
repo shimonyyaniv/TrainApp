@@ -1370,11 +1370,15 @@ fetch(DRILL_DIR + 'index.json').then(r => r.ok ? r.json() : { drills: [] })
   }).catch(() => {}))))
   .then(() => { if (U.view === 'brief') render(); }).catch(() => {});
 
+/* the drill's coach clip: muted loop; if it can't load (offline), its poster stays */
+function clipTag(d, id) {
+  const m = MEDIA[d.id];
+  return `<video id="${id}" src="${esc(m.video)}" poster="${esc(m.poster || '')}" autoplay muted loop playsinline preload="metadata" aria-label="Coach demo of ${esc(d.name)}"
+    onerror="this.parentNode.classList.add('no-vid')"></video>`;
+}
 function demoPanel(d) {
   const m = MEDIA[d.id], replay = `<button class="br-replay" data-act="t-replay" aria-label="Replay demo">${REPLAY}</button>`;
-  if (m?.video) return `<div class="br-demo has-media"><span class="br-tag">Coach demo</span>
-    <video id="br-vid" src="${esc(m.video)}" poster="${esc(m.poster || '')}" autoplay muted loop playsinline preload="metadata" aria-label="Coach demo of ${esc(d.name)}"
-      onerror="this.closest('.br-demo').classList.add('no-vid')"></video>${replay}</div>`;
+  if (m?.video) return `<div class="br-demo has-media"><span class="br-tag">Coach demo</span>${clipTag(d, 'br-vid')}${replay}</div>`;
   if (m?.poster) return `<div class="br-demo has-media"><span class="br-tag">Coach demo · video coming</span>
     <img src="${esc(m.poster)}" alt="Coach showing ${esc(d.name)}"></div>`;
   return `<div class="br-demo"><span class="br-tag">Demo · coach video coming</span>
@@ -1473,7 +1477,7 @@ function nextPhase() {
   if (P.phase === 'ready') return enterPhase('work');
   if (P.phase === 'work') { pbeep(660, 120); setTimeout(() => pbeep(660, 120), 180);
     if (P.set < L.sets) return enterPhase('rest');
-    P.results[P.i].done = true; return U.mode === 'gameday' ? nextDrill() : enterPhase('rate'); }
+    P.results[P.i].done = true; return nextDrill(); }
   if (P.phase === 'rest') { P.set++; return enterPhase('work'); }
 }
 function nextDrill() {
@@ -1482,18 +1486,23 @@ function nextDrill() {
   P.i++; P.set = 1; enterPhase('ready');
 }
 
+/* optional thumbs-down: the athlete flags a drill as too much or not for them; it drops a level next time */
+const THUMB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3M7 14l3.5 7a2.2 2.2 0 0 0 2.5-2.6L12.4 15H19a2 2 0 0 0 2-2.3l-1.2-7.5A2.5 2.5 0 0 0 17.4 3H7v11Z"/></svg>';
+const flagBtn = on => `<button class="iconbtn round flag${on ? ' on' : ''}" data-act="t-flag" aria-pressed="${on}" aria-label="Thumbs down: too hard or not for me">${THUMB}</button>`;
+
 /* the drill's key coaching point, shown during the work set */
 const workTip = d => d.tip || d.how[d.how.length - 1];
 
 function renderPlay() {
   const { d, L, p } = cur(), n = U.plan.length, ph = P.phase;
-  const part = ph === 'rate' ? 1 : (P.set - (ph === 'rest' ? 0 : 1)) / L.sets;
+  const part = (P.set - (ph === 'rest' ? 0 : 1)) / L.sets;
   const pause = `<button class="btn ghost" data-act="t-pause">${P.paused ? 'Resume' : 'Pause'}</button>`;
   const quit = `<button class="iconbtn round" data-act="t-quit" aria-label="End session">${CLOSE}</button>`;
-  const dots = Array.from({ length: L.sets }, (_, k) => `<i class="${k + 1 < P.set || (k + 1 === P.set && ph === 'rate') ? 'fin' : k + 1 === P.set ? 'on' : ''}"></i>`).join('');
+  const dots = Array.from({ length: L.sets }, (_, k) => `<i class="${k + 1 < P.set ? 'fin' : k + 1 === P.set ? 'on' : ''}"></i>`).join('');
   const nameRow = `<div class="p-name"><span class="p-art">${drillArt(d.id)}</span><h1>${esc(d.name)}</h1>
     <div class="p-sets" aria-label="Set ${Math.min(P.set, L.sets)} of ${L.sets}">${dots}<span>Set ${Math.min(P.set, L.sets)} of ${L.sets}</span></div></div>`;
-  const drillTop = `<div class="p-top">${quit}<span class="p-title">Drill ${P.i + 1} of ${n}</span><span style="width:44px"></span></div>`;
+  const flag = U.mode === 'gameday' ? '<span style="width:44px"></span>' : flagBtn(P.results[P.i].feel === 'down');
+  const drillTop = `<div class="p-top">${quit}<span class="p-title">Drill ${P.i + 1} of ${n}</span>${flag}</div>`;
   let main, ctrl;
   if (ph === 'ready') {
     main = `<div class="p-top">${quit}<span class="p-title" id="p-left">${fmtClock(sessionLeft())} left</span>
@@ -1507,9 +1516,13 @@ function renderPlay() {
   } else if (ph === 'work') {
     const waiting = d.cue && !P.cueShown && /beep/.test(d.cue);
     const cue = P.cueShown || (waiting ? 'Wait…' : 'GO!');
-    main = drillTop + nameRow + `
-      <div class="p-center work"><span class="p-cue${cue.length === 1 ? ' arrow' : ''}" id="p-cue" aria-live="assertive">${cue}</span>
-        <span class="p-big" id="p-time">${pad2(Math.max(0, P.left))}</span><span class="p-unit">seconds</span></div>
+    const clip = MEDIA[d.id]?.video;
+    const timer = `<span class="p-cue${cue.length === 1 ? ' arrow' : ''}" id="p-cue" aria-live="assertive">${cue}</span>
+        <span class="p-big" id="p-time">${pad2(Math.max(0, P.left))}</span><span class="p-unit">seconds</span>`;
+    main = drillTop + nameRow + (clip
+      ? `<div class="p-center work clip"><span class="p-clip">${clipTag(d, 'p-vid')}
+          <button class="clip-snd" data-act="t-csnd" aria-pressed="${!!S.clipSound}" aria-label="${S.clipSound ? 'Coach sound on' : 'Coach sound off'}">${SOUND(!!S.clipSound)}</button></span><span class="p-clock">${timer}</span></div>`
+      : `<div class="p-center work">${timer}</div>`) + `
       <div class="p-tip">${BOLT}<span>${esc(workTip(d))}</span></div>`;
     ctrl = `${pause}<button class="btn dark" data-act="t-skip">${P.set < L.sets ? 'Next set' : 'Finish drill'}</button>`;
   } else if (ph === 'rest') {
@@ -1521,25 +1534,19 @@ function renderPlay() {
         <div class="upcard then"><span class="ucart">${nx ? drillArt(nx.d.id) : ICONS.check}</span><span class="utxt"><span class="ukick">THEN</span>
           <span class="tname">${nx ? `${esc(nx.d.name)} · ${setsLine(nx.L)}` : 'Session done'}</span></span></div></div>`;
     ctrl = `<button class="btn ghost" data-act="t-more">+15 s</button><button class="btn" data-act="t-skip">Skip rest</button>`;
-  } else {
-    main = drillTop + nameRow + `
-      <div class="p-rate"><h2>How was ${esc(d.name)}?</h2><p class="muted">Your answer sets the level next time.</p>
-        <div class="rates"><button class="btn ghost" data-act="t-feel" data-f="hard">Too hard</button>
-        <button class="btn" data-act="t-feel" data-f="ok">Just right</button>
-        <button class="btn ghost" data-act="t-feel" data-f="easy">Too easy</button></div></div>`;
-    ctrl = '';
   }
   $('#app').innerHTML = `<section class="play ph-${ph}">
     <div class="pad flow-top">${segBar(P.i, part, n)}</div>
     <div class="pad p-main">${main}</div>
     ${ctrl ? `<div class="dock pad p-ctrl">${ctrl}</div>` : ''}</section>`;
+  const v = $('#p-vid'); if (v && S.clipSound) { v.muted = false; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); }
 }
 
 function finishSession(partial) {
   clearInterval(P.timer);
   R.lock?.release?.().catch(() => {}); R.lock = null;
   const done = P.results.filter(r => r.done);
-  const ups = [], gd = U.mode === 'gameday';
+  const ups = [], downs = [], prev = {}, gd = U.mode === 'gameday';
   U.mode = null;
   if (done.length && gd) {
     S.workouts.push({ at: new Date().toISOString(), skill: 'gameday', drills: P.results, complete: !partial });
@@ -1549,16 +1556,30 @@ function finishSession(partial) {
     done.forEach(r => {
       const st = S.levels[r.id] || { level: r.level, count: 0 };
       if (st.level !== r.level) { st.level = r.level; st.count = 0; }
-      st.count++;
-      if (r.feel === 'easy' || (r.feel !== 'hard' && st.count >= LEVEL_UP_AFTER)) { if (st.level < 3) { st.level++; ups.push(r.id); } st.count = 0; }
-      else if (r.feel === 'hard' && st.level > 1) { st.level--; st.count = 0; }
+      prev[r.id] = { ...st };
+      if (r.feel === 'down') { if (st.level > 1) { st.level--; downs.push(r.id); } st.count = 0; }
+      else if (++st.count >= LEVEL_UP_AFTER) { if (st.level < 3) { st.level++; ups.push(r.id); } st.count = 0; }
       S.levels[r.id] = st;
     });
     S.workouts.push({ at: new Date().toISOString(), skill: curSk(), place: U.place || null, equip: U.equip || [], drills: P.results, complete: !partial });
     save();
   }
-  U.summary = { gd, done: done.length, total: P.results.length, ups, partial: !!partial, badges: done.length ? checkBadges().map(b => b.id) : [] };
+  U.summary = { gd, done: done.length, total: P.results.length, ups, downs, prev, feel: null, partial: !!partial, badges: done.length ? checkBadges().map(b => b.id) : [] };
   U.plan = null; U.view = 'wdone'; render(); scrollTo(0, 0);
+}
+
+/* one question per session: "How did today feel?" tunes the level changes just made.
+   Too hard holds back today's level-ups; too easy moves every unflagged drill up a level. */
+const SESSION_FEEL = [['hard', '🥵', 'Too hard'], ['ok', '👌', 'Just right'], ['easy', '😴', 'Too easy']];
+function setSessionFeel(f) {
+  const s = U.summary, w = S.workouts[S.workouts.length - 1];
+  if (!s || s.feel || !w) return;
+  s.feel = w.feel = f;
+  if (f === 'hard') { s.ups.forEach(id => { S.levels[id] = { ...s.prev[id] }; }); s.ups = []; }
+  if (f === 'easy') w.drills.filter(r => r.done && r.feel !== 'down' && !s.ups.includes(r.id)).forEach(r => {
+    const st = S.levels[r.id]; if (st && st.level < 3) { st.level++; st.count = 0; s.ups.push(r.id); }
+  });
+  save(); render();
 }
 
 function renderWDone() {
@@ -1567,7 +1588,10 @@ function renderWDone() {
     <span class="kick">${s.gd ? (s.partial ? 'Warm-up ended' : 'Warm-up complete') : s.partial ? 'Session ended' : 'Session complete'}</span>
     <div class="big">${s.done}<small>/ ${s.total}</small></div>
     <p class="line">${!s.done ? 'No drills finished this time.' : s.gd ? 'drills done. You are warm. Go win.' : 'drills done. Nice work.'}</p>
+    ${!s.gd && s.done ? (s.feel ? `<p class="feel-done">${SESSION_FEEL.find(x => x[0] === s.feel)[1]} ${s.feel === 'hard' ? 'Got it. Levels stay where they were for now.' : s.feel === 'easy' ? 'Got it. Next time steps up.' : 'Got it. Thanks.'}</p>`
+      : `<div class="feel"><h2>How did today feel?</h2><div class="feel-opts">${SESSION_FEEL.map(([f, e, t]) => `<button data-act="t-sfeel" data-f="${f}"><span aria-hidden="true">${e}</span>${t}</button>`).join('')}</div></div>`) : ''}
     ${s.ups.length ? `<p>Level up: ${s.ups.map(id => esc(drillById(id).name)).join(', ')}</p>` : ''}
+    ${(s.downs || []).length ? `<p>Easier next time: ${s.downs.map(id => esc(drillById(id).name)).join(', ')}</p>` : ''}
     ${(s.badges || []).length ? `<div class="newbadges"><span>Badge${s.badges.length > 1 ? 's' : ''} earned</span><div class="medals">${BADGES.filter(x => s.badges.includes(x.id)).map(x => medal(x)).join('')}</div></div>` : ''}
     <p class="muted">${s.gd ? 'Counts toward your streak.' : `${S.workouts.length} session${S.workouts.length === 1 ? '' : 's'} so far. Next time you get different drills.`}</p>
     <button class="btn dark" data-act="back">Done</button>
@@ -1598,7 +1622,10 @@ function trainAction(act, a) {
   else if (act === 't-sound') { S.mute = !S.mute; save(); renderPlay(); }
   else if (act === 't-more') { if (P.phase === 'rest') { P.end += 15000; P.sec += 15; tick(); } }
   else if (act === 't-skip') { if (P.phase === 'ready') enterPhase('work'); else if (P.phase === 'work' || P.phase === 'rest') nextPhase(); }
-  else if (act === 't-feel') { P.results[P.i].feel = a.dataset.f; nextDrill(); }
+  else if (act === 't-flag') { const r = P.results[P.i], on = r.feel !== 'down'; r.feel = on ? 'down' : null; a.classList.toggle('on', on); a.setAttribute('aria-pressed', on); }
+  else if (act === 't-csnd') { S.clipSound = !S.clipSound; save(); const v = $('#p-vid'); if (v) { v.muted = !S.clipSound; v.play().catch(() => {}); }
+    a.setAttribute('aria-pressed', S.clipSound); a.setAttribute('aria-label', S.clipSound ? 'Coach sound on' : 'Coach sound off'); a.innerHTML = SOUND(S.clipSound); }
+  else if (act === 't-sfeel') setSessionFeel(a.dataset.f);
   else if (act === 't-quit') {
     sheet(`<h2>End this session?</h2><p>Drills you finished are saved.</p>
       <button class="btn" id="b-end">End session</button><button class="btn ghost" data-close id="b-keep">Keep going</button>`, el => {
