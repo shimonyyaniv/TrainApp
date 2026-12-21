@@ -2,6 +2,8 @@
 
 A basketball training web app for one athlete, with two skills: **Burst exercise** (the first step, the explosive burst past a defender) and **Jump High** (vertical jump height).
 
+Design: see [DESIGN.md](DESIGN.md) (the "Night" design system: dark, lime accent, Space Grotesk + Inter).
+
 ## What it does (v0.1)
 - Onboarding: enter a name, pick a skill (First step for now; more skills coming)
 - **Training** tab: start the session, Measure / Workout tiles

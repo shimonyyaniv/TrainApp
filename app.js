@@ -76,6 +76,10 @@ const ICONS = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>',
   training: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v6M7 8v12M21 8v12M25 11v6M7 14h14"/></svg>',
   trophy: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h12v7a6 6 0 0 1-12 0V4zM8 7H4v2a4 4 0 0 0 4 4M20 7h4v2a4 4 0 0 1-4 4M14 17v4M9 24h10M11 21h6"/></svg>',
 };
@@ -103,8 +107,7 @@ const ATHLETE = `<svg class="athlete" viewBox="0 0 220 240" aria-hidden="true">
 /* sprinter in the "set" position: hands down, hips up, about to explode */
 /* player in the air, reaching for the rim */
 const JUMPART = `<svg viewBox="0 0 320 200" aria-hidden="true">
-  <rect width="320" height="200" fill="#f26a1b"/>
-  <rect x="236" y="14" width="70" height="46" rx="3" fill="#fff" fill-opacity=".85" stroke="#1a0d04" stroke-width="4"/>
+    <rect x="236" y="14" width="70" height="46" rx="3" fill="#fff" fill-opacity=".85" stroke="#1a0d04" stroke-width="4"/>
   <rect x="258" y="32" width="26" height="18" fill="none" stroke="#1a0d04" stroke-width="3"/>
   <path d="M244 62h40" stroke="#1a0d04" stroke-width="5" stroke-linecap="round"/>
   <path d="M248 64l6 22h22l6-22" fill="none" stroke="#fff" stroke-width="2.5" stroke-opacity=".8"/>
@@ -123,8 +126,7 @@ const JUMPART = `<svg viewBox="0 0 320 200" aria-hidden="true">
 </svg>`;
 
 const SPRINT = `<svg viewBox="0 0 320 200" aria-hidden="true">
-  <rect width="320" height="200" fill="#f26a1b"/>
-  <g stroke="#1a0d04" stroke-opacity=".18" stroke-width="5"><path d="M0 172h320M250 172v28M262 172v28"/></g>
+    <g stroke="#1a0d04" stroke-opacity=".18" stroke-width="5"><path d="M0 172h320M250 172v28M262 172v28"/></g>
   <g stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"><path d="M14 92h34M6 116h30M18 140h26"/></g>
   <ellipse cx="160" cy="176" rx="96" ry="6" fill="#000" opacity=".16"/>
   <g fill="none" stroke="#1a0d04" stroke-linecap="round" stroke-linejoin="round">
@@ -177,7 +179,7 @@ function renderOnboarding() {
   if (step === 0) {
     app.innerHTML = `<section class="ob">
       <div class="ob-hero pad">
-        <div class="brand">First Step</div>
+        <div class="brand"><span class="logo inv">${ICONS.bolt}</span>TrainApp</div>
         <div style="position:relative">${COURT}<div style="position:absolute;inset:0;display:flex;justify-content:center">${ATHLETE.replace('class="athlete"', 'style="height:100%;width:auto"')}</div></div>
       </div>
       <form class="ob-body pad" id="f-name" autocomplete="off">
@@ -222,18 +224,15 @@ function renderOnboarding() {
   $('#b-back').addEventListener('click', () => { U.draft = S.name; S.name = ''; save(); U.step = 0; render(); });
 }
 
-function heroStat() {
+function resultsCard() {
   const m = MX(), ts = testsOf();
-  if (!ts.length) return `
-    <div class="stat"><div class="big">--<small>${m.unit}</small></div>
-      <div class="meta"><b>${m.none}</b>Your first test sets the baseline we beat.</div></div>
-    <button class="btn dark cta" data-act="measure">Take your baseline test</button>`;
-  const vals = ts.map(val), best = bestOf(vals);
-  const first = ts[0], last = ts[ts.length - 1], g = gain(val(first), best);
-  const meta = ts.length > 1 && g > 0
-    ? `<b>${m.diff(g)} ${m.better}</b>than your first test on ${fmtDate(first.at)}`
-    : `<b>Personal best</b>${m.sub(best) ? m.sub(best) + ' · ' : ''}Last test ${fmtDate(last.at)}`;
-  return `<div class="stat"><div class="big">${m.fmt(best)}<small>${m.unit}</small></div><div class="meta">${meta}</div></div>`;
+  if (!ts.length) return `<div class="rtop"><div><span class="rlbl">${m.best}</span><div class="rbig">--<small>${m.unit === 'sec' ? 's' : m.unit}</small></div></div></div>
+    <p class="muted">Your first test sets the baseline we beat.</p>
+    <button class="btn" data-act="measure">Take your baseline test</button>`;
+  const best = bestOf(ts.map(val)), g = gain(val(ts[0]), best);
+  const pill = ts.length > 1 && g > 0 ? `<span class="gpill">${ICONS.up}${m.diff(g)} ${m.better}</span>` : '';
+  return `<div class="rtop"><div><span class="rlbl">${m.best}</span><div class="rbig">${m.fmt(best)}<small>${m.unit === 'sec' ? 's' : m.unit}</small></div>${m.sub(best) ? `<span class="rlbl">${m.sub(best)}</span>` : ''}</div>${pill}</div>
+    ${chartBox()}`;
 }
 
 /* ---------- benchmarks: where he stands vs pro, college, high school ---------- */
@@ -264,12 +263,12 @@ function history() {
   if (!ts.length) return '<div class="empty">Your measurements will show up here.</div>';
   const how = t => t.method === 'stopwatch' ? 'Stopwatch' : t.method === 'manual' ? 'Measured' : 'Video';
   return `<div class="history">${ts.map((t, i) => ({ t, i })).reverse().map(({ t, i }) =>
-    `<button class="row${U.sel === i ? ' sel' : ''}" data-act="sel" data-i="${i}"><span class="num">#${i + 1}</span><b>${m.fmt(val(t))}${m.u}</b><span>${how(t)} · ${fmtDate(t.at)}</span></button>`).join('')}</div>`;
+    `<button class="row${U.sel === i ? ' sel' : ''}" data-act="sel" data-i="${i}"><span class="uicon sm">${t.method === 'video' || !t.method ? ICONS.video : ICONS.stopwatch}</span><span class="utxt"><b>Measurement #${i + 1}</b><span>${how(t)} · ${fmtDate(t.at)}${i === ts.length - 1 && ts.length > 1 && val(t) === bestOf(ts.map(val)) ? ' · new best' : ''}</span></span><b class="rv">${m.fmt(val(t))}${m.u}</b></button>`).join('')}</div>`;
 }
 
 /* ---------- progress chart: x = measurement number, y = seconds ---------- */
 function chartBox() {
-  return `<div class="chartbox"><div class="chart-note">${MX().note}</div><svg id="chart" role="img" aria-label="${MX().kick} for each measurement"></svg></div>`;
+  return `<div class="chartbox"><svg id="chart" role="img" aria-label="${MX().kick} for each measurement"></svg><div class="chart-note">${MX().lower ? 'Faster is higher' : 'Higher is better'}</div></div>`;
 }
 let chartRO = null;
 function drawChart() {
@@ -284,13 +283,16 @@ function drawChart() {
     const padv = Math.max(m.lower ? 0.05 : 1, (hi - lo) * 0.25); lo = Math.max(0, lo - padv); hi = hi + padv;
     const step = (hi - lo) / 3;
     const x = i => n === 1 ? L + (W - L - R) / 2 : L + (W - L - R) * i / (n - 1);
-    const y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+    const y = v => T + (H - T - B) * (m.lower ? (v - lo) : (hi - v)) / (hi - lo);   // faster is higher
     const every = Math.ceil(n / Math.max(1, Math.floor((W - L - R) / 34)));
     let g = '';
     for (let k = 0; k <= 3; k++) { const v = lo + step * k, yy = y(v);
       g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" class="grid"/><text x="${L - 8}" y="${yy + 4}" class="ax" text-anchor="end">${v.toFixed(m.axisDp)}</text>`; }
     pts.forEach((_, i) => { if (i % every === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 10}" class="ax" text-anchor="middle">#${i + 1}</text>`; });
-    const line = n > 1 ? `<polyline class="ln" points="${pts.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>` : '';
+    const P = pts.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    const by = y(pts[0]);
+    const base = n > 1 ? `<line x1="${L}" x2="${W - R}" y1="${by}" y2="${by}" class="base"/><text x="${W - R}" y="${by - 7}" class="ax" text-anchor="end">Baseline ${m.fmt(val(ts[0]))}${m.u}</text>` : '';
+    const line = n > 1 ? `<polygon class="area" points="${x(0)},${H - B} ${P} ${x(n - 1)},${H - B}"/>${base}<polyline class="ln" points="${P}"/>` : '';
     const sel = U.sel != null && U.sel < n ? U.sel : n - 1;
     const dots = pts.map((v, i) => `<g class="pt${i === sel ? ' on' : ''}" data-act="sel" data-i="${i}" tabindex="0" role="button" aria-label="Measurement ${i + 1}: ${m.fmt(val(ts[i]))} ${m.unit}, ${fmtDate(ts[i].at)}">
       <circle cx="${x(i)}" cy="${y(v)}" r="20" class="hit"/><circle cx="${x(i)}" cy="${y(v)}" r="${i === sel ? 8 : 6}" class="dot"/></g>`).join('');
@@ -305,47 +307,67 @@ function drawChart() {
 }
 
 function skillCard(sk) {
-  const m = MET[sk];
+  const m = MET[sk], ts = testsOf(sk), banner = retestBanner(sk);
+  let stats = '';
+  if (ts.length) {
+    const base = val(ts[0]), best = bestOf(ts.map(val), sk), g = gain(base, best, sk);
+    const num = v => `${m.fmt(v)}<small>${m.unit === 'sec' ? 's' : m.unit}</small>`;
+    stats = `<div class="exstats">
+      <div><span>Baseline</span><b>${num(base)}</b></div>
+      <div><span>Best</span><b>${num(best)}</b></div>
+      <div><span>${m.lower ? 'Faster' : 'Higher'} by</span><b class="hl">${g > 0 ? num(g) : '–'}</b></div></div>`;
+  }
   return `<section class="pad cardwrap">
       <article class="excard">
-        <div class="exart">${sk === 'vertical' ? JUMPART : SPRINT}</div>
+        <div class="extop"><span class="pill">${m.kick}</span></div>
+        ${ts.length ? '' : `<div class="exart">${sk === 'vertical' ? JUMPART : SPRINT}</div>`}
         <div class="exbody">
-          <span class="exkick">${m.kick}</span>
           <h2>${m.title}</h2>
           <p>${m.blurb}</p>
-          ${retestBanner(sk)}
+          ${banner || stats}
           <div class="exbtns">
-            <button class="btn" data-act="t-start" data-sk="${sk}">Start workout</button>
-            <button class="btn ghost" data-act="measure" data-sk="${sk}">${ICONS.stopwatch}Measure</button>
+            <button class="btn ink" data-act="t-start" data-sk="${sk}">Start workout</button>
+            <button class="btn outline" data-act="measure" data-sk="${sk}">${ICONS.stopwatch}Measure</button>
           </div>
         </div>
       </article>
     </section>`;
 }
 
+function upNext(sk) {
+  const m = MET[sk], ts = testsOf(sk);
+  const sub = ts.length ? `Best ${m.fmt(bestOf(ts.map(val), sk))}${m.u}` : 'No baseline yet · Measure first';
+  return `<button class="upnext" data-act="pick" data-sk="${sk}">
+      <span class="uicon">${sk === 'vertical' ? ICONS.jump : ICONS.burst}</span>
+      <span class="utxt"><b>${m.title}</b><span>${sub}</span></span>${ICONS.chev}</button>`;
+}
+
 function renderHome() {
   checkBadges();
   const did = activeDays().has(todayKey()), m = MX();
   const tab = U.tab === 'results' ? 'results' : 'training';
-  const header = `<header class="top pad"><span class="hi">${tab === 'training' ? 'First Step' : 'Hey, ' + esc(S.name)}</span>
-      <button class="iconbtn" data-act="settings" aria-label="Settings">${ICONS.gear}</button></header>`;
+  const header = tab === 'training'
+    ? `<header class="top pad"><span class="brand"><span class="logo">${ICONS.bolt}</span>TrainApp</span>
+      <button class="iconbtn round" data-act="settings" aria-label="Settings">${ICONS.gear}</button></header>`
+    : `<header class="top pad"><h1 class="ptitle">Results</h1>
+      <button class="iconbtn round" data-act="settings" aria-label="Settings">${ICONS.gear}</button></header>`;
+  const sc = S.schedule, wk = sc?.days?.length ? weekDoneCount() : null;
+  const subline = wk != null ? `${Math.min(wk, sc.days.length)} of ${sc.days.length} workouts this week` : did ? 'Nice work today. Keep it rolling.' : 'Ready to train?';
+  const dashes = wk != null ? `<div class="wdash" aria-hidden="true">${sc.days.map((_, i) => `<i class="${i < wk ? 'on' : ''}"></i>`).join('')}</div>` : '';
+  const cur = curSk();
   const training = `
     <section class="welcome pad">
-      <h1>Hey, ${esc(S.name)}</h1>
-      <p class="sub">${did ? 'Nice work today. Keep it rolling.' : 'Ready to train?'}</p>
+      <div><h1>Hey, ${esc(S.name)}</h1><p class="sub">${subline}</p></div>${dashes}
     </section>
-    ${READY.map(sk => skillCard(sk)).join('')}
+    ${skillCard(cur)}
+    <section class="section pad"><div class="shead"><h3>Up next</h3></div>
+      <div class="stack">${READY.filter(k => k !== cur).map(upNext).join('')}</div></section>
     <section class="section pad stack">${weekStrip()}</section>`;
+  const ts = testsOf();
   const results = `
-    <div class="skilltabs pad" role="tablist">${READY.map(sk => `<button role="tab" data-act="r-sk" data-sk="${sk}" aria-selected="${sk === curSk()}">${MET[sk].title}</button>`).join('')}</div>
-    <section class="hero pad">
-      ${TROPHY}
-      <div class="skillname">${m.title} · ${m.kick}</div>
-      <h1>${testsOf().length ? m.best : 'Get your number'}</h1>
-      ${heroStat()}
-    </section>
-    ${testsOf().length ? `<section class="section pad"><h2>Progress</h2>${chartBox()}</section>
-    <section class="section pad"><h2>All measurements</h2>${history()}</section>` : ''}
+    <div class="pad"><div class="skilltabs" role="tablist">${READY.map(sk => `<button role="tab" data-act="r-sk" data-sk="${sk}" aria-selected="${sk === curSk()}">${sk === 'vertical' ? 'Jump' : 'Burst'}</button>`).join('')}</div></div>
+    <section class="pad"><div class="rcard">${resultsCard()}</div></section>
+    ${ts.length ? `<section class="section pad"><h2>All measurements</h2>${history()}</section>` : ''}
     ${benchSection()}
     ${badgesSection()}`;
   $('#app').innerHTML = `${header}${tab === 'training' ? training : results}
@@ -387,6 +409,12 @@ function retestBanner(sk) {
   if (n === null) return `<button class="minibanner" data-act="measure" data-sk="${sk}"><b>Get your baseline</b><span>Measure your ${what} before your first workout.</span></button>`;
   if (n >= RETEST_EVERY) return `<button class="minibanner" data-act="measure" data-sk="${sk}"><b>Re-test day</b><span>${n} sessions since your last ${what} test.</span></button>`;
   return '';
+}
+
+function weekDoneCount() {
+  const now = new Date(), done = workoutDays();
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  return WEEK.filter((_, i) => done.has(dayKey(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i)))).length;
 }
 
 function weekStrip() {
@@ -455,13 +483,13 @@ function icsFor(sc) {
   const f = d => `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const link = location.href.split('#')[0];
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//First Step//Training//EN', 'CALSCALE:GREGORIAN',
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TrainApp//Training//EN', 'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT', `UID:first-step-${Date.now()}@trainapp`, `DTSTAMP:${stamp}`,
     `DTSTART:${f(start)}`, `DTEND:${f(end)}`,
     `RRULE:FREQ=WEEKLY;BYDAY=${sc.days.map(d => BY[d]).join(',')}`,
-    'SUMMARY:First Step workout', `DESCRIPTION:Time to train. Open the app: ${link}`, `URL:${link}`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:First Step workout in 15 minutes', 'TRIGGER:-PT15M', 'END:VALARM',
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:First Step workout: time to train', 'TRIGGER:PT0M', 'END:VALARM',
+    'SUMMARY:TrainApp workout', `DESCRIPTION:Time to train. Open the app: ${link}`, `URL:${link}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:TrainApp workout in 15 minutes', 'TRIGGER:-PT15M', 'END:VALARM',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:TrainApp workout: time to train', 'TRIGGER:PT0M', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 
@@ -550,7 +578,7 @@ function confetti() {
   const c = document.createElement('canvas'); c.className = 'confetti'; document.body.appendChild(c);
   const ctx = c.getContext('2d'), dpr = devicePixelRatio || 1;
   c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.scale(dpr, dpr);
-  const cols = ['#1a0d04', '#ffffff', '#ffd23f', '#f26a1b', '#2b59ff'];
+  const cols = ['#c6f432', '#ffffff', '#f4f4f1', '#8fb81f', '#23262b'];
   const ps = Array.from({ length: 140 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 12 - 4,
     s: 6 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[Math.floor(Math.random() * cols.length)] }));
   const t0 = performance.now();
@@ -607,21 +635,21 @@ const SETUP = `<svg class="setup" viewBox="0 0 340 250" role="img" aria-label="S
   <g stroke="var(--wood2)" stroke-width="2">${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${i * 22 + 6}h340"/>`).join('')}</g>
   <path d="M170 206L32 66H308Z" fill="#fff" fill-opacity=".38"/>
   <path d="M40 62h260" stroke="#1a0d04" stroke-width="3" stroke-dasharray="8 7" opacity=".55"/>
-  <g fill="#f26a1b" stroke="#1a0d04" stroke-width="3" stroke-linejoin="round"><path d="M60 46l12 26H48z"/><path d="M280 46l12 26h-24z"/></g>
+  <g fill="#fff" stroke="#1a0d04" stroke-width="3" stroke-linejoin="round"><path d="M60 46l12 26H48z"/><path d="M280 46l12 26h-24z"/></g>
   <circle cx="60" cy="40" r="11" fill="#1a0d04"/><path d="M71 40h28M84 31l12 9-12 9" stroke="#1a0d04" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <g font-family="Barlow, system-ui, sans-serif" font-weight="700" font-size="15" fill="#1a0d04">
+  <g font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="15" fill="#1a0d04">
     <text x="60" y="94" text-anchor="middle">Start</text><text x="280" y="94" text-anchor="middle">Finish</text>
   </g>
   <g stroke="#1a0d04" stroke-width="2.5" fill="none" stroke-linecap="round">
     <path d="M60 22h220M60 16v12M280 16v12"/>
     <path d="M196 76v118M190 76h12M190 194h12"/>
   </g>
-  <g font-family="Barlow Condensed, system-ui, sans-serif" font-weight="800" fill="#1a0d04">
+  <g font-family="Space Grotesk, system-ui, sans-serif" font-weight="700" fill="#1a0d04">
     <rect x="150" y="10" width="40" height="22" rx="6" fill="var(--wood)"/><text x="170" y="27" text-anchor="middle" font-size="18">5 m</text>
     <text x="204" y="140" font-size="18">4–5 m</text>
   </g>
   <rect x="146" y="200" width="48" height="26" rx="6" fill="#1a0d04"/><circle cx="170" cy="203" r="4" fill="#fff"/>
-  <text x="170" y="244" text-anchor="middle" font-family="Barlow, system-ui, sans-serif" font-weight="700" font-size="14" fill="#1a0d04">Phone on its side</text>
+  <text x="170" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="14" fill="#1a0d04">Phone on its side</text>
 </svg>`;
 
 /* side view: phone low on the floor 2–3 m away, filming the feet */
@@ -638,8 +666,8 @@ const SETUP_J = `<svg class="setup" viewBox="0 0 340 250" role="img" aria-label=
   <rect x="56" y="176" width="34" height="20" rx="4" fill="#1a0d04"/><circle cx="86" cy="186" r="3.5" fill="#fff"/>
   <path d="M74 214h186M74 208v12M260 208v12" stroke="#1a0d04" stroke-width="2.5" fill="none"/>
   <rect x="140" y="203" width="56" height="22" rx="6" fill="var(--wood2)"/>
-  <text x="168" y="220" text-anchor="middle" font-family="Barlow Condensed, system-ui, sans-serif" font-weight="800" font-size="18" fill="#1a0d04">2–3 m</text>
-  <text x="73" y="166" text-anchor="middle" font-family="Barlow, system-ui, sans-serif" font-weight="700" font-size="14" fill="#1a0d04">Phone low</text>
+  <text x="168" y="220" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-weight="700" font-size="18" fill="#1a0d04">2–3 m</text>
+  <text x="73" y="166" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="14" fill="#1a0d04">Phone low</text>
 </svg>`;
 const GUIDE_J = [
   ['Hard, flat floor', 'Pick a spot with room above your head. No mats or grass.'],
@@ -866,20 +894,23 @@ function renderDone() {
   const earned = BADGES.filter(x => badges.includes(x.id));
   $('#app').innerHTML = `<section class="done pad" id="reveal">
       <span class="kick" id="rv-kick">Measurement #${n} · ${m.result.toLowerCase()}…</span>
-      <div class="big"><span id="rv">--</span><small>${m.unit}</small></div>
+      <div class="big"><span id="rv">--</span><small>${m.unit === 'sec' ? 's' : m.unit}</small></div>
       <div class="after" id="rv-after" hidden>
         ${m.sub(v) ? `<p class="subval">${m.sub(v)}</p>` : ''}
         <p class="line">${line}</p>
         ${(() => { const nx = nextLevel(v, sk); return `<p class="nextlv">${nx ? `Next level: <b>${nx[0]}</b> at ${m.fmt(nx[1])}${m.u}` : 'NBA level!'}</p>`; })()}
         ${earned.length ? `<div class="newbadges"><span>Badge${earned.length > 1 ? 's' : ''} earned</span><div class="medals">${earned.map(x => medal(x)).join('')}</div></div>` : ''}
         <p class="muted">Added to your graph.</p>
-        <button class="btn dark" data-act="m-home">See my graph</button>
+        ${n === 1 ? `<button class="btn" data-act="t-start" data-sk="${sk}">Start first workout</button>` : `<button class="btn" data-act="m-home">See my graph</button>`}
+        <button class="btn ghost" data-act="measure" data-sk="${sk}">Measure again</button>
+        ${n === 1 ? `<button class="linkbtn" data-act="m-home">See my graph</button>` : ''}
       </div>
     </section>`;
   revealTime($('#rv'), v, m.fmt, () => {
     const after = $('#rv-after'); if (!after) return;
     after.hidden = false;
-    $('#rv-kick').textContent = pb ? 'New personal best!' : `Measurement #${n}`;
+    const k = $('#rv-kick'); k.classList.add('pill');
+    k.innerHTML = pb ? `${ICONS.check}New personal best` : n === 1 ? `${ICONS.check}Baseline set` : `Measurement #${n}`;
     if (pb) { $('#reveal').classList.add('pb'); confetti(); fanfare(); }
     else if (earned.length) { confetti(); fanfare(); }
   });
@@ -1170,7 +1201,7 @@ $('#app').addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a || a.disabled) return;
   const act = a.dataset.act;
   if (a.dataset.sk && READY.includes(a.dataset.sk)) { if (U.sk !== a.dataset.sk) U.sel = null; U.sk = a.dataset.sk; }
-  if (act === 'r-sk') { render(); return; }
+  if (act === 'r-sk' || act === 'pick') { render(); return; }
   if (act === 'measure') go('measure');
   else if (act === 'back') go(null);
   else if (act === 'sel') { U.sel = +a.dataset.i; render(); }
