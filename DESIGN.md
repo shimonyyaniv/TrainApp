@@ -68,3 +68,4 @@ Lime is the only accent color: no second brand color. Good news (gains, bests, t
 3. Numbers are always Space Grotesk, and their unit is smaller and muted.
 4. Touch targets are at least 44px, and buttons are 54px.
 5. Dark mode only. The app is designed for one look.
+- **Saved setups**: on "Before you start", the athlete's own setups sit above the suggested places under small uppercase `.plabel` labels, as `.place.mine` boxes (a lime dot before the name, the equipment list as the subtitle). When the ticked equipment matches no box, a dashed lime `.savebar` offers "Save this setup" (or "Update setup" / "Save as new" after changing a saved one). A selected saved setup shows a quiet `.savebar.saved` row with Rename and Delete. Setups live in localStorage under `setups`.

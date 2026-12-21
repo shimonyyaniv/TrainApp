@@ -1,7 +1,7 @@
 {
 /* ---------- storage (one player, on this phone) ---------- */
 const KEY = 'firststep.v1';
-const blank = () => ({ v: 1, name: '', skill: null, tests: [], workouts: [], levels: {}, equip: null, place: null, schedule: null, badges: {}, sport: 'basketball', gameDay: null, skillLv: {} });
+const blank = () => ({ v: 1, name: '', skill: null, tests: [], workouts: [], levels: {}, equip: null, place: null, schedule: null, badges: {}, sport: 'basketball', gameDay: null, skillLv: {}, setups: [] });
 let S = blank();
 try { const raw = localStorage.getItem(KEY); if (raw) S = { ...blank(), ...JSON.parse(raw) }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -1196,19 +1196,96 @@ function buildSession(equip) {
   return plan;
 }
 
-/* equipment question */
+/* equipment question: suggested places, the athlete's own saved setups, and the equipment list */
+const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const mySetups = () => S.setups || (S.setups = []);
+const allBoxes = () => [...mySetups().map(x => ({ ...x, mine: true })), ...PLACES];
+const boxById = id => allBoxes().find(b => b.id === id);
+const eqShort = eq => eq.length ? EQUIPMENT.filter(e => eq.includes(e.id)).map(e => e.short).join(', ') : 'No equipment';
+/* the box that matches what is ticked right now: the one picked if it still matches, else any exact match */
+const pressedBox = () => { const b = boxById(U.place); return b && sameSet(b.equip, U.equip) ? b : allBoxes().find(x => sameSet(x.equip, U.equip)) || null; };
+
 function renderEquip() {
-  const sel = new Set(U.equip || S.equip || PLACES[0].equip);
-  const place = U.place || S.place || null;
+  if (!U.equip) U.equip = [...(S.equip || PLACES[0].equip)];
+  if (U.place === undefined || (U.place && !boxById(U.place))) U.place = boxById(S.place) ? S.place : null;
+  const box = b => `<button class="place${b.mine ? ' mine' : ''}" data-act="t-place" data-id="${esc(b.id)}" aria-pressed="false"><b>${esc(b.name)}</b><span>${b.mine ? esc(eqShort(b.equip)) : b.desc}</span></button>`;
+  const mine = mySetups();
   $('#app').innerHTML = bar('Before you start') + `
     <section class="pad guide">
       <h2>Where are you training today?</h2>
-      <div class="places">${PLACES.map(p => `<button class="place" data-act="t-place" data-id="${p.id}" aria-pressed="${place === p.id}"><b>${p.name}</b><span>${p.desc}</span></button>`).join('')}</div>
+      ${mine.length ? `<h3 class="plabel">Your setups</h3><div class="places">${mine.map(x => box({ ...x, mine: true })).join('')}</div><h3 class="plabel">Suggested</h3>` : ''}
+      <div class="places">${PLACES.map(box).join('')}</div>
       <h2 style="margin-top:8px">What do you have?</h2>
-      <div class="equips">${EQUIPMENT.map(e => `<label class="equip"><input type="checkbox" id="eq-${e.id}" value="${e.id}" ${sel.has(e.id) ? 'checked' : ''}><span>${e.name}</span></label>`).join('')}</div>
+      <div class="equips">${EQUIPMENT.map(e => `<label class="equip"><input type="checkbox" id="eq-${e.id}" value="${e.id}" ${U.equip.includes(e.id) ? 'checked' : ''}><span>${e.name}</span></label>`).join('')}</div>
+      <div id="savebar" aria-live="polite"></div>
       <button class="btn" data-act="t-build">Build my session</button>
     </section>`;
-  document.querySelectorAll('.equip input').forEach(i => i.addEventListener('change', () => { U.equip = [...document.querySelectorAll('.equip input:checked')].map(x => x.value); }));
+  document.querySelectorAll('.equip input').forEach(i => i.addEventListener('change', () => { U.equip = [...document.querySelectorAll('.equip input:checked')].map(x => x.value); refreshEquip(); }));
+  refreshEquip();
+}
+
+/* keep the boxes and the save card in step with the ticked equipment, without redrawing the list */
+function refreshEquip() {
+  const on = pressedBox();
+  document.querySelectorAll('.place').forEach(b => b.setAttribute('aria-pressed', !!on && b.dataset.id === on.id));
+  const el = $('#savebar'); if (!el) return;
+  const base = boxById(U.place);
+  if (on && on.mine) el.innerHTML = `<div class="savebar saved"><span>${ICONS.check || ''}Saved setup</span><span class="sblinks"><button class="linkbtn" data-act="t-rename" data-id="${esc(on.id)}">Rename</button><button class="linkbtn" data-act="t-del" data-id="${esc(on.id)}">Delete</button></span></div>`;
+  else if (on) el.innerHTML = '';
+  else if (base && base.mine) el.innerHTML = `<div class="savebar">
+      <div><b>You changed ${esc(base.name)}</b><span>Keep it for next time?</span></div>
+      <div class="sbbtns"><button class="btn sm" data-act="t-update">Update setup</button><button class="btn sm ghost" data-act="t-save">Save as new</button></div></div>`;
+  else el.innerHTML = `<div class="savebar">
+      <div><b>Train here often?</b><span>Save this setup and next time it is one tap.</span></div>
+      <div class="sbbtns"><button class="btn sm" data-act="t-save">Save this setup</button></div></div>`;
+}
+
+/* name sheet for saving a new setup or renaming one */
+function setupNameSheet(title, value, okLabel, onOk, selfId) {
+  sheet(`<h2>${title}</h2>
+    <form id="f-setup" class="field" autocomplete="off"><label for="setup-name">Name</label>
+      <input id="setup-name" maxlength="24" placeholder="e.g. School gym" value="${esc(value)}" enterkeyhint="done"></form>
+    <p class="muted small" id="setup-err" hidden></p>
+    <p class="muted small">${esc(eqShort(U.equip))}. Saved on this phone only.</p>
+    <button class="btn" id="b-setup">${okLabel}</button><button class="btn ghost" data-close>Cancel</button>`, el => {
+    const inp = el.querySelector('#setup-name'), err = el.querySelector('#setup-err');
+    const go = e => {
+      e?.preventDefault();
+      const n = inp.value.trim();
+      const clash = mySetups().find(x => x.id !== selfId && x.name.toLowerCase() === n.toLowerCase());
+      if (!n || clash) { err.textContent = n ? `You already have a setup called ${clash.name}.` : 'Give it a name.'; err.hidden = false; inp.focus(); return; }
+      onOk(n); save(); closeSheet(); render();
+    };
+    el.querySelector('#f-setup').addEventListener('submit', go);
+    el.querySelector('#b-setup').addEventListener('click', go);
+    inp.select();
+  });
+}
+
+function setupAction(act, a) {
+  if (act === 't-save') {
+    const base = boxById(U.place);
+    const guess = base && !base.mine ? `My ${base.name.toLowerCase()}` : '';
+    setupNameSheet('Save this setup', guess, 'Save setup', n => {
+      const id = 'my-' + Date.now().toString(36);
+      mySetups().push({ id, name: n, equip: [...U.equip] }); U.place = id;
+    });
+  } else if (act === 't-update') {
+    const x = mySetups().find(s => s.id === U.place); if (!x) return;
+    x.equip = [...U.equip]; save(); render();
+  } else if (act === 't-rename') {
+    const x = mySetups().find(s => s.id === a.dataset.id); if (!x) return;
+    setupNameSheet('Rename setup', x.name, 'Save name', n => { x.name = n; }, x.id);
+  } else if (act === 't-del') {
+    const x = mySetups().find(s => s.id === a.dataset.id); if (!x) return;
+    sheet(`<h2>Delete ${esc(x.name)}?</h2><p>The equipment stays ticked for today.</p>
+      <button class="btn" id="b-del">Delete setup</button><button class="btn ghost" data-close>Keep it</button>`, el => {
+      el.querySelector('#b-del').addEventListener('click', () => {
+        S.setups = mySetups().filter(s => s.id !== x.id); if (U.place === x.id) U.place = null;
+        if (S.place === x.id) S.place = null; save(); closeSheet(); render();
+      });
+    });
+  }
 }
 
 /* session preview */
@@ -1361,12 +1438,13 @@ function trainAction(act, a) {
   if (act === 't-start') { U.view = 'equip'; render(); scrollTo(0, 0); }
   else if (act === 't-equip') { U.view = 'equip'; render(); }
   else if (act === 't-place') {
-    const pl = PLACES.find(p => p.id === a.dataset.id); U.place = pl.id; U.equip = [...pl.equip];
-    document.querySelectorAll('.place').forEach(b => b.setAttribute('aria-pressed', b === a));
+    const pl = boxById(a.dataset.id); if (!pl) return; U.place = pl.id; U.equip = [...pl.equip];
     document.querySelectorAll('.equip input').forEach(i => { i.checked = pl.equip.includes(i.value); });
+    refreshEquip();
   }
+  else if (['t-save', 't-update', 't-rename', 't-del'].includes(act)) setupAction(act, a);
   else if (act === 't-build' || act === 't-shuffle') {
-    if (act === 't-build') { U.equip = [...document.querySelectorAll('.equip input:checked')].map(x => x.value); S.equip = U.equip; S.place = U.place || null; save(); }
+    if (act === 't-build') { U.equip = [...document.querySelectorAll('.equip input:checked')].map(x => x.value); S.equip = U.equip; S.place = pressedBox()?.id || U.place || null; save(); }
     U.plan = buildSession(U.equip || []); U.view = 'plan'; render(); scrollTo(0, 0);
   }
   else if (act === 't-play') { U.mode = null; startSession(); }
