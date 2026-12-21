@@ -1,13 +1,18 @@
 // Offline support: serve the app shell from cache, refresh it in the background.
-const CACHE = 'firststep-v16';
+const CACHE = 'firststep-v17';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'drills.js', 'icons.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 // Drill content: precache each drill.json and poster (small). Videos are streamed, never cached.
 const DRILLS = 'content/drills/';
 const drillFiles = () => fetch(DRILLS + 'index.json').then(r => r.json()).then(ix => Promise.all((ix.drills || []).map(id =>
   fetch(`${DRILLS}${id}/drill.json`).then(r => r.json()).then(m => [`${DRILLS}${id}/drill.json`, ...(m.poster ? [`${DRILLS}${id}/${m.poster}`] : [])]).catch(() => []))))
   .then(l => [DRILLS + 'index.json', ...l.flat()]).catch(() => []);
+// Coaches: precache each coach.json, avatar, still and intro poster. Intro clips stream like drill videos.
+const COACH = 'content/coach/';
+const coachFiles = () => fetch(COACH + 'index.json').then(r => r.json()).then(ix => Promise.all((ix.coaches || []).map(id =>
+  fetch(`${COACH}${id}/coach.json`).then(r => r.json()).then(c => [`${COACH}${id}/coach.json`, ...[c.avatar, c.image, c.intro?.poster].filter(Boolean).map(n => `${COACH}${id}/${n}`)]).catch(() => []))))
+  .then(l => [COACH + 'index.json', ...l.flat()]).catch(() => []);
 const isVideo = req => req.headers.has('range') || /\.(mp4|webm|mov)$/i.test(new URL(req.url).pathname);
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).then(drillFiles).then(f => Promise.all(f.map(u => c.add(u).catch(() => {})))))); self.skipWaiting(); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).then(() => Promise.all([drillFiles(), coachFiles()])).then(([a, b]) => [...a, ...b]).then(f => Promise.all(f.map(u => c.add(u).catch(() => {})))))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || isVideo(e.request)) return;
