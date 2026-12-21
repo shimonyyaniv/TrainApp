@@ -29,4 +29,4 @@ The service worker precaches `index.json`, every `drill.json` and poster (small)
 Videos are not cached: they stream when online, and offline the briefing falls back to the poster.
 
 ## Coach look
-`content/coach/reference.webp` is the reference image of the coach. Use it for every new clip so the coach stays the same person and outfit.
+Coaches live in `content/coaches/` (profile + reference image). Use the drill's coach for every new clip so the coach stays the same person and outfit. Generation prompts for every drill are in `content/prompts/`.

@@ -1,0 +1,104 @@
+# Coach clip prompts
+
+One prompt per drill in `drills.js`, named `<drill-id>.md`. Work through them **in the order below**, one drill at a time. Wall drill is done and is the template.
+
+## For Muse: how to make and deliver a clip
+
+1. Open the next drill in the table that has no clip yet (no `content/drills/<id>/video.mp4`).
+2. Generate the clip from the **Prompt** section of that file, with the coach's reference image as the character reference:
+   - Drills marked **Dani Ross**: `content/coaches/dani-ross.webp`, profile in `content/coaches/dani-ross.md`.
+   - Drills marked **generic**: the same reference image for now. More named coaches are coming for these.
+3. Export H.264 MP4, 720×1280 (9:16), 8 s, 30 fps, AAC audio, aim for under 3 MB. Keep the motion loopable where the prompt says it stays in place.
+4. Save a poster still (JPG, 720×1280) from a clear mid-move frame.
+5. Commit to `main`, all in one commit named `Add coach clip: <Drill name>`:
+   - `content/drills/<id>/video.mp4`
+   - `content/drills/<id>/poster.jpg`
+   - `content/drills/<id>/drill.json` (template below), `"status": "ready"`
+   - `content/drills/<id>/notes.md`: date, what was generated, anything to fix next time
+   - add `"<id>"` to the `drills` list in `content/drills/index.json`
+   - mark the drill `done` in the Clip column of the table below
+6. The app picks the clip up from `index.json` with no code change: it plays in the coach briefing and on the drill screen.
+
+Use the folder layout above, not `videos/` or `content/exercises/`.
+
+### drill.json template
+
+```json
+{
+  "id": "<drill-id>",
+  "title": "<Drill name>",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "repsInVideo": 6,
+  "cues": ["short coaching point", "..."],
+  "notes": "Made in Muse on <date>."
+}
+```
+
+`status` other than `ready` (for example `video-pending-upload`) keeps the drill on its pictogram. Use `"coach": "generic"` for drills without a named coach.
+
+## Priority order
+
+In-place drills with no equipment first (easiest to loop, used most), then short travelling drills, then drills with a prop, then ball, then ball and hoop. Within each group, the order follows `drills.js`.
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| 1 | [Wall drill](wall.md) | `wall` | Needs a prop | Dani Ross | done |
+| 2 | [Pogo hops](pogo.md) | `pogo` | In place, no equipment | Dani Ross |  |
+| 3 | [A-skips](askip.md) | `askip` | In place, no equipment | Dani Ross |  |
+| 4 | [Lunge with rotation](opener.md) | `opener` | In place, no equipment | Dani Ross |  |
+| 5 | [Mountain climbers](climber.md) | `climber` | In place, no equipment | Dani Ross |  |
+| 6 | [Split-squat jumps](splitjump.md) | `splitjump` | In place, no equipment | Dani Ross |  |
+| 7 | [Squat jumps](squatjump.md) | `squatjump` | In place, no equipment | Dani Ross |  |
+| 8 | [Line hops](linehops.md) | `linehops` | In place, no equipment | Dani Ross |  |
+| 9 | [Single-leg glute bridge](glutebridge.md) | `glutebridge` | In place, no equipment | Dani Ross |  |
+| 10 | [Split squat hold](isosplit.md) | `isosplit` | In place, no equipment | Dani Ross |  |
+| 11 | [Single-leg calf raises](calfraise.md) | `calfraise` | In place, no equipment | Dani Ross |  |
+| 12 | [Reaction first step](reactstep.md) | `reactstep` | In place, no equipment | Dani Ross |  |
+| 13 | [Fast feet to first step](fastfeet.md) | `fastfeet` | In place, no equipment | Dani Ross |  |
+| 14 | [Snap-downs](snapdown.md) | `snapdown` | In place, no equipment | generic |  |
+| 15 | [Leg swings](legswing.md) | `legswing` | In place, no equipment | Dani Ross |  |
+| 16 | [Max countermovement jumps](cmj.md) | `cmj` | In place, no equipment | generic |  |
+| 17 | [Tuck jumps](tuck.md) | `tuck` | In place, no equipment | generic |  |
+| 18 | [Defensive slides](slidewarm.md) | `slidewarm` | No equipment, moves a few metres | Dani Ross |  |
+| 19 | [Falling starts](fall.md) | `fall` | No equipment, moves a few metres | Dani Ross |  |
+| 20 | [Half-kneeling starts](kneelstart.md) | `kneelstart` | No equipment, moves a few metres | Dani Ross |  |
+| 21 | [Broad jumps](broad.md) | `broad` | No equipment, moves a few metres | Dani Ross |  |
+| 22 | [Skater bounds](skater.md) | `skater` | No equipment, moves a few metres | Dani Ross |  |
+| 23 | [Beep starts](beepstart.md) | `beepstart` | No equipment, moves a few metres | Dani Ross |  |
+| 24 | [Arrow starts](arrowstart.md) | `arrowstart` | No equipment, moves a few metres | Dani Ross |  |
+| 25 | [Crossover step starts](crossstep.md) | `crossstep` | No equipment, moves a few metres | Dani Ross |  |
+| 26 | [Slide to sprint](slidesprint.md) | `slidesprint` | No equipment, moves a few metres | Dani Ross |  |
+| 27 | [Lean & 2-step burst](leanstep.md) | `leanstep` | No equipment, moves a few metres | Dani Ross |  |
+| 28 | [Single-leg hops](singlehop.md) | `singlehop` | No equipment, moves a few metres | Dani Ross |  |
+| 29 | [Four-way reaction](fourway.md) | `fourway` | No equipment, moves a few metres | Dani Ross |  |
+| 30 | [Shadow jab & go](shadowjab.md) | `shadowjab` | No equipment, moves a few metres | Dani Ross |  |
+| 31 | [Drop step & recover](dropstep.md) | `dropstep` | No equipment, moves a few metres | Dani Ross |  |
+| 32 | [Approach jumps](approach.md) | `approach` | No equipment, moves a few metres | generic |  |
+| 33 | [One-foot take-offs](onefoot.md) | `onefoot` | No equipment, moves a few metres | generic |  |
+| 34 | [Build-up runs](gd-buildup.md) | `gd-buildup` | No equipment, moves a few metres | generic |  |
+| 35 | [Stance starts](gd-stance.md) | `gd-stance` | No equipment, moves a few metres | generic |  |
+| 36 | [Closeouts](gd-closeout.md) | `gd-closeout` | No equipment, moves a few metres | generic |  |
+| 37 | [Four step drill](fourstep.md) | `fourstep` | Needs a prop | Dani Ross |  |
+| 38 | [Hill sprints](incline.md) | `incline` | Needs a prop | Dani Ross |  |
+| 39 | [Band-resisted starts](bandstart.md) | `bandstart` | Needs a prop | Dani Ross |  |
+| 40 | [Single-leg box explosion](boxexplode.md) | `boxexplode` | Needs a prop | Dani Ross |  |
+| 41 | [Box jumps](boxjump.md) | `boxjump` | Needs a prop | generic |  |
+| 42 | [Drop jumps](depth.md) | `depth` | Needs a prop | generic |  |
+| 43 | [Bulgarian split squats](bulgarian.md) | `bulgarian` | Needs a prop | Dani Ross |  |
+| 44 | [Wall sit](wallsit.md) | `wallsit` | Needs a prop | generic |  |
+| 45 | [Jab step & go](jabgo.md) | `jabgo` | Ball | Dani Ross |  |
+| 46 | [Rip-through first step](rip.md) | `rip` | Ball | Dani Ross |  |
+| 47 | [Pound dribbles](gd-pound.md) | `gd-pound` | Ball | generic |  |
+| 48 | [Combo moves](gd-combo.md) | `gd-combo` | Ball | generic |  |
+| 49 | [Repeated rim touches](rimtouch.md) | `rimtouch` | Ball and hoop | generic |  |
+| 50 | [Mikan drill](gd-mikan.md) | `gd-mikan` | Ball and hoop | generic |  |
+| 51 | [Layup lines](gd-layups.md) | `gd-layups` | Ball and hoop | generic |  |
+| 52 | [Form shooting](gd-form.md) | `gd-form` | Ball and hoop | generic |  |
+| 53 | [Spot-up shots](gd-spot.md) | `gd-spot` | Ball and hoop | generic |  |
