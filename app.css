@@ -239,7 +239,7 @@ label.btn{cursor:pointer}
 .p-top{display:flex;align-items:center;justify-content:space-between;padding-top:max(10px,env(safe-area-inset-top));font-weight:600}
 .p-top .iconbtn{font-size:22px;color:inherit}
 .p-main{flex:1;display:flex;flex-direction:column;gap:10px;padding-bottom:max(22px,env(safe-area-inset-bottom))}
-.p-name span{font-weight:600;opacity:.8}
+.p-name>span:not(.p-art){font-weight:600;opacity:.8}
 .p-sets{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .p-sets i{width:26px;height:8px;border-radius:4px;background:currentColor;opacity:.2}
 .p-sets i.on{opacity:.9}
@@ -533,3 +533,15 @@ h2{font-size:22px}
 .plan.gd li>div{flex:1}
 .plan.gd .lv{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--orange)}
 .swap{flex:none;min-height:44px;padding:0 14px;border-radius:var(--r-chip);border:1px solid var(--line);background:var(--card2);font-size:14px;font-weight:600}
+
+/* Drill pictograms (icons.js) */
+.dart .dm{opacity:.45}
+.dicon{flex:none;width:52px;height:52px;border-radius:var(--r-chip);background:var(--card2);color:var(--orange);display:grid;place-items:center;align-self:center}
+.dicon svg{width:42px;height:42px}
+.plan li{align-items:center}
+.plan li>div{flex:1;min-width:0}
+.p-name{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+.p-name>h1,.p-name>span:not(.p-art){grid-column:2}
+.p-art{grid-row:1 / span 2;width:76px;height:76px;border-radius:var(--r-tile);display:grid;place-items:center;background:color-mix(in srgb,currentColor 10%,transparent)}
+.p-art svg{width:64px;height:64px}
+.p-name h1{margin:0}
