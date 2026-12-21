@@ -496,3 +496,40 @@ h2{font-size:22px}
 .btag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange)}
 .atts{width:100%;max-width:420px;display:grid;gap:10px;text-align:start}
 .atts h2{font-size:18px}
+
+/* streak chips (home, under the greeting) */
+.streakrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.schip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:var(--r-pill);background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mute)}
+.schip svg{width:16px;height:16px;color:var(--mute)}
+.schip b{font-family:var(--f-head);font-size:16px;color:var(--ink)}
+.schip.hot svg{color:var(--orange)}
+.schip:not(.used):not(.hot) svg{color:var(--orange)}
+.schip.used{opacity:.6}
+.wd.grace i{box-shadow:inset 0 0 0 2px var(--orange);border:0;opacity:1}
+.wd.grace i svg{width:16px;height:16px;color:var(--orange)}
+
+/* skill level card: the progress bar on top of home */
+.lvcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile);padding:16px;margin-bottom:16px}
+.lvhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lvk{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--mute)}
+.lvn{font-size:13px;color:var(--mute)}
+.lvname{font-family:var(--f-head);font-size:28px;font-weight:700;letter-spacing:-.8px;line-height:1.1;margin:4px 0 12px}
+.lvbar{display:flex;gap:4px}
+.lvbar i{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:block}
+.lvbar i.on{background:var(--orange)}
+.lvbar s{display:block;height:100%;background:var(--orange);opacity:.55}
+.lvends{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--mute)}
+.lvnext{margin-top:10px;font-size:14px;color:var(--mute)}
+.lvnext b{color:var(--orange)}
+.lvcta{display:grid;gap:2px;width:100%;text-align:start;margin-top:12px;min-height:44px;padding:10px 14px;border-radius:var(--r-btn);border:1px solid var(--line);background:var(--card2);font-size:14px;font-weight:600}
+.lvcta.due{background:var(--orange);color:var(--orange-ink);border:0}
+.lvcta.due b{font-family:var(--f-head);font-size:17px}
+.lvcta.due span{font-size:13px;font-weight:500}
+.lvup{display:inline-flex;align-items:center;gap:8px;margin:6px 0 0;padding:8px 14px;border-radius:var(--r-pill);background:var(--orange);color:var(--orange-ink);font-family:var(--f-head);font-weight:700;font-size:17px}
+.lvup svg{width:18px;height:18px}
+
+/* game day list */
+.plan.gd li{align-items:center}
+.plan.gd li>div{flex:1}
+.plan.gd .lv{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--orange)}
+.swap{flex:none;min-height:44px;padding:0 14px;border-radius:var(--r-chip);border:1px solid var(--line);background:var(--card2);font-size:14px;font-weight:600}

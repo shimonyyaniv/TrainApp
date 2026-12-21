@@ -29,17 +29,27 @@ Design: see [DESIGN.md](DESIGN.md) (the "Night" design system: dark, lime accent
   confetti and a fanfare. 25 badges (personal bests, time milestones under 1.30/1.20/1.10/1.00 s, jump gains of +2/+4 in and 20/24/28/32 in clubs, workouts done,
   perfect week, week streaks, drill levels) and a week streak on the Results tab.
 - **How you compare**: Results shows his best on a ladder against NBA, G League, NCAA D1 and high school varsity benchmarks, with the gap to the next level; each measurement shows the next level to reach.
-- **Levels**: each drill has 3 levels; it moves up after 3 completions or a "Too easy", down after "Too hard".
+- **Drill levels**: each drill has 3 levels; it moves up after 3 completions or a "Too easy", down after "Too hard".
+- **Skill levels** (bar tests): each skill has 7 levels, named after where that performance plays: Rookie, Middle school, JV,
+  Varsity, College D1, G League, NBA. A card at the top of Training shows the level and a progress bar to the next one.
+  The first measurement places him; after that he moves up only by passing the next level's bar in a measurement.
+  After 21 days without training or testing a skill (`BREAK_DAYS` in `app.js`) a bar test is due; failing it drops one level.
+  Bars live in `MET[skill].bars`; Varsity and up match the benchmarks, Middle school and JV are our estimates.
+- **Streak with grace days**: the streak counts training days in a row. A missed planned day uses that week's rest token
+  (`GRACE_PER_WEEK`); a second miss in the same week resets it. With no schedule, a third rest day in a row counts as a miss.
+  The week strip marks a day the token covered.
+- **Game day warm-up**: a short warm-up to do right before a game, one drill for each part of the game
+  (move, spring, defense, burst, handles, finishing, shooting). Any drill can be swapped and the picks are saved.
+  No rating or level changes; it counts toward the streak. The parts of the game and their drills are set per sport
+  in `SPORTS` (`drills.js`), so a new sport brings its own list.
 
 ## Drill library (`drills.js`)
-44 drills, 22 of them for Jump High. Each drill has: category, what it trains, goals, equipment, how-to steps, 3 levels (sets, work, rest) and a source.
+53 drills, 22 of them for Jump High and 9 just for the game day warm-up. Each drill has: category, what it trains, goals, equipment, how-to steps, 3 levels (sets, work, rest) and a source.
 Sources: NSCA *Developing Speed* (ed. Ian Jeffreys), NSCA *Developing Agility and Quickness* 2nd ed. (ed. Jay Dawes),
 NSCA Kinetic Select, and meta-analyses on plyometric and resisted-sprint training. Descriptions are our own words.
 
 ## Coming next
-1. Animated coach for each drill
-2. Notifications and motivation
-3. Video analysis (parked)
+See [IDEAS.md](IDEAS.md) for the backlog of ideas.
 
 ## Install on a phone
 It's a static installable web app (PWA): no build step. Host the folder on any HTTPS static host
