@@ -59,6 +59,8 @@ Lime is the only accent color: no second brand color. Good news (gains, bests, t
 - **Level up**: `.lvup`, a lime pill with an up arrow on the result screen.
 - **Game day list**: `.plan.gd`. Each row has the part of the game as a small lime label, the drill name, and a `.swap` button.
 
+- **Drill pictograms**: `icons.js`, `drillArt(id)`. A stick figure in the current text color plus muted props (`.dm`, 45% opacity) on a 44 grid. Shown in a `.dicon` tile (52px on `--card2`) in the session and game day lists, and as `.p-art` (76px) beside the drill name in the player. A new drill gets a line in `DRILL_ART` (a pose from `POSES` plus props).
+
 ## Rules
 
 1. One accent. If something needs emphasis, it gets lime. Otherwise it stays `--ink` or `--mute`.
