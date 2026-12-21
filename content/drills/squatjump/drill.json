@@ -1,0 +1,21 @@
+{
+  "id": "squatjump",
+  "title": "Squat jumps",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Feet shoulder width, sit into a half squat.",
+    "Explode straight up, arms swing high.",
+    "Land soft, reset, and go again."
+  ],
+  "notes": "Made in Muse on 2026-12-21. Three reps with overhead arm swing; hands briefly reach top edge of frame at jump peak, body fully in frame.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 3
+}
