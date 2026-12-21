@@ -752,3 +752,58 @@ h2{font-size:22px}
 .cp-drills .dicon{width:40px;height:40px;flex:none;border-radius:12px;background:var(--card2);color:var(--orange);display:grid;place-items:center}
 .cp-drills .dicon svg{width:32px;height:32px}
 .cp-tag.vid{margin-inline-end:auto;margin-inline-start:10px}
+
+/* streak calendar, flame, nudge */
+.streaks button{background:var(--card);border-radius:14px;padding:12px;font-size:14px;color:var(--mute);border:1px solid var(--line);text-align:start}
+.streaks button b{display:block;font-family:var(--f-head);font-weight:700;font-size:32px;line-height:1;color:var(--ink)}
+button.schip{cursor:pointer}
+.flame{display:inline-grid;place-items:center;color:var(--mute);transform-origin:50% 90%}
+.hot .flame,.knudge .flame,.flame.f1,.flame.f2,.flame.f3{color:var(--orange)}
+.flame svg{width:16px;height:16px}
+.flame.f1{transform:scale(1.15)}
+.flame.f2{transform:scale(1.35);filter:drop-shadow(0 0 3px rgb(198 244 50/.45))}
+.flame.f3{transform:scale(1.55);filter:drop-shadow(0 0 6px rgb(198 244 50/.7))}
+.flame.f3 svg{fill:rgb(198 244 50/.35)}
+@media (prefers-reduced-motion:no-preference){.flame.f2,.flame.f3{animation:flick 1.6s ease-in-out infinite alternate}}
+@keyframes flick{to{translate:0 -1px;rotate:-4deg}}
+.schip .flame svg{color:inherit}
+.knudge{display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin:-4px 0 14px;padding:10px 14px;border-radius:var(--r-btn);border:1px solid var(--orange);background:var(--card)}
+.knudge>.flame{flex:none;width:36px;height:36px;border-radius:12px;background:var(--card2)}
+.knudge>span:last-child{display:grid;gap:1px}
+.knudge b{font-size:15px}
+.knudge span span{font-size:13px;color:var(--mute)}
+.bd-streak{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 14px;border-radius:var(--r-pill);background:var(--card);border:1px solid var(--line);text-align:start;margin-bottom:6px}
+.bd-streak .flame svg{width:18px;height:18px}
+.bd-streak b{font-family:var(--f-head);font-size:20px;line-height:1}
+.bd-streak>span:not(.flame){font-size:14px;font-weight:600;color:var(--mute)}
+.bd-streak em{margin-inline-start:auto;font-style:normal;font-size:13px;color:var(--mute);text-align:end}
+.kpage{display:grid;gap:14px;padding-bottom:32px}
+.kstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kstats>div{display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile,18px);padding:14px 16px}
+.kstats b{font-family:var(--f-head);font-weight:700;font-size:44px;line-height:1}
+.kstats span{font-size:14px;color:var(--mute)}
+.kcur{position:relative}
+.kcur .flame{position:absolute;top:16px;right:16px}
+.kcur .flame svg{width:26px;height:26px}
+.kline{font-weight:600;font-size:15px}
+.kcal{background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile,18px);padding:12px 14px 14px}
+.khead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.khead h3{font-size:18px}
+.khead .iconbtn:disabled{opacity:.3}
+.kgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;justify-items:center}
+.kdow span{font-size:12px;font-weight:600;color:var(--mute);padding-bottom:2px}
+.kc{position:relative;width:100%;max-width:42px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:600;color:var(--ink)}
+.kc.pad0{visibility:hidden}
+.kc.fut{color:var(--mute);opacity:.6}
+.kc.plan{box-shadow:inset 0 0 0 2px var(--line);opacity:1}
+.kc.miss{color:var(--mute);opacity:.45}
+.kc.did{background:var(--orange);color:var(--orange-ink)}
+.kc.grace{box-shadow:inset 0 0 0 2px var(--orange)}
+.kc.today{outline:2px solid var(--ink);outline-offset:2px}
+.kc svg{position:absolute;width:19px;height:19px;right:-5px;bottom:-5px;padding:2px;box-shadow:0 0 0 2px var(--card);border-radius:50%;background:var(--card);color:var(--orange)}
+.kc.did svg{background:var(--orange-ink);color:var(--orange)}
+.kmonth{margin-top:10px;font-size:14px;color:var(--mute);font-weight:600}
+.klegend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute)}
+.klegend span{display:inline-flex;align-items:center;gap:8px}
+.klegend .kc{width:20px;max-width:20px;font-size:0}
+.klegend .kc svg{width:11px;height:11px;right:-4px;bottom:-4px}

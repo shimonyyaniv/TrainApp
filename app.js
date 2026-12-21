@@ -581,7 +581,7 @@ function badgesSection() {
   S.badges = S.badges || {};
   const got = BADGES.filter(b => S.badges[b.id]).length, ds = streakInfo().n;
   return `<section class="section pad"><h2>Badges</h2>
-    <div class="streaks"><div><b>${ds}</b>day streak</div><div><b>${S.workouts.length}</b>workouts</div><div><b>${got}/${BADGES.length}</b>badges</div></div>
+    <div class="streaks"><button data-act="k-open"><b>${ds}</b>day streak · best ${streakInfo().best}</button><div><b>${S.workouts.length}</b>workouts</div><div><b>${got}/${BADGES.length}</b>badges</div></div>
     <div class="medals">${BADGES.map(b => medal(b, !!S.badges[b.id])).join('')}</div></section>`;
 }
 
@@ -655,32 +655,100 @@ function levelLine(r, sk) {
 const GRACE_PER_WEEK = 1;
 const REST_GAP = 2;                              // with no schedule, a 3rd rest day in a row counts as a missed day
 const mondayKey = d => dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)));
-/* n = training days in the current streak, grace = days a token covered, tokenLeft = this week's token unused */
+/* n = training days in the current streak, best = longest streak ever, grace = days a token covered,
+   tokenLeft = this week's token unused, risk = what skipping today does to a live streak: null, 'token' or 'reset' */
 function streakInfo() {
   const days = workoutDays(), tk = todayKey(), used = {}, grace = new Set();
-  if (!days.size) return { n: 0, grace, tokenLeft: true };
+  if (!days.size) return { n: 0, best: 0, grace, tokenLeft: true, risk: null };
   const sc = S.schedule, since = sc?.since ? dayKey(new Date(sc.since)) : '';
+  const isMiss = (d, k, gap) => sc?.days?.length && k >= since ? sc.days.includes(d.getDay()) : gap > REST_GAP;
   const [y, mo, da] = [...days].sort()[0].split('-').map(Number);
-  let n = 0, gap = 0;
+  let n = 0, best = 0, gap = 0;
   for (const d = new Date(y, mo - 1, da); dayKey(d) <= tk; d.setDate(d.getDate() + 1)) {
     const k = dayKey(d);
-    if (days.has(k)) { n++; gap = 0; continue; }
+    if (days.has(k)) { n++; gap = 0; best = Math.max(best, n); continue; }
     if (k === tk) break;                         // today isn't over yet
     gap++;
-    const missed = sc?.days?.length && k >= since ? sc.days.includes(d.getDay()) : gap > REST_GAP;
-    if (!missed) continue;
+    if (!isMiss(d, k, gap)) continue;
     const wk = mondayKey(d);
     if ((used[wk] || 0) < GRACE_PER_WEEK) { used[wk] = (used[wk] || 0) + 1; grace.add(k); }
     else n = 0;
   }
-  return { n, grace, tokenLeft: (used[mondayKey(new Date())] || 0) < GRACE_PER_WEEK };
+  const now = new Date(), tokenLeft = (used[mondayKey(now)] || 0) < GRACE_PER_WEEK;
+  const risk = n && !days.has(tk) && isMiss(now, tk, gap + 1) ? (tokenLeft ? 'token' : 'reset') : null;
+  return { n, best, grace, tokenLeft, risk };
 }
+/* the flame grows at 3, 7 and 14 days */
+const FLAME_AT = [3, 7, 14];
+const flameLv = n => FLAME_AT.filter(x => n >= x).length;
+const flame = n => `<span class="flame f${flameLv(n)}" aria-hidden="true">${ICONS.flame}</span>`;
 function streakChips() {
   const st = streakInfo();
   return `<div class="streakrow">
-    <span class="schip${st.n ? ' hot' : ''}">${ICONS.flame}<b>${st.n}</b> day streak</span>
+    <button class="schip${st.n ? ' hot' : ''}" data-act="k-open" aria-label="${st.n} day streak, best ${st.best}. Open streak calendar">${flame(st.n)}<b>${st.n}</b> day streak</button>
     <span class="schip${st.tokenLeft ? '' : ' used'}">${ICONS.shield}${st.tokenLeft ? 'Rest token ready' : 'Rest token used'}</span>
-  </div>`;
+  </div>${streakNudge(st)}`;
+}
+/* a gentle reminder, only on a day when skipping would cost something */
+function streakNudge(st) {
+  if (!st.risk) return '';
+  const msg = st.risk === 'reset'
+    ? `Your rest token is used this week, so skipping today resets it.`
+    : `Skipping today uses your rest token for the week.`;
+  return `<button class="knudge" data-act="k-open">${flame(st.n)}<span><b>Keep your ${st.n}-day streak</b><span>${msg}</span></span></button>`;
+}
+
+/* monthly streak calendar: trained days filled, rest-token days marked, game days with a ball */
+function renderStreak() {
+  const st = streakInfo(), done = workoutDays(), tk = todayKey(), sc = S.schedule;
+  const gd = new Set(S.workouts.filter(w => w.skill === 'gameday').map(w => dayKey(new Date(w.at))));
+  const now = new Date(), first = done.size ? [...done].sort()[0] : tk;
+  const minOff = (Number(first.slice(0, 4)) - now.getFullYear()) * 12 + Number(first.slice(5, 7)) - 1 - now.getMonth();
+  U.cm = Math.max(minOff, Math.min(0, U.cm || 0));
+  const m0 = new Date(now.getFullYear(), now.getMonth() + U.cm, 1), dim = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate();
+  const since = sc?.since ? dayKey(new Date(sc.since)) : '';
+  const lead = (m0.getDay() + 6) % 7;
+  let trained = 0;
+  const cells = Array.from({ length: lead }, () => '<i class="kc pad0"></i>').concat(Array.from({ length: dim }, (_, i) => {
+    const d = new Date(m0.getFullYear(), m0.getMonth(), i + 1), k = dayKey(d);
+    const did = done.has(k), isGd = gd.has(k), rest = st.grace.has(k), past = k < tk;
+    const plan = sc?.days?.length && sc.days.includes(d.getDay()) && k >= since;
+    if (did) trained++;
+    const cls = ['kc', did && 'did', isGd && 'gd', rest && 'grace', past && plan && !did && !rest && 'miss', !past && k !== tk && plan && 'plan', k === tk && 'today', k > tk && 'fut'].filter(Boolean).join(' ');
+    const lbl = `${d.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}${isGd ? ', game day' : did ? ', trained' : ''}${rest ? ', rest token used' : ''}`;
+    return `<i class="${cls}" aria-label="${lbl}"><span>${i + 1}</span>${isGd ? ICONS.ball : rest ? ICONS.shield : ''}</i>`;
+  })).join('');
+  const title = m0.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const lv = flameLv(st.n), nextAt = FLAME_AT[lv];
+  $('#app').innerHTML = bar('Streak', 'k-back') + `
+    <section class="pad kpage">
+      <div class="kstats">
+        <div class="kcur${st.n ? ' hot' : ''}">${flame(st.n)}<b>${st.n}</b><span>Current streak</span></div>
+        <div><b>${st.best}</b><span>Best streak</span></div>
+      </div>
+      <p class="kline">${nextAt ? `${nextAt - st.n} more day${nextAt - st.n === 1 ? '' : 's'} and your flame grows.` : 'Your flame is at full size. Keep it burning.'}
+        ${st.tokenLeft ? 'Rest token ready this week.' : 'Rest token used this week.'}</p>
+      <div class="kcal">
+        <div class="khead"><button class="iconbtn" data-act="k-prev" aria-label="Previous month" ${U.cm <= minOff ? 'disabled' : ''}>${PREV}</button>
+          <h3>${title}</h3><button class="iconbtn" data-act="k-next" aria-label="Next month" ${U.cm >= 0 ? 'disabled' : ''}>${NEXT}</button></div>
+        <div class="kgrid kdow" aria-hidden="true">${WEEK.map(wd => `<span>${DAY_LETTER[wd]}</span>`).join('')}</div>
+        <div class="kgrid" role="group" aria-label="${title}">${cells}</div>
+        <p class="kmonth">${trained} training day${trained === 1 ? '' : 's'} this month</p>
+      </div>
+      <div class="klegend">
+        <span><i class="kc did"></i>Trained</span>
+        <span><i class="kc did gd">${ICONS.ball}</i>Game day</span>
+        <span><i class="kc grace">${ICONS.shield}</i>Rest token</span>
+        ${sc?.days?.length ? '<span><i class="kc plan"></i>Training day</span>' : ''}
+      </div>
+      <p class="muted small">One rest token a week covers a missed day, so one skip doesn't wipe out your streak. A second miss in the same week starts it over.</p>
+    </section>`;
+}
+function streakAction(act) {
+  if (act === 'k-open') { U.cm = 0; U.kback = U.view; U.view = 'streak'; render(); scrollTo(0, 0); }
+  else if (act === 'k-back') { U.view = U.kback || null; U.kback = null; render(); scrollTo(0, 0); }
+  else if (act === 'k-prev') { U.cm = (U.cm || 0) - 1; render(); }
+  else if (act === 'k-next') { U.cm = (U.cm || 0) + 1; render(); }
 }
 
 /* ---------- game day: a short warm-up that touches every part of the game ---------- */
@@ -1134,7 +1202,7 @@ function stopwatchSheet() {
 }
 
 const VIEWS = { gameday: renderGameDay, attempt: renderAttempt, measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone,
-  equip: renderEquip, sched: renderSched, sdone: renderSchedDone, plan: renderPlan, coach: renderCoach, brief: () => U.plan?.length ? renderBrief() : (U.view = 'plan', render()), play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
+  equip: renderEquip, sched: renderSched, sdone: renderSchedDone, plan: renderPlan, coach: renderCoach, streak: renderStreak, brief: () => U.plan?.length ? renderBrief() : (U.view = 'plan', render()), play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
 
 function quitAttempts() {
   const a = att(); if (!a.list.length) return go('measure');
@@ -1341,6 +1409,7 @@ function renderPlan() {
     <header class="mbar pad"><button class="iconbtn" data-act="t-equip" aria-label="Back">${ICONS.back}</button><h3>Today's session</h3>
       <button class="iconbtn accent" data-act="t-shuffle" aria-label="Shuffle drills">${SHUFFLE}</button></header>
     <div class="pad bd-body">
+      ${boardStreak()}
       <div class="bd-hero">
         <div class="bd-top"><div><span class="bd-kick">${esc(sk.name)}${FOCUS[sk.id] ? ' · ' + FOCUS[sk.id] : ''}</span>
           <span class="bd-min">${Math.max(1, Math.round(planSec(U.plan) / 60))}<small> min</small></span></div>
@@ -1357,6 +1426,13 @@ function renderPlan() {
     </div>
     <div class="dock pad"><button class="btn" data-act="t-brief" data-i="0">${PLAY}Start session</button></div>
   </section>`;
+}
+
+/* streak line at the top of the board: today's session adds a day */
+function boardStreak() {
+  const st = streakInfo(), today = workoutDays().has(todayKey()), next = today ? st.n : st.n + 1;
+  const sub = today ? 'Today already counts.' : st.n ? `Finish this to make it ${next}.` : 'Finish this to start a streak.';
+  return `<button class="bd-streak${st.n ? ' hot' : ''}" data-act="k-open">${flame(st.n)}<b>${st.n}</b><span>day streak</span><em>${sub}</em></button>`;
 }
 
 /* drill media: content/drills/<id>/drill.json, listed in content/drills/index.json */
@@ -1740,6 +1816,7 @@ $('#app').addEventListener('click', e => {
   else if (act.startsWith('s-')) schedAction(act, a);
   else if (act.startsWith('g-')) gameAction(act, a);
   else if (act.startsWith('c-')) coachAction(act, a);
+  else if (act.startsWith('k-')) streakAction(act);
   else if (act === 'settings') settingsSheet();
   else if (act === 'tab') { U.tab = a.dataset.tab; render(); scrollTo(0, 0); }
 });
