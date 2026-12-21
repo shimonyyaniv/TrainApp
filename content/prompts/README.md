@@ -51,7 +51,7 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 |---|---|---|---|---|---|
 | 1 | [Wall drill](wall.md) | `wall` | Needs a prop | Dani Ross | done |
 | 2 | [Pogo hops](pogo.md) | `pogo` | In place, no equipment | Dani Ross |done |
-| 3 | [A-skips](askip.md) | `askip` | In place, no equipment | Dani Ross |  |
+| 3 | [A-skips](askip.md) | `askip` | In place, no equipment | Dani Ross |done |
 | 4 | [Lunge with rotation](opener.md) | `opener` | In place, no equipment | Dani Ross |  |
 | 5 | [Mountain climbers](climber.md) | `climber` | In place, no equipment | Dani Ross |  |
 | 6 | [Split-squat jumps](splitjump.md) | `splitjump` | In place, no equipment | Dani Ross |  |

@@ -1,0 +1,21 @@
+{
+  "id": "askip",
+  "title": "A-skips",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Drive one knee up to hip height, toes pulled up",
+    "Punch the foot down under your hip",
+    "Opposite arm drives with the knee"
+  ],
+  "notes": "Made in Muse on 2026-12-21. A-skips in place, knee to hip height, opposite arm drive, ends reset tall with nod to camera.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 12
+}
