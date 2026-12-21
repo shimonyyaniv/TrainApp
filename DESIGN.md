@@ -51,6 +51,7 @@ Lime is the only accent color: no second brand color. Good news (gains, bests, t
 - **List row**: `.row`. A dark card holding a small `.uicon.sm` (video or stopwatch), a title and meta, and the value on the right. The selected row gets a lime border.
 - **Buttons**: `.btn` is the primary (lime fill, dark text), `.btn.ghost` the secondary (dark card, 1px border), `.btn.ink` dark on lime, `.btn.outline` a dark 2px outline on lime. All are 54px tall with a 16px radius.
 - **Result screen**: `.done`. A dark screen with a lime `.pill` above the number ("Baseline set" or "New personal best"). A personal best turns the number lime and adds lime and white confetti.
+- **Attempt bar**: `.attbar`. Uppercase "ATTEMPT 2 OF 3" with three dashes (done = dim lime, current = lime). It sits under the header on every measure screen, and the best attempt is tagged `BEST` in lime.
 - **Workout player**: the work phase is full lime with dark text, rest is black, and ghost buttons are outlined in the current text color.
 - **Benchmarks**: `.bench`. The athlete's row is a lime bar inside the ladder.
 

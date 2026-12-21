@@ -477,3 +477,22 @@ h2{font-size:22px}
 .ob-hero .brand{display:flex}
 .play .btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;opacity:.9}
 .newbadges .medals{grid-template-columns:repeat(auto-fit,minmax(104px,124px));justify-content:center}
+
+/* attempts */
+.attbar{display:grid;justify-items:center;gap:10px;padding-top:6px;padding-bottom:14px}
+.attbar span{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.adash{display:flex;gap:6px}
+.adash i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.adash i.on,.adash i.fin{background:var(--orange)}
+.adash i.fin{opacity:.55}
+.attempt{justify-items:center;text-align:center}
+.attempt .history,.attempt .btn{width:100%}
+.pill.acc{background:var(--orange);color:var(--orange-ink)}
+.pill svg{width:14px;height:14px}
+.abig{font-family:var(--f-head);font-weight:700;font-size:88px;letter-spacing:-4px;line-height:1}
+.abig small{font-size:28px;color:var(--mute);letter-spacing:0;margin-inline-start:4px}
+.arow{min-height:56px}
+.arow.best{border-color:var(--orange)}
+.btag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange)}
+.atts{width:100%;max-width:420px;display:grid;gap:10px;text-align:start}
+.atts h2{font-size:18px}

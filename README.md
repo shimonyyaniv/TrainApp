@@ -9,7 +9,7 @@ Design: see [DESIGN.md](DESIGN.md) (the "Night" design system: dark, lime accent
 - **Training** tab: start the session, Measure / Workout tiles
 - **Results** tab: best burst time, improvement since the first test, progress graph, all measurements
 - **Measurement** (Measure on the Burst exercise card): setup guide (5 m marks, phone 4-5 m away on its side),
-  record in-app after a 10-second countdown with beeps (or pick a Slo-Mo video), scrub to the first-movement and finish frames, save. Each measurement adds a point
+  record in-app after a 10-second countdown with beeps (or pick a Slo-Mo video), scrub to the first-movement and finish frames, save. Each measurement is 3 attempts; the best one is saved (he can stop early and keep the best so far). Each measurement adds a point
   to the graph (x = measurement #1, #2, #3...); the list below shows each one's date. Stopwatch entry as a fallback.
 - **Jump High** card: its own drill program (plyometrics, jump technique, leg strength) and its own measurement.
   Film a max jump from the side, mark the take-off and landing frames, and the app works out the height from

@@ -716,7 +716,7 @@ function renderGuide() {
 }
 
 function renderFilm() {
-  $('#app').innerHTML = bar(MX().filmTitle, 'm-start') + `
+  $('#app').innerHTML = bar(MX().filmTitle, att().list.length ? 'm-quit' : 'm-start') + attBar() + `
     <section class="pad guide">
       <h2>Ready to film?</h2>
       <p class="muted">The app opens the camera. Tap Start, put the phone down, and you get a 10-second countdown to get in position.</p>
@@ -815,7 +815,7 @@ const FRAME = 1 / 30;
 function renderMark() {
   if (!M.url) { U.view = 'film'; return render(); }
   const m = MX();
-  $('#app').innerHTML = bar(m.markTitle, 'm-film') + `
+  $('#app').innerHTML = bar(m.markTitle, 'm-film') + attBar() + `
     <section class="pad mark">
       <div class="vwrap"><video id="vid" src="${M.url}" playsinline muted preload="auto"></video></div>
       <input type="range" id="scrub" min="0" max="1" step="0.001" value="0" aria-label="Video position">
@@ -832,7 +832,7 @@ function renderMark() {
         ${FACTORS.map(([f, l]) => `<label><input type="radio" name="factor" value="${f}" ${M.factor === f ? 'checked' : ''}><span>${l}</span></label>`).join('')}
       </fieldset>
       <div class="result"><span>${m.result}</span><b id="t-result">--</b><p id="t-hint" class="muted small"></p></div>
-      <button class="btn" id="b-save-m" data-act="m-save" disabled>Save measurement</button>
+      <button class="btn" id="b-save-m" data-act="m-save" disabled>Save attempt ${Math.min(att().list.length + 1, ATTEMPTS)}</button>
     </section>`;
   const v = $('#vid'), sc = $('#scrub');
   v.addEventListener('loadedmetadata', () => { sc.max = v.duration || 1; });
@@ -874,18 +874,57 @@ function markAction(act, a) {
   else if (act === 'm-set') { M[a.dataset.k] = v.currentTime; updateMark(); }
 }
 
-function saveTest(v, method) {
+/* ---------- 3 attempts per measurement: the best one is saved ---------- */
+const ATTEMPTS = 3;
+const att = () => (U.att && U.att.sk === curSk()) ? U.att : (U.att = { sk: curSk(), list: [] });
+function attBar() {
+  const a = att(), k = Math.min(a.list.length + 1, ATTEMPTS);
+  return `<div class="attbar pad"><span>Attempt ${k} of ${ATTEMPTS}</span>
+    <div class="adash" aria-hidden="true">${Array.from({ length: ATTEMPTS }, (_, i) => `<i class="${i < a.list.length ? 'fin' : i === a.list.length ? 'on' : ''}"></i>`).join('')}</div></div>`;
+}
+function addAttempt(v, method) {
+  const a = att(); a.list.push({ v: Math.round(v * 1000) / 1000, method });
+  if (M.url) URL.revokeObjectURL(M.url);
+  Object.assign(M, { url: null, start: null, finish: null, live: false });
+  if (a.list.length >= ATTEMPTS) return finishAttempts();
+  U.view = 'attempt'; render(); scrollTo(0, 0);
+}
+function finishAttempts() {
+  const a = att(); if (!a.list.length) return go('measure');
+  const vals = a.list.map(x => x.v), best = bestOf(vals), bi = vals.indexOf(best);
+  saveTest(best, a.list[bi].method, vals);
+  U.att = null; U.view = 'done'; render(); scrollTo(0, 0);
+}
+function renderAttempt() {
+  const m = MX(), a = att(); if (!a.list.length) { U.view = 'film'; return render(); }
+  const last = a.list[a.list.length - 1].v, best = bestOf(a.list.map(x => x.v));
+  $('#app').innerHTML = bar(`Measure · ${m.kick}`, 'm-quit') + attBar() + `
+    <section class="pad guide attempt">
+      <span class="pill acc">${ICONS.check}Attempt ${a.list.length} saved</span>
+      <div class="abig">${m.fmt(last)}<small>${m.unit === 'sec' ? 's' : m.unit}</small></div>
+      <p class="muted">${a.list.length > 1 ? `Best so far: ${m.fmt(best)}${m.u}. ` : ''}Take a short rest, then go again. Your best attempt counts.</p>
+      ${attList(a.list)}
+      <button class="btn" data-act="m-next">Attempt ${a.list.length + 1} of ${ATTEMPTS}</button>
+      <button class="btn ghost" data-act="m-finish">Finish with best of ${a.list.length}</button>
+    </section>`;
+}
+function attList(vals) {
+  const m = MX(), vs = vals.map(x => x.v ?? x), best = bestOf(vs);
+  return `<div class="history">${vs.map((v, i) => `<div class="row arow${v === best && vs.length > 1 ? ' best' : ''}"><span class="utxt"><b>Attempt ${i + 1}</b></span>${v === best && vs.length > 1 ? '<span class="btag">Best</span>' : ''}<b class="rv">${m.fmt(v)}${m.u}</b></div>`).join('')}</div>`;
+}
+
+function saveTest(v, method, attempts) {
   const sk = curSk(), ts = testsOf(sk), prev = ts[ts.length - 1], prevBest = bestOf(ts.map(val), sk);
   v = Math.round(v * 1000) / 1000;
-  S.tests.push({ id: Date.now().toString(36), at: new Date().toISOString(), skill: sk, v, ...(sk === 'first-step' ? { seconds: v } : {}), method });
+  S.tests.push({ id: Date.now().toString(36), at: new Date().toISOString(), skill: sk, v, ...(sk === 'first-step' ? { seconds: v } : {}), method, ...(attempts?.length > 1 ? { att: attempts } : {}) });
   save();
-  M.result = { sk, v, prev: prev ? val(prev) : null, prevBest, n: ts.length + 1, badges: checkBadges().map(b => b.id) };
+  M.result = { sk, v, prev: prev ? val(prev) : null, prevBest, n: ts.length + 1, badges: checkBadges().map(b => b.id), att: attempts };
   U.sel = ts.length;
 }
 
 function renderDone() {
   if (!M.result) { U.view = 'measure'; return render(); }
-  const { sk, v, prev, prevBest, n, badges = [] } = M.result, m = MET[sk];
+  const { sk, v, prev, prevBest, n, badges = [], att: tries } = M.result, m = MET[sk];
   const d = prev == null ? null : gain(prev, v, sk), eps = m.lower ? 0.004 : 0.4;
   const pb = prevBest != null && isBetter(v, prevBest, sk) && Math.abs(v - prevBest) > eps / 8;
   const line = d == null ? 'This is your baseline. Beat it next time.'
@@ -897,9 +936,10 @@ function renderDone() {
       <div class="big"><span id="rv">--</span><small>${m.unit === 'sec' ? 's' : m.unit}</small></div>
       <div class="after" id="rv-after" hidden>
         ${m.sub(v) ? `<p class="subval">${m.sub(v)}</p>` : ''}
-        <p class="line">${line}</p>
+        <p class="line">${tries?.length > 1 ? `Your best of ${tries.length} attempts. ` : ''}${line}</p>
         ${(() => { const nx = nextLevel(v, sk); return `<p class="nextlv">${nx ? `Next level: <b>${nx[0]}</b> at ${m.fmt(nx[1])}${m.u}` : 'NBA level!'}</p>`; })()}
         ${earned.length ? `<div class="newbadges"><span>Badge${earned.length > 1 ? 's' : ''} earned</span><div class="medals">${earned.map(x => medal(x)).join('')}</div></div>` : ''}
+        ${tries?.length > 1 ? `<div class="atts"><h2>Attempts</h2>${attList(tries)}</div>` : ''}
         <p class="muted">Added to your graph.</p>
         ${n === 1 ? `<button class="btn" data-act="t-start" data-sk="${sk}">Start first workout</button>` : `<button class="btn" data-act="m-home">See my graph</button>`}
         <button class="btn ghost" data-act="measure" data-sk="${sk}">Measure again</button>
@@ -936,24 +976,36 @@ function stopwatchSheet() {
     const inp = el.querySelector('#secs'), b = el.querySelector('#b-save');
     const read = () => { const n = parseFloat(inp.value.replace(',', '.')); return j ? (n >= 2 && n <= 60 ? n * 2.54 : null) : (n > 0 && n < 10 ? n : null); };
     inp.addEventListener('input', () => { b.disabled = !read(); });
-    const ok = e => { e?.preventDefault(); const n = read(); if (!n) return; beep(1, 1); saveTest(n, j ? 'manual' : 'stopwatch'); closeSheet(); U.view = 'done'; render(); };
+    const ok = e => { e?.preventDefault(); const n = read(); if (!n) return; beep(1, 1); closeSheet(); addAttempt(n, j ? 'manual' : 'stopwatch'); };
     el.querySelector('#f-time').addEventListener('submit', ok);
     b.addEventListener('click', ok);
   });
 }
 
-const VIEWS = { measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone,
+const VIEWS = { attempt: renderAttempt, measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone,
   equip: renderEquip, sched: renderSched, sdone: renderSchedDone, plan: renderPlan, play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
 
+function quitAttempts() {
+  const a = att(); if (!a.list.length) return go('measure');
+  sheet(`<h2>Stop measuring?</h2><p>You have ${a.list.length} attempt${a.list.length > 1 ? 's' : ''}. Save your best one, or throw them away.</p>
+    <button class="btn" id="b-keep">Save best attempt</button><button class="btn ghost" id="b-drop">Throw away</button><button class="btn ghost" data-close>Keep measuring</button>`, el => {
+    el.querySelector('#b-keep').addEventListener('click', () => { closeSheet(); finishAttempts(); });
+    el.querySelector('#b-drop').addEventListener('click', () => { closeSheet(); U.att = null; go('measure'); });
+  });
+}
+
 function measureAction(act, a) {
-  if (act === 'm-start') { U.view = 'guide'; render(); scrollTo(0, 0); }
+  if (act === 'm-start') { U.att = null; U.view = 'guide'; render(); scrollTo(0, 0); }
   else if (act === 'm-home') go('measure');
   else if (act === 'm-film') { U.view = 'film'; render(); scrollTo(0, 0); }
   else if (act === 'm-stopwatch') stopwatchSheet();
   else if (act === 'm-rec') { U.view = 'rec'; render(); }
   else if (act === 'm-rec-go') recGo();
   else if (act === 'm-rec-cancel') { U.view = 'rec'; render(); }
-  else if (act === 'm-save') { const t = markValue(); if (!t) return; beep(1, 1); saveTest(t, 'video'); U.view = 'done'; render(); scrollTo(0, 0); }
+  else if (act === 'm-save') { const t = markValue(); if (!t) return; beep(1, 1); addAttempt(t, 'video'); }
+  else if (act === 'm-next') { U.view = 'film'; render(); scrollTo(0, 0); }
+  else if (act === 'm-finish') finishAttempts();
+  else if (act === 'm-quit') quitAttempts();
   else markAction(act, a);
 }
 
