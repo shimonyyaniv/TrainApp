@@ -1,0 +1,21 @@
+{
+  "id": "glutebridge",
+  "title": "Single-leg glute bridge",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Lie on your back, one foot flat, the other leg up.",
+    "Drive through the heel and lift your hips high.",
+    "Squeeze at the top, lower slowly."
+  ],
+  "notes": "Made in Muse on 2026-12-21. Raised leg stays vertical, hips to straight knee-to-shoulder line, nod finish.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 3
+}
