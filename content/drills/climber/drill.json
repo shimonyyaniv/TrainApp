@@ -1,0 +1,21 @@
+{
+  "id": "climber",
+  "title": "Mountain climbers",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Push-up position, hands under shoulders",
+    "Drive one knee to the chest, then switch",
+    "Keep hips low and back flat"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Alternating knee drives in running rhythm, hands planted, hips stable, finishes in plank looking to camera.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 12
+}
