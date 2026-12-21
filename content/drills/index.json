@@ -2,6 +2,7 @@
   "drills": [
     "wall",
     "pogo",
-    "askip"
+    "askip",
+    "opener"
   ]
 }

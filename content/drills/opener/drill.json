@@ -1,0 +1,21 @@
+{
+  "id": "opener",
+  "title": "Lunge with rotation",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Step into a long lunge",
+    "Put the same-side elbow down to the inside of the front foot",
+    "Rotate and reach that arm to the sky, then step through"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Two controlled reps, one per leg, rotation reach to ceiling, ends standing tall. Elbow-to-foot reads closer to hand-toward-foot in some frames.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 2
+}
