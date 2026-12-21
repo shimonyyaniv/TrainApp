@@ -1,0 +1,21 @@
+{
+  "id": "linehops",
+  "title": "Line hops",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Pick a line on the floor, or imagine one.",
+    "Hop side to side over it, feet together.",
+    "Tiny, quick hops on the balls of your feet."
+  ],
+  "notes": "Made in Muse on 2026-12-21. Feet together over lime line, head/shoulders level, nod finish.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 20
+}
