@@ -2,8 +2,15 @@
   "id": "dani-ross",
   "name": "Dani Ross",
   "role": "Burst and speed coach",
-  "goals": ["first-step"],
-  "expertise": ["Burst", "Acceleration", "First step", "Speed"],
+  "goals": [
+    "first-step"
+  ],
+  "expertise": [
+    "Burst",
+    "Acceleration",
+    "First step",
+    "Speed"
+  ],
   "motto": "The game is won in the first two steps.",
   "story": [
     "Former college point guard, known for the fastest first step in his conference.",
@@ -13,7 +20,7 @@
   "avatar": "avatar.jpg",
   "image": "still.jpg",
   "intro": {
-    "status": "coming",
+    "status": "ready",
     "video": "intro.mp4",
     "poster": "intro-poster.jpg",
     "durationSeconds": 10,
