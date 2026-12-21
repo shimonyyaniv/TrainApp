@@ -1,0 +1,21 @@
+{
+  "id": "pogo",
+  "title": "Pogo hops",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Stand tall, arms relaxed",
+    "Bounce off the balls of your feet, knees almost straight",
+    "Short, quick contacts, like the floor is hot"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Continuous small bounces on the balls of the feet, heels off the floor, ends with nod to camera. Court floor reads lighter wood than other clips.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 20
+}
