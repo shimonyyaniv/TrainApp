@@ -702,7 +702,7 @@ function renderGameDay() {
         <p class="muted small">${need.size ? 'With: ' + [...need].map(id => EQUIPMENT.find(e => e.id === id)?.short).join(', ') : 'No equipment'}</p></div>
       <p class="muted">One drill for each part of your game, done right before you play. Tap Swap to change a drill. Your picks are saved.</p>
       <ol class="plan gd">${plan.map((p, i) => { const d = drillById(p.id), L = d.levels[0], a = aspectOf(p.aspect);
-        return `<li><span class="pnum">${i + 1}</span><div><span class="lv">${a.name}</span><b>${d.name}</b>
+        return `<li><span class="pnum">${i + 1}</span><span class="dicon">${drillArt(d.id)}</span><div><span class="lv">${a.name}</span><b>${d.name}</b>
           <span class="muted small">${L.sets} × ${L.work}s, rest ${L.rest}s</span></div>
           ${a.drills.length > 1 ? `<button class="swap" data-act="g-swap" data-a="${a.id}" aria-label="Swap ${a.name} drill">Swap</button>` : ''}</li>`; }).join('')}</ol>
       <button class="btn" data-act="g-play">Start warm-up</button>
@@ -1220,7 +1220,7 @@ function renderPlan() {
       <div class="planhead"><div><b>${fmtMin(planSec(U.plan))}</b><span>${U.plan.length} drills</span></div>
         <p class="muted small">${eq.length ? 'With: ' + eq.map(id => EQUIPMENT.find(e => e.id === id)?.short).join(', ') : 'No equipment'}</p></div>
       <ol class="plan">${U.plan.map((p, i) => { const d = drillById(p.id), L = d.levels[p.level - 1];
-        return `<li><span class="pnum">${i + 1}</span><div><b>${d.name}</b><span class="lv">Level ${p.level} · ${L.label}</span>
+        return `<li><span class="pnum">${i + 1}</span><span class="dicon">${drillArt(d.id)}</span><div><b>${d.name}</b><span class="lv">Level ${p.level} · ${L.label}</span>
           <span class="muted small">${CAT_NAME[d.cat]} · ${L.sets} × ${L.work}s, rest ${L.rest}s</span></div></li>`; }).join('')}</ol>
       <button class="btn" data-act="t-play">Start session</button>
       <button class="btn ghost" data-act="t-shuffle">Shuffle drills</button>
@@ -1311,7 +1311,7 @@ function renderPlay() {
   $('#app').innerHTML = `<section class="play ph-${P.phase}">
     <header class="p-top pad"><button class="iconbtn" data-act="t-quit" aria-label="End session">✕</button><span>Drill ${P.i + 1} of ${n}</span><span style="width:44px"></span></header>
     <div class="pad p-main">
-      <div class="p-name"><h1>${d.name}</h1><span>${p.aspect ? aspectOf(p.aspect).name : `Level ${p.level}`} · ${L.label}${L.note ? ' · ' + L.note : ''}</span></div>
+      <div class="p-name"><span class="p-art">${drillArt(d.id)}</span><h1>${d.name}</h1><span>${p.aspect ? aspectOf(p.aspect).name : `Level ${p.level}`} · ${L.label}${L.note ? ' · ' + L.note : ''}</span></div>
       <div class="p-sets" aria-label="Set ${P.set} of ${L.sets}">${dots}<span>Set ${Math.min(P.set, L.sets)} of ${L.sets}</span></div>
       ${body}
     </div></section>`;
