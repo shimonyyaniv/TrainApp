@@ -266,8 +266,6 @@ label.btn{cursor:pointer}
 .p-how{margin:0;padding-left:20px;display:grid;gap:4px;font-size:17px}
 .p-ctrl{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding-top:12px}
 .play .btn.ghost{color:inherit;border-color:currentColor;opacity:.85}
-.p-rate{display:grid;gap:16px;margin-top:30px}
-.rates{display:grid;gap:10px}
 
 /* schedule */
 .stack{display:grid;gap:12px}
@@ -690,5 +688,24 @@ h2{font-size:22px}
 .p-cue.arrow{font-size:64px;letter-spacing:0}
 .p-big{font-family:var(--f-head);font-weight:700;font-size:min(240px,56vw);line-height:.9;letter-spacing:-12px}
 .p-unit{font-size:14px;font-weight:600}
+.p-center.work.clip{flex-direction:row;justify-content:center;align-items:center;gap:18px;padding-top:16px}
+.p-clip{width:min(46vw,200px);aspect-ratio:9/16;flex:none;border-radius:var(--r-tile);overflow:hidden;background:var(--orange-ink)}
+.p-clip video{width:100%;height:100%;object-fit:cover;display:block}
+.p-clip{position:relative}
+.clip-snd{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:20px;border:0;background:rgb(14 15 17/.7);color:#fff;display:grid;place-items:center}
+.clip-snd svg{width:18px;height:18px}
+.p-clock{display:flex;flex-direction:column;align-items:center;min-width:0}
+.p-center.work.clip .p-big{font-size:min(150px,34vw);letter-spacing:-7px}
+.p-top .flag svg{width:20px;height:20px}
+.play .p-top .iconbtn.flag.on{background:var(--orange-ink);color:var(--orange);border-color:var(--orange-ink)}
+.play.ph-rest .p-top .iconbtn.flag.on{background:var(--orange);color:var(--orange-ink);border-color:var(--orange)}
 .p-tip{margin-top:12px;padding:16px;border-radius:var(--r-tile);background:var(--orange-ink);color:var(--ink);display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500;line-height:1.35}
 .p-tip svg{width:22px;height:22px;flex:none;color:var(--orange)}
+
+/* session recap: one "how did today feel?" question */
+.done .feel{display:grid;gap:12px;margin:8px 0}
+.done .feel h2{font-size:20px}
+.feel-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.feel-opts button{min-height:84px;border-radius:var(--r-tile);border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;gap:4px;padding:10px 4px;font-size:14px;font-weight:600}
+.feel-opts button span{font-size:30px;line-height:1}
+.feel-done{font-weight:600}

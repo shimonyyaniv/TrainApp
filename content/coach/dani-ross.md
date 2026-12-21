@@ -18,4 +18,4 @@ Signature: a short nod to camera after the last rep.
 - Always generate from `reference.webp` so face, hair, stubble, kit and lime-green left wristband stay identical.
 - No logos anywhere. Dark indoor court, lime-green accent light, fixed camera, full body.
 - End every clip: reset to tall neutral stance, short nod to camera after the last rep.
-- Clips: ~8s, vertical 9:16 720x1280; deliver re-encoded H.264, muted, faststart, under ~3 MB.
+- Clips: ~8s, vertical 9:16 720x1280; deliver re-encoded H.264 with the AAC audio track kept (the app plays muted with a sound toggle), faststart, under ~3 MB.

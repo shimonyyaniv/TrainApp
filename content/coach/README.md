@@ -14,3 +14,6 @@ another coach's.
 Use the reference as the character reference when generating a new drill clip
 (e.g. in Muse) so every Dani Ross drill shows the same coach. End his clips
 with a reset to a tall neutral stance and a short nod to camera.
+
+Generation prompts for every drill are in `content/prompts/` (order and delivery rules in its README). Drills whose
+`goals` include `first-step` are Dani Ross drills.
