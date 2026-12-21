@@ -1,6 +1,6 @@
 /*
   Drill library. Each drill has:
-    id, name, cat        category: warmup | accel | power | reaction | footwork | resisted
+    id, name, cat        category: warmup | accel | power | reaction | footwork | resisted | gameday
     trains               what it develops: first-step, acceleration, jump, reaction, lateral, speed
     goals                which app goals (skills) it belongs to
     equip                equipment it needs (empty = nothing). Keys are in EQUIPMENT below.
@@ -39,6 +39,7 @@ const SRC = {
   jumpfx: 'Plyometric training meta-analyses, basketball (2021, 2024, 2026): strongest effect on vertical jump',
   depth: 'NSCA, Essentials of Strength Training and Conditioning (depth jumps and landing progressions)',
   strength: 'NSCA, Essentials of Strength Training and Conditioning (single-leg and isometric work)',
+  pregame: 'Common basketball pre-game warm-up routine (dynamic warm-up, ball work, form shooting)',
 };
 
 const DRILLS = [
@@ -363,4 +364,56 @@ const DRILLS = [
       { label: 'Hold 45 s', sets: 2, work: 45, rest: 30 },
       { label: 'Single leg, 20 s each', sets: 3, work: 40, rest: 30 }],
     source: SRC.strength },
+  /* ---------- game day warm-up (cat 'gameday', one level, never used in skill sessions) ---------- */
+  { id: 'gd-buildup', name: 'Build-up runs', cat: 'gameday', trains: ['acceleration', 'speed'], goals: [], equip: [],
+    how: ['Jog the first few steps, then build to about 80% speed.', 'Stay tall and relaxed, arms driving.', 'Walk back and go again, a little faster each time.'],
+    levels: [{ label: 'Build to 80%', sets: 3, work: 8, rest: 20 }], source: SRC.pregame },
+  { id: 'gd-stance', name: 'Stance starts', cat: 'gameday', trains: ['first-step'], goals: [], equip: [],
+    how: ['Get in your triple-threat stance.', 'On GO, explode for 3 hard steps.', 'Walk back. Alternate the first foot each time.'],
+    levels: [{ label: '3 hard steps', sets: 4, work: 5, rest: 15 }], cue: 'beep', source: SRC.pregame },
+  { id: 'gd-closeout', name: 'Closeouts', cat: 'gameday', trains: ['lateral'], goals: [], equip: [],
+    how: ['Sprint 3 steps toward an imaginary shooter.', 'Chop your feet, hands high, stay balanced.', 'Slide back and repeat.'],
+    levels: [{ label: 'Sprint, chop, slide', sets: 2, work: 20, rest: 20 }], source: SRC.pregame },
+  { id: 'gd-pound', name: 'Pound dribbles', cat: 'gameday', trains: ['handles'], goals: [], equip: ['ball'],
+    how: ['Low stance, eyes up.', 'Pound the ball hard at knee height.', 'Right hand, left hand, then switch hands every 5.'],
+    levels: [{ label: 'Right, left, switch', sets: 3, work: 20, rest: 10 }], source: SRC.pregame },
+  { id: 'gd-combo', name: 'Combo moves', cat: 'gameday', trains: ['handles'], goals: [], equip: ['ball'],
+    how: ['Crossover, between the legs, behind the back.', 'Walk forward slowly while you go through them.', 'Clean and controlled, not fast yet.'],
+    levels: [{ label: 'Walking combos', sets: 2, work: 30, rest: 15 }], source: SRC.pregame },
+  { id: 'gd-mikan', name: 'Mikan drill', cat: 'gameday', trains: ['finishing'], goals: [], equip: ['ball', 'hoop'],
+    how: ['Stand under the rim.', 'Right-hand layup off the glass, catch it, step across, left-hand layup.', 'Keep the ball high, never bring it down.'],
+    levels: [{ label: 'Both hands', sets: 2, work: 30, rest: 15 }], source: SRC.pregame },
+  { id: 'gd-layups', name: 'Layup lines', cat: 'gameday', trains: ['finishing'], goals: [], equip: ['ball', 'hoop'],
+    how: ['Two dribbles from the wing, finish with the outside hand.', 'Right side, then left side.', 'Easy pace, focus on footwork.'],
+    levels: [{ label: 'Both sides', sets: 2, work: 30, rest: 15 }], source: SRC.pregame },
+  { id: 'gd-form', name: 'Form shooting', cat: 'gameday', trains: ['shooting'], goals: [], equip: ['ball', 'hoop'],
+    how: ['Start one step from the rim, one hand only.', 'Elbow under the ball, hold your follow-through.', 'Make 3, then take a step back.'],
+    levels: [{ label: 'Close range, one hand', sets: 2, work: 45, rest: 15 }], source: SRC.pregame },
+  { id: 'gd-spot', name: 'Spot-up shots', cat: 'gameday', trains: ['shooting'], goals: [], equip: ['ball', 'hoop'],
+    how: ['Pick 5 spots around the key.', 'Catch, square up, shoot. Rebound and move to the next spot.', 'Game-speed feet, relaxed shot.'],
+    levels: [{ label: '5 spots', sets: 2, work: 45, rest: 15 }], source: SRC.pregame },
 ];
+
+/*
+  Sports. Everything sport-specific that isn't a drill lives here, so a new sport brings its own block.
+    gameDay.aspects   the parts of the game a game day warm-up must touch, in order; each lists the drill
+                      choices for that part (the first one is the default)
+    tiers             the level names, lowest first. Each skill in app.js gives one bar (threshold) per tier.
+*/
+const SPORTS = {
+  basketball: {
+    name: 'Basketball',
+    gameDay: {
+      aspects: [
+        { id: 'move', name: 'Move', desc: 'Loosen hips and legs', drills: ['legswing', 'opener', 'askip'] },
+        { id: 'spring', name: 'Spring', desc: 'Wake up your legs', drills: ['pogo', 'snapdown'] },
+        { id: 'defense', name: 'Defense', desc: 'Slides and closeouts', drills: ['slidewarm', 'gd-closeout'] },
+        { id: 'burst', name: 'Burst', desc: 'First-step speed', drills: ['gd-stance', 'gd-buildup'] },
+        { id: 'handles', name: 'Handles', desc: 'Get a feel for the ball', drills: ['gd-pound', 'gd-combo'] },
+        { id: 'finish', name: 'Finishing', desc: 'Touch around the rim', drills: ['gd-mikan', 'gd-layups'] },
+        { id: 'shoot', name: 'Shooting', desc: 'Find your stroke', drills: ['gd-form', 'gd-spot'] },
+      ],
+    },
+    tiers: ['Rookie', 'Middle school', 'JV', 'Varsity', 'College D1', 'G League', 'NBA'],
+  },
+};

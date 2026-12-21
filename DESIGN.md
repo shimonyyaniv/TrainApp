@@ -54,6 +54,10 @@ Lime is the only accent color: no second brand color. Good news (gains, bests, t
 - **Attempt bar**: `.attbar`. Uppercase "ATTEMPT 2 OF 3" with three dashes (done = dim lime, current = lime). It sits under the header on every measure screen, and the best attempt is tagged `BEST` in lime.
 - **Workout player**: the work phase is full lime with dark text, rest is black, and ghost buttons are outlined in the current text color.
 - **Benchmarks**: `.bench`. The athlete's row is a lime bar inside the ladder.
+- **Streak chips**: `.streakrow` with `.schip` pills under the greeting (day streak with a flame, rest token with a shield). A day the token covered shows a lime shield in the week strip (`.wd.grace`).
+- **Level card**: `.lvcard` at the top of Training. Muted label, the level name in Space Grotesk 28px, a 6-segment `.lvbar` (lime when passed, a softer lime part-fill for progress to the next bar), Rookie and NBA at the ends, and the next bar in lime. A bar test due turns the footer into a lime `.lvcta.due` button.
+- **Level up**: `.lvup`, a lime pill with an up arrow on the result screen.
+- **Game day list**: `.plan.gd`. Each row has the part of the game as a small lime label, the drill name, and a `.swap` button.
 
 ## Rules
 

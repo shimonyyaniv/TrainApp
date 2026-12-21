@@ -1,7 +1,7 @@
 {
 /* ---------- storage (one player, on this phone) ---------- */
 const KEY = 'firststep.v1';
-const blank = () => ({ v: 1, name: '', skill: null, tests: [], workouts: [], levels: {}, equip: null, place: null, schedule: null, badges: {} });
+const blank = () => ({ v: 1, name: '', skill: null, tests: [], workouts: [], levels: {}, equip: null, place: null, schedule: null, badges: {}, sport: 'basketball', gameDay: null, skillLv: {} });
 let S = blank();
 try { const raw = localStorage.getItem(KEY); if (raw) S = { ...blank(), ...JSON.parse(raw) }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -40,6 +40,9 @@ const MET = {
     manualBtn: 'Use a stopwatch time instead',
     /* estimates, standing start timed from first movement (light-gate studies start later, so their numbers read lower) */
     bench: [['NBA', 1.05], ['G League', 1.10], ['NCAA D1', 1.15], ['High school varsity', 1.30]],
+    /* level bars, one per tier in SPORTS.basketball.tiers. [0] is only the floor of the progress bar.
+       Varsity and up match the benchmarks above; Middle school and JV are our estimates. */
+    bars: [1.80, 1.55, 1.42, 1.30, 1.15, 1.10, 1.05],
     benchNote: 'Estimates for a 5 m burst timed from first movement, based on published sprint tests of pro, semi-pro and college players.',
   },
   'vertical': {
@@ -53,6 +56,7 @@ const MET = {
     manualBtn: 'Enter a measured height instead',
     /* standing vertical (no step), stored in cm */
     bench: [['NBA', 29.5 * 2.54], ['G League', 28 * 2.54], ['NCAA D1', 27 * 2.54], ['High school varsity', 22 * 2.54]],
+    bars: [10, 14, 18, 22, 27, 28, 29.5].map(i => i * 2.54),
     benchNote: 'Standing vertical, no step. NBA is the Draft Combine median (2004–2023); the other levels are typical ranges.',
   },
 };
@@ -63,6 +67,7 @@ const testsOf = (sk = curSk()) => S.tests.filter(t => (t.skill || 'first-step') 
 const isBetter = (a, b, sk = curSk()) => MET[sk].lower ? a < b : a > b;
 const bestOf = (arr, sk = curSk()) => arr.length ? (MET[sk].lower ? Math.min(...arr) : Math.max(...arr)) : null;
 const gain = (from, to, sk = curSk()) => MET[sk].lower ? from - to : to - from;
+const SPORT = () => SPORTS[S.sport] || SPORTS.basketball;
 /* flight-time method: jump height = g · t² / 8 */
 const flightToCm = t => 9.81 * t * t / 8 * 100;
 
@@ -78,6 +83,8 @@ const ICONS = {
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
   bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>',
   up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
   video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>',
   training: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v6M7 8v12M21 8v12M25 11v6M7 14h14"/></svg>',
@@ -336,13 +343,15 @@ function skillCard(sk) {
 
 function upNext(sk) {
   const m = MET[sk], ts = testsOf(sk);
-  const sub = ts.length ? `Best ${m.fmt(bestOf(ts.map(val), sk))}${m.u}` : 'No baseline yet · Measure first';
+  const lv = S.skillLv?.[sk];
+  const sub = ts.length ? `${lv ? (lv.due ? 'Bar test due · ' : tierName(lv.tier) + ' · ') : ''}Best ${m.fmt(bestOf(ts.map(val), sk))}${m.u}` : 'No baseline yet · Measure first';
   return `<button class="upnext" data-act="pick" data-sk="${sk}">
       <span class="uicon">${sk === 'vertical' ? ICONS.jump : ICONS.burst}</span>
       <span class="utxt"><b>${m.title}</b><span>${sub}</span></span>${ICONS.chev}</button>`;
 }
 
 function renderHome() {
+  checkLevels();
   checkBadges();
   const did = activeDays().has(todayKey()), m = MX();
   const tab = U.tab === 'results' ? 'results' : 'training';
@@ -359,7 +368,10 @@ function renderHome() {
     <section class="welcome pad">
       <div><h1>Hey, ${esc(S.name)}</h1><p class="sub">${subline}</p></div>${dashes}
     </section>
+    <div class="pad">${streakChips()}</div>
+    ${levelBar(cur)}
     ${skillCard(cur)}
+    ${gameDayRow()}
     <section class="section pad"><div class="shead"><h3>Up next</h3></div>
       <div class="stack">${READY.filter(k => k !== cur).map(upNext).join('')}</div></section>
     <section class="section pad stack">${weekStrip()}</section>`;
@@ -420,13 +432,13 @@ function weekDoneCount() {
 function weekStrip() {
   const sc = S.schedule;
   if (!sc?.days?.length) return `<button class="setsched" data-act="s-open"><b>Set your training days</b><span>Pick how many days a week and get reminders.</span></button>`;
-  const now = new Date(), tk = todayKey(), done = workoutDays();
+  const now = new Date(), tk = todayKey(), done = workoutDays(), grace = streakInfo().grace;
   const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
   const cells = WEEK.map((wd, i) => {
     const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i), k = dayKey(d);
-    const plan = sc.days.includes(wd), did = done.has(k), past = k < tk;
-    const cls = ['wd', plan && 'plan', did && 'did', k === tk && 'today', past && plan && !did && 'miss'].filter(Boolean).join(' ');
-    return `<div class="${cls}" aria-label="${DAY_SHORT[wd]}${plan ? ', training day' : ''}${did ? ', done' : ''}"><span>${DAY_LETTER[wd]}</span><i>${did ? ICONS.check : ''}</i></div>`;
+    const plan = sc.days.includes(wd), did = done.has(k), past = k < tk, rest = grace.has(k);
+    const cls = ['wd', plan && 'plan', did && 'did', k === tk && 'today', past && plan && !did && !rest && 'miss', rest && 'grace'].filter(Boolean).join(' ');
+    return `<div class="${cls}" aria-label="${DAY_SHORT[wd]}${plan ? ', training day' : ''}${did ? ', done' : ''}${rest ? ', rest token used' : ''}"><span>${DAY_LETTER[wd]}</span><i>${did ? ICONS.check : rest ? ICONS.shield : ''}</i></div>`;
   }).join('');
   const nx = nextSession(), todayPlan = sc.days.includes(now.getDay()), todayDone = done.has(tk);
   const line = todayDone ? 'Done for today. Nice work.'
@@ -545,10 +557,14 @@ const BADGES = [
   { id: 's25', mark: '25', name: '25 workouts', hint: 'Finish 25 workouts', test: () => S.workouts.length >= 25 },
   { id: 's50', mark: '50', name: '50 workouts', hint: 'Finish 50 workouts', test: () => S.workouts.length >= 50 },
   { id: 'perfect', mark: '7/7', name: 'Perfect week', hint: 'Train on every planned day of a week', test: perfectWeek },
+  { id: 'd10', mark: '10D', name: 'Locked in', hint: '10 training days in a row', test: () => streakInfo().n >= 10 },
+  { id: 'd30', mark: '30D', name: 'No days off', hint: '30 training days in a row', test: () => streakInfo().n >= 30 },
   { id: 'w3', mark: '3W', name: 'On a roll', hint: '3 weeks in a row on plan', test: () => weekStreak() >= 3 },
   { id: 'w8', mark: '8W', name: 'Unstoppable', hint: '8 weeks in a row on plan', test: () => weekStreak() >= 8 },
   { id: 'lv2', mark: 'L2', name: 'Level up', hint: 'Get any drill to level 2', test: () => maxLevel() >= 2 },
   { id: 'lv3', mark: 'L3', name: 'Maxed out', hint: 'Get any drill to level 3', test: () => maxLevel() >= 3 },
+  { id: 'varsity', mark: 'VAR', name: 'Varsity', hint: 'Pass the Varsity bar in any skill', test: () => Object.values(S.skillLv || {}).some(l => l.tier >= 3) },
+  { id: 'college', mark: 'D1', name: 'College ready', hint: 'Pass the College D1 bar in any skill', test: () => Object.values(S.skillLv || {}).some(l => l.tier >= 4) },
 ];
 
 /* award new badges; returns the ones just earned */
@@ -563,10 +579,143 @@ const medal = (b, on = true) => `<div class="medal${on ? '' : ' off'}"><i>${b.ma
 
 function badgesSection() {
   S.badges = S.badges || {};
-  const got = BADGES.filter(b => S.badges[b.id]).length, ws = weekStreak();
+  const got = BADGES.filter(b => S.badges[b.id]).length, ds = streakInfo().n;
   return `<section class="section pad"><h2>Badges</h2>
-    <div class="streaks"><div><b>${ws}</b>week streak</div><div><b>${S.workouts.length}</b>workouts</div><div><b>${got}/${BADGES.length}</b>badges</div></div>
+    <div class="streaks"><div><b>${ds}</b>day streak</div><div><b>${S.workouts.length}</b>workouts</div><div><b>${got}/${BADGES.length}</b>badges</div></div>
     <div class="medals">${BADGES.map(b => medal(b, !!S.badges[b.id])).join('')}</div></section>`;
+}
+
+/* ---------- skill levels: pass a bar test to move up, a long break means a new bar test ---------- */
+const BREAK_DAYS = 21;                           // days without training or testing a skill before a bar test is due
+const DAY_MS = 864e5;
+const tiers = () => SPORT().tiers;
+const meets = (v, bar, sk) => !isBetter(bar, v, sk);           // v is at or past the bar
+const tierFor = (v, sk) => { const b = MET[sk].bars; let t = 0; for (let i = 1; i < b.length; i++) if (meets(v, b[i], sk)) t = i; return t; };
+function lastActive(sk) {
+  const at = [...testsOf(sk).map(t => t.at), ...S.workouts.filter(w => (w.skill || 'first-step') === sk).map(w => w.at)];
+  return at.length ? Math.max(...at.map(x => new Date(x).getTime())) : null;
+}
+/* give a level to skills tested before levels existed, and mark bar tests due after a long break */
+function checkLevels() {
+  S.skillLv = S.skillLv || {};
+  let dirty = false;
+  READY.forEach(sk => {
+    const ts = testsOf(sk), lv = S.skillLv[sk];
+    if (!lv && ts.length) { S.skillLv[sk] = { tier: tierFor(bestOf(ts.map(val), sk), sk), at: ts[ts.length - 1].at }; dirty = true; return; }
+    const last = lastActive(sk);
+    if (lv && !lv.due && last && Date.now() - last >= BREAK_DAYS * DAY_MS) { lv.due = new Date().toISOString(); lv.off = Math.floor((Date.now() - last) / DAY_MS); dirty = true; }
+  });
+  if (dirty) save();
+}
+/* apply a new test result to the skill level; returns what happened */
+function levelAfterTest(sk, v) {
+  const lv = S.skillLv[sk], passed = tierFor(v, sk), at = new Date().toISOString();
+  if (!lv) { S.skillLv[sk] = { tier: passed, at }; return { kind: 'placed', tier: passed }; }
+  const was = lv.tier, due = !!lv.due;
+  delete lv.due; delete lv.off;
+  if (passed > was) { lv.tier = passed; lv.at = at; return { kind: 'up', tier: passed, was }; }
+  if (due && passed < was) { lv.tier = was - 1; lv.at = at; return { kind: 'down', tier: was - 1, was }; }
+  return { kind: due ? 'kept' : 'same', tier: was };
+}
+const tierName = t => tiers()[t];
+function levelBar(sk) {
+  const m = MET[sk], lv = S.skillLv?.[sk], T = tiers(), top = T.length - 1;
+  if (!lv) return `<section class="pad"><div class="lvcard">
+      <div class="lvhead"><span class="lvk">${m.kick} level</span></div>
+      <div class="lvname">Not rated yet</div>
+      <div class="lvbar" aria-hidden="true">${T.slice(1).map(() => '<i></i>').join('')}</div>
+      <div class="lvends"><span>${T[0]}</span><span>${T[top]}</span></div>
+      <button class="lvcta" data-act="measure" data-sk="${sk}">Take your bar test to get your level</button></div></section>`;
+  const ts = testsOf(sk), recent = ts.length ? val(ts[ts.length - 1]) : null, b = m.bars, t = lv.tier;
+  const frac = t >= top || recent == null ? 0 : Math.max(0, Math.min(1, (gain(b[t], recent, sk)) / gain(b[t], b[t + 1], sk)));
+  const segs = T.slice(1).map((_, i) => i + 1 <= t ? '<i class="on"></i>' : i + 1 === t + 1 ? `<i><s style="width:${Math.round(frac * 100)}%"></s></i>` : '<i></i>').join('');
+  const foot = lv.due
+    ? `<button class="lvcta due" data-act="measure" data-sk="${sk}"><b>Bar test due</b><span>${lv.off || BREAK_DAYS}+ days off. Pass the ${T[t]} bar (${m.fmt(b[t])}${m.u}) to keep your level.</span></button>`
+    : t >= top ? `<p class="lvnext">Top level. Keep it there.</p>`
+    : `<p class="lvnext">Next bar: <b>${T[t + 1]}</b> at ${m.fmt(b[t + 1])}${m.u}${recent != null ? ` · ${m.diff(Math.abs(gain(recent, b[t + 1], sk)))} to go` : ''}</p>`;
+  return `<section class="pad"><div class="lvcard${lv.due ? ' isdue' : ''}">
+      <div class="lvhead"><span class="lvk">${m.kick} level</span><span class="lvn">Level ${t + 1} of ${T.length}</span></div>
+      <div class="lvname">${T[t]}</div>
+      <div class="lvbar" role="img" aria-label="Level ${t + 1} of ${T.length}">${segs}</div>
+      <div class="lvends"><span>${T[0]}</span><span>${T[top]}</span></div>
+      ${foot}</div></section>`;
+}
+/* result screen line about the level */
+function levelLine(r, sk) {
+  if (!r) return '';
+  const m = MET[sk], T = tiers(), b = m.bars, nx = r.tier < T.length - 1 ? `Next bar: <b>${T[r.tier + 1]}</b> at ${m.fmt(b[r.tier + 1])}${m.u}` : 'You are at the top level.';
+  if (r.kind === 'placed') return `<p class="nextlv">Your level: <b>${T[r.tier]}</b>. ${nx}</p>`;
+  if (r.kind === 'up') return `<p class="lvup">${ICONS.up}Level up: ${T[r.tier]}</p><p class="nextlv">${nx}</p>`;
+  if (r.kind === 'down') return `<p class="nextlv">Back to <b>${T[r.tier]}</b> after your break. Pass the ${T[r.was]} bar (${m.fmt(b[r.was])}${m.u}) to win it back.</p>`;
+  if (r.kind === 'kept') return `<p class="nextlv">Bar passed. You keep <b>${T[r.tier]}</b>. ${nx}</p>`;
+  return `<p class="nextlv">${nx}</p>`;
+}
+
+/* ---------- streak with grace days: one rest token a week covers a missed day ---------- */
+const GRACE_PER_WEEK = 1;
+const REST_GAP = 2;                              // with no schedule, a 3rd rest day in a row counts as a missed day
+const mondayKey = d => dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)));
+/* n = training days in the current streak, grace = days a token covered, tokenLeft = this week's token unused */
+function streakInfo() {
+  const days = workoutDays(), tk = todayKey(), used = {}, grace = new Set();
+  if (!days.size) return { n: 0, grace, tokenLeft: true };
+  const sc = S.schedule, since = sc?.since ? dayKey(new Date(sc.since)) : '';
+  const [y, mo, da] = [...days].sort()[0].split('-').map(Number);
+  let n = 0, gap = 0;
+  for (const d = new Date(y, mo - 1, da); dayKey(d) <= tk; d.setDate(d.getDate() + 1)) {
+    const k = dayKey(d);
+    if (days.has(k)) { n++; gap = 0; continue; }
+    if (k === tk) break;                         // today isn't over yet
+    gap++;
+    const missed = sc?.days?.length && k >= since ? sc.days.includes(d.getDay()) : gap > REST_GAP;
+    if (!missed) continue;
+    const wk = mondayKey(d);
+    if ((used[wk] || 0) < GRACE_PER_WEEK) { used[wk] = (used[wk] || 0) + 1; grace.add(k); }
+    else n = 0;
+  }
+  return { n, grace, tokenLeft: (used[mondayKey(new Date())] || 0) < GRACE_PER_WEEK };
+}
+function streakChips() {
+  const st = streakInfo();
+  return `<div class="streakrow">
+    <span class="schip${st.n ? ' hot' : ''}">${ICONS.flame}<b>${st.n}</b> day streak</span>
+    <span class="schip${st.tokenLeft ? '' : ' used'}">${ICONS.shield}${st.tokenLeft ? 'Rest token ready' : 'Rest token used'}</span>
+  </div>`;
+}
+
+/* ---------- game day: a short warm-up that touches every part of the game ---------- */
+function gdPlan() {
+  const pick = S.gameDay || {};
+  return SPORT().gameDay.aspects.map(a => ({ id: a.drills.includes(pick[a.id]) ? pick[a.id] : a.drills[0], level: 1, aspect: a.id }));
+}
+const aspectOf = id => SPORT().gameDay.aspects.find(a => a.id === id);
+function gameDayRow() {
+  return `<section class="section pad"><div class="shead"><h3>Game day</h3></div>
+    <button class="upnext" data-act="g-open"><span class="uicon">${ICONS.ball}</span>
+      <span class="utxt"><b>Game day warm-up</b><span>${fmtMin(planSec(gdPlan()))} · every part of your game</span></span>${ICONS.chev}</button></section>`;
+}
+function renderGameDay() {
+  const plan = gdPlan(), need = new Set(plan.flatMap(p => drillById(p.id).equip));
+  $('#app').innerHTML = bar('Game day warm-up') + `
+    <section class="pad guide">
+      <div class="planhead"><div><b>${fmtMin(planSec(plan))}</b><span>${plan.length} drills</span></div>
+        <p class="muted small">${need.size ? 'With: ' + [...need].map(id => EQUIPMENT.find(e => e.id === id)?.short).join(', ') : 'No equipment'}</p></div>
+      <p class="muted">One drill for each part of your game, done right before you play. Tap Swap to change a drill. Your picks are saved.</p>
+      <ol class="plan gd">${plan.map((p, i) => { const d = drillById(p.id), L = d.levels[0], a = aspectOf(p.aspect);
+        return `<li><span class="pnum">${i + 1}</span><div><span class="lv">${a.name}</span><b>${d.name}</b>
+          <span class="muted small">${L.sets} × ${L.work}s, rest ${L.rest}s</span></div>
+          ${a.drills.length > 1 ? `<button class="swap" data-act="g-swap" data-a="${a.id}" aria-label="Swap ${a.name} drill">Swap</button>` : ''}</li>`; }).join('')}</ol>
+      <button class="btn" data-act="g-play">Start warm-up</button>
+    </section>`;
+}
+function gameAction(act, a) {
+  if (act === 'g-open') { U.view = 'gameday'; render(); scrollTo(0, 0); }
+  else if (act === 'g-swap') {
+    const asp = aspectOf(a.dataset.a), cur = gdPlan().find(p => p.aspect === asp.id).id;
+    S.gameDay = { ...(S.gameDay || {}), [asp.id]: asp.drills[(asp.drills.indexOf(cur) + 1) % asp.drills.length] };
+    save(); render();
+  }
+  else if (act === 'g-play') { U.mode = 'gameday'; U.plan = gdPlan(); startSession(); }
 }
 
 /* sounds */
@@ -914,17 +1063,19 @@ function attList(vals) {
 }
 
 function saveTest(v, method, attempts) {
+  checkLevels();
   const sk = curSk(), ts = testsOf(sk), prev = ts[ts.length - 1], prevBest = bestOf(ts.map(val), sk);
   v = Math.round(v * 1000) / 1000;
+  const lv = levelAfterTest(sk, v);
   S.tests.push({ id: Date.now().toString(36), at: new Date().toISOString(), skill: sk, v, ...(sk === 'first-step' ? { seconds: v } : {}), method, ...(attempts?.length > 1 ? { att: attempts } : {}) });
   save();
-  M.result = { sk, v, prev: prev ? val(prev) : null, prevBest, n: ts.length + 1, badges: checkBadges().map(b => b.id), att: attempts };
+  M.result = { sk, v, prev: prev ? val(prev) : null, prevBest, n: ts.length + 1, badges: checkBadges().map(b => b.id), att: attempts, lv };
   U.sel = ts.length;
 }
 
 function renderDone() {
   if (!M.result) { U.view = 'measure'; return render(); }
-  const { sk, v, prev, prevBest, n, badges = [], att: tries } = M.result, m = MET[sk];
+  const { sk, v, prev, prevBest, n, badges = [], att: tries, lv } = M.result, m = MET[sk];
   const d = prev == null ? null : gain(prev, v, sk), eps = m.lower ? 0.004 : 0.4;
   const pb = prevBest != null && isBetter(v, prevBest, sk) && Math.abs(v - prevBest) > eps / 8;
   const line = d == null ? 'This is your baseline. Beat it next time.'
@@ -937,7 +1088,7 @@ function renderDone() {
       <div class="after" id="rv-after" hidden>
         ${m.sub(v) ? `<p class="subval">${m.sub(v)}</p>` : ''}
         <p class="line">${tries?.length > 1 ? `Your best of ${tries.length} attempts. ` : ''}${line}</p>
-        ${(() => { const nx = nextLevel(v, sk); return `<p class="nextlv">${nx ? `Next level: <b>${nx[0]}</b> at ${m.fmt(nx[1])}${m.u}` : 'NBA level!'}</p>`; })()}
+        ${levelLine(lv, sk)}
         ${earned.length ? `<div class="newbadges"><span>Badge${earned.length > 1 ? 's' : ''} earned</span><div class="medals">${earned.map(x => medal(x)).join('')}</div></div>` : ''}
         ${tries?.length > 1 ? `<div class="atts"><h2>Attempts</h2>${attList(tries)}</div>` : ''}
         <p class="muted">Added to your graph.</p>
@@ -952,7 +1103,7 @@ function renderDone() {
     const k = $('#rv-kick'); k.classList.add('pill');
     k.innerHTML = pb ? `${ICONS.check}New personal best` : n === 1 ? `${ICONS.check}Baseline set` : `Measurement #${n}`;
     if (pb) { $('#reveal').classList.add('pb'); confetti(); fanfare(); }
-    else if (earned.length) { confetti(); fanfare(); }
+    else if (earned.length || lv?.kind === 'up') { confetti(); fanfare(); }
   });
 }
 
@@ -982,7 +1133,7 @@ function stopwatchSheet() {
   });
 }
 
-const VIEWS = { attempt: renderAttempt, measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone,
+const VIEWS = { gameday: renderGameDay, attempt: renderAttempt, measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone,
   equip: renderEquip, sched: renderSched, sdone: renderSchedDone, plan: renderPlan, play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
 
 function quitAttempts() {
@@ -1131,7 +1282,7 @@ function nextPhase() {
   if (P.phase === 'ready') return enterPhase('work');
   if (P.phase === 'work') { beep(660, 120); setTimeout(() => beep(660, 120), 180);
     if (P.set < L.sets) return enterPhase('rest');
-    P.results[P.i].done = true; return enterPhase('rate'); }
+    P.results[P.i].done = true; return U.mode === 'gameday' ? nextDrill() : enterPhase('rate'); }
   if (P.phase === 'rest') { P.set++; return enterPhase('work'); }
 }
 function nextDrill() {
@@ -1160,7 +1311,7 @@ function renderPlay() {
   $('#app').innerHTML = `<section class="play ph-${P.phase}">
     <header class="p-top pad"><button class="iconbtn" data-act="t-quit" aria-label="End session">✕</button><span>Drill ${P.i + 1} of ${n}</span><span style="width:44px"></span></header>
     <div class="pad p-main">
-      <div class="p-name"><h1>${d.name}</h1><span>Level ${p.level} · ${L.label}${L.note ? ' · ' + L.note : ''}</span></div>
+      <div class="p-name"><h1>${d.name}</h1><span>${p.aspect ? aspectOf(p.aspect).name : `Level ${p.level}`} · ${L.label}${L.note ? ' · ' + L.note : ''}</span></div>
       <div class="p-sets" aria-label="Set ${P.set} of ${L.sets}">${dots}<span>Set ${Math.min(P.set, L.sets)} of ${L.sets}</span></div>
       ${body}
     </div></section>`;
@@ -1170,8 +1321,12 @@ function finishSession(partial) {
   clearInterval(P.timer);
   R.lock?.release?.().catch(() => {}); R.lock = null;
   const done = P.results.filter(r => r.done);
-  const ups = [];
-  if (done.length) {
+  const ups = [], gd = U.mode === 'gameday';
+  U.mode = null;
+  if (done.length && gd) {
+    S.workouts.push({ at: new Date().toISOString(), skill: 'gameday', drills: P.results, complete: !partial });
+    save();
+  } else if (done.length) {
     S.levels = S.levels || {};
     done.forEach(r => {
       const st = S.levels[r.id] || { level: r.level, count: 0 };
@@ -1184,19 +1339,19 @@ function finishSession(partial) {
     S.workouts.push({ at: new Date().toISOString(), skill: curSk(), place: U.place || null, equip: U.equip || [], drills: P.results, complete: !partial });
     save();
   }
-  U.summary = { done: done.length, total: P.results.length, ups, partial: !!partial, badges: done.length ? checkBadges().map(b => b.id) : [] };
+  U.summary = { gd, done: done.length, total: P.results.length, ups, partial: !!partial, badges: done.length ? checkBadges().map(b => b.id) : [] };
   U.plan = null; U.view = 'wdone'; render(); scrollTo(0, 0);
 }
 
 function renderWDone() {
   const s = U.summary; if (!s) { U.view = null; return render(); }
   $('#app').innerHTML = `<section class="done pad">
-    <span class="kick">${s.partial ? 'Session ended' : 'Session complete'}</span>
+    <span class="kick">${s.gd ? (s.partial ? 'Warm-up ended' : 'Warm-up complete') : s.partial ? 'Session ended' : 'Session complete'}</span>
     <div class="big">${s.done}<small>/ ${s.total}</small></div>
-    <p class="line">${s.done ? 'drills done. Nice work.' : 'No drills finished this time.'}</p>
+    <p class="line">${!s.done ? 'No drills finished this time.' : s.gd ? 'drills done. You are warm. Go win.' : 'drills done. Nice work.'}</p>
     ${s.ups.length ? `<p>Level up: ${s.ups.map(id => esc(drillById(id).name)).join(', ')}</p>` : ''}
     ${(s.badges || []).length ? `<div class="newbadges"><span>Badge${s.badges.length > 1 ? 's' : ''} earned</span><div class="medals">${BADGES.filter(x => s.badges.includes(x.id)).map(x => medal(x)).join('')}</div></div>` : ''}
-    <p class="muted">${S.workouts.length} session${S.workouts.length === 1 ? '' : 's'} so far. Next time you get different drills.</p>
+    <p class="muted">${s.gd ? 'Counts toward your streak.' : `${S.workouts.length} session${S.workouts.length === 1 ? '' : 's'} so far. Next time you get different drills.`}</p>
     <button class="btn dark" data-act="back">Done</button>
   </section>`;
   if ((s.badges || []).length && !s.celebrated) { s.celebrated = true; confetti(); fanfare(); }
@@ -1214,7 +1369,7 @@ function trainAction(act, a) {
     if (act === 't-build') { U.equip = [...document.querySelectorAll('.equip input:checked')].map(x => x.value); S.equip = U.equip; S.place = U.place || null; save(); }
     U.plan = buildSession(U.equip || []); U.view = 'plan'; render(); scrollTo(0, 0);
   }
-  else if (act === 't-play') startSession();
+  else if (act === 't-play') { U.mode = null; startSession(); }
   else if (act === 't-pause') { P.paused = !P.paused; a.textContent = P.paused ? 'Resume' : 'Pause'; }
   else if (act === 't-skip') { if (P.phase === 'ready') enterPhase('work'); else if (P.phase === 'work' || P.phase === 'rest') nextPhase(); }
   else if (act === 't-feel') { P.results[P.i].feel = a.dataset.f; nextDrill(); }
@@ -1260,6 +1415,7 @@ $('#app').addEventListener('click', e => {
   else if (act.startsWith('m-')) measureAction(act, a);
   else if (act.startsWith('t-')) trainAction(act, a);
   else if (act.startsWith('s-')) schedAction(act, a);
+  else if (act.startsWith('g-')) gameAction(act, a);
   else if (act === 'settings') settingsSheet();
   else if (act === 'tab') { U.tab = a.dataset.tab; render(); scrollTo(0, 0); }
 });
