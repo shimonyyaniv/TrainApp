@@ -1134,7 +1134,7 @@ function stopwatchSheet() {
 }
 
 const VIEWS = { gameday: renderGameDay, attempt: renderAttempt, measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone,
-  equip: renderEquip, sched: renderSched, sdone: renderSchedDone, plan: renderPlan, brief: () => U.plan?.length ? renderBrief() : (U.view = 'plan', render()), play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
+  equip: renderEquip, sched: renderSched, sdone: renderSchedDone, plan: renderPlan, coach: renderCoach, brief: () => U.plan?.length ? renderBrief() : (U.view = 'plan', render()), play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
 
 function quitAttempts() {
   const a = att(); if (!a.list.length) return go('measure');
@@ -1385,6 +1385,75 @@ function demoPanel(d) {
     <span class="br-art" id="br-art">${drillArt(d.id)}</span>${replay}</div>`;
 }
 
+/* coaches: content/coach/<id>/coach.json, listed in content/coach/index.json.
+   A coach leads the drills whose goals overlap his goals. His intro clip plays once its status is "ready". */
+const COACHES = [];
+const COACH_DIR = 'content/coach/';
+fetch(COACH_DIR + 'index.json').then(r => r.ok ? r.json() : { coaches: [] })
+  .then(ix => Promise.all((ix.coaches || []).map(id => fetch(`${COACH_DIR}${id}/coach.json`).then(r => r.ok ? r.json() : null).then(c => {
+    if (!c) return;
+    const f = n => n ? `${COACH_DIR}${id}/${n}` : null, it = c.intro || {};
+    return { ...c, id, avatar: f(c.avatar), image: f(c.image), video: it.status === 'ready' ? f(it.video) : null, poster: f(it.poster), secs: it.durationSeconds };
+  }).catch(() => null))))
+  .then(list => { COACHES.push(...list.filter(Boolean)); if (U.view === 'brief' || U.view === 'coach') render(); }).catch(() => {});
+const coachById = id => COACHES.find(c => c.id === id);
+const coachForSkill = sk => COACHES.find(c => (c.goals || []).includes(sk));
+/* in a skill session the coach of that skill; on game day the first coach whose goals the drill has */
+const coachForDrill = d => U.mode === 'gameday' ? COACHES.find(c => (c.goals || []).some(g => d.goals.includes(g)))
+  : (d.goals.includes(curSk()) ? coachForSkill(curSk()) : null);
+const coachDrills = c => DRILLS.filter(d => d.cat !== 'gameday' && d.goals.some(g => (c.goals || []).includes(g)));
+const coachName = c => `Coach ${c.name}`;
+function coachChip(d) {
+  const c = coachForDrill(d); if (!c) return '';
+  return `<button class="br-coach" data-act="c-open" data-id="${esc(c.id)}" aria-label="Meet ${esc(coachName(c))}">
+    ${c.avatar ? `<img src="${esc(c.avatar)}" alt="">` : ''}<span><b>${esc(coachName(c))}</b><small>${esc(c.role || '')}</small></span>${NEXT}</button>`;
+}
+function openCoach(id, then) { U.coach = id; U.coachThen = then; S.coachMet = { ...(S.coachMet || {}), [id]: new Date().toISOString() }; save(); U.view = 'coach'; render(); scrollTo(0, 0); }
+/* first burst session: meet the coach before the briefing */
+const coachToMeet = () => { if (U.mode === 'gameday') return null; const c = coachForSkill(curSk()); return c && !S.coachMet?.[c.id] ? c : null; };
+
+function renderCoach() {
+  const c = coachById(U.coach); if (!c) { U.view = U.coachThen || null; return render(); }
+  const first = U.coachThen === 'brief' && !U.coachSeen, drills = coachDrills(c), all = U.coachAll || drills.length <= 6;
+  const still = c.poster || c.image; /* intro-poster.jpg may not exist yet: the img falls back to still.jpg */
+  const media = c.video
+    ? `${c.image ? `<img src="${esc(c.image)}" alt="">` : ''}<video id="c-vid" src="${esc(c.video)}" poster="${esc(c.poster || c.image || '')}" autoplay muted playsinline preload="auto" aria-label="${esc(coachName(c))} introduces himself"
+        onerror="this.parentNode.classList.add('no-vid');this.remove()" onended="this.parentNode.classList.add('ended')"></video>
+       <button class="cp-snd" data-act="c-snd" aria-pressed="false" aria-label="Turn on sound to hear ${esc(c.name)}">${SOUND(false)}<span>Tap for sound</span></button>
+       <button class="br-replay cp-replay" data-act="c-replay" aria-label="Play intro again">${REPLAY}</button>`
+    : still ? `<img src="${esc(still)}" alt="${esc(coachName(c))}"${c.poster && c.image ? ` onerror="this.onerror=null;this.src='${esc(c.image)}'"` : ''}>` : '';
+  $('#app').innerHTML = `<section class="coachp">
+    <div class="cp-hero${c.video ? ' has-vid' : ''}">${media}
+      <div class="cp-top pad"><button class="iconbtn round" data-act="c-close" aria-label="Close">${CLOSE}</button>
+        <span class="cp-tag${c.video ? ' vid' : ''}">${c.video ? `Intro${c.secs ? ` · ${c.secs} s` : ''}` : 'Intro clip coming soon'}</span><span style="width:44px"></span></div>
+      <div class="cp-name pad"><span class="kick">${first ? 'MEET YOUR COACH' : 'YOUR COACH'}</span><h1>${esc(coachName(c))}</h1><p>${esc(c.role || '')}</p></div>
+    </div>
+    <div class="pad cp-body">
+      ${c.motto ? `<blockquote class="cp-motto">“${esc(c.motto.replace(/^"|"$/g, ''))}”</blockquote>` : ''}
+      ${c.story?.length ? `<div class="cp-sec"><h3>His story</h3>${c.story.map(s => `<p>${esc(s)}</p>`).join('')}</div>` : ''}
+      ${c.expertise?.length ? `<div class="cp-chips">${c.expertise.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
+      ${drills.length ? `<div class="cp-sec"><h3>Drills he leads <small>${drills.length}</small></h3>
+        <ul class="cp-drills">${(all ? drills : drills.slice(0, 6)).map(d => `<li><span class="dicon">${drillArt(d.id)}</span>${esc(d.name)}</li>`).join('')}</ul>
+        ${all ? '' : `<button class="linkbtn" data-act="c-all">Show all ${drills.length}</button>`}</div>` : ''}
+    </div>
+    <div class="dock pad"><button class="btn" data-act="c-close">${U.coachThen === 'brief' ? `${PLAY}${first ? 'Let\'s train' : 'Back to briefing'}` : 'Done'}</button></div>
+  </section>`;
+}
+function coachAction(act, a) {
+  if (act === 'c-open') { U.coachAll = false; U.coachSeen = true; openCoach(a.dataset.id, U.view || null); }
+  else if (act === 'c-close') { const then = U.coachThen; U.coach = null; U.coachAll = false; U.coachSeen = false; U.view = then || null; render(); scrollTo(0, 0); }
+  else if (act === 'c-all') { U.coachAll = true; render(); }
+  else if (act === 'c-replay') { const v = $('#c-vid'); if (v) { v.parentNode.classList.remove('ended'); v.currentTime = 0; v.play().catch(() => {}); } }
+  else if (act === 'c-snd') {
+    const v = $('#c-vid'); if (!v) return;
+    const on = v.muted; v.muted = !on;
+    if (on && !a.dataset.heard) { a.dataset.heard = 1; v.currentTime = 0; } /* first unmute: hear the pitch from the start */
+    v.parentNode.classList.remove('ended'); v.play().catch(() => {});
+    a.setAttribute('aria-pressed', on); a.classList.toggle('on', on);
+    a.setAttribute('aria-label', on ? 'Sound on' : `Turn on sound to hear ${coachById(U.coach)?.name || 'the coach'}`); a.innerHTML = SOUND(on);
+  }
+}
+
 /* 2 · coach briefing, one page per drill */
 function renderBrief() {
   const n = U.plan.length, i = U.bi = Math.max(0, Math.min(n - 1, U.bi || 0));
@@ -1396,6 +1465,7 @@ function renderBrief() {
         <button class="linkbtn" data-act="t-play">Skip</button></div></div>
     <div class="pad br-body">
       ${demoPanel(d)}
+      ${coachChip(d)}
       <div class="br-title"><span class="br-kick">${esc(drillKick(p, d))}</span><h1>${esc(d.name)}</h1>
         <p>${esc(L.label)}${L.note ? ' · ' + esc(L.note) : ''}</p></div>
       <div class="br-stats"><div><span>Sets</span><b>${L.sets}</b></div><div><span>Work</span><b>${L.work}<small> s</small></b></div><div><span>Rest</span><b>${L.rest}<small> s</small></b></div></div>
@@ -1612,7 +1682,7 @@ function trainAction(act, a) {
     if (act === 't-build') { U.equip = [...document.querySelectorAll('.equip input:checked')].map(x => x.value); S.equip = U.equip; S.place = pressedBox()?.id || U.place || null; save(); }
     U.mode = null; U.plan = buildSession(U.equip || []); U.view = 'plan'; render(); scrollTo(0, 0);
   }
-  else if (act === 't-brief') { U.bi = +a.dataset.i || 0; U.view = 'brief'; render(); scrollTo(0, 0); }
+  else if (act === 't-brief') { U.bi = +a.dataset.i || 0; const c = coachToMeet(); if (c) { U.coachSeen = false; return openCoach(c.id, 'brief'); } U.view = 'brief'; render(); scrollTo(0, 0); }
   else if (act === 't-bprev' || act === 't-bnext') { U.bi += act === 't-bnext' ? 1 : -1; render(); scrollTo(0, 0); }
   else if (act === 't-board') { U.view = U.mode === 'gameday' ? 'gameday' : 'plan'; if (U.mode === 'gameday') { U.mode = null; U.plan = null; } render(); scrollTo(0, 0); }
   else if (act === 't-replay' && $('#br-vid')) { const v = $('#br-vid'); v.currentTime = 0; v.play().catch(() => {}); }
@@ -1669,6 +1739,7 @@ $('#app').addEventListener('click', e => {
   else if (act.startsWith('t-')) trainAction(act, a);
   else if (act.startsWith('s-')) schedAction(act, a);
   else if (act.startsWith('g-')) gameAction(act, a);
+  else if (act.startsWith('c-')) coachAction(act, a);
   else if (act === 'settings') settingsSheet();
   else if (act === 'tab') { U.tab = a.dataset.tab; render(); scrollTo(0, 0); }
 });

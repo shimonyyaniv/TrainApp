@@ -1,0 +1,27 @@
+{
+  "id": "dani-ross",
+  "name": "Dani Ross",
+  "role": "Burst and speed coach",
+  "goals": ["first-step"],
+  "expertise": ["Burst", "Acceleration", "First step", "Speed"],
+  "motto": "The game is won in the first two steps.",
+  "story": [
+    "Former college point guard, known for the fastest first step in his conference.",
+    "A hamstring tear ended his playing days at 24, so he rebuilt himself through sprint science.",
+    "Now he coaches young players on one thing: getting off the mark first."
+  ],
+  "avatar": "avatar.jpg",
+  "image": "still.jpg",
+  "intro": {
+    "status": "coming",
+    "video": "intro.mp4",
+    "poster": "intro-poster.jpg",
+    "durationSeconds": 10,
+    "aspectRatio": "9:16",
+    "width": 720,
+    "height": 1280,
+    "audio": "Coach speaks his pitch to camera; plays muted with a sound toggle"
+  },
+  "profile": "../dani-ross.md",
+  "reference": "../reference.webp"
+}
