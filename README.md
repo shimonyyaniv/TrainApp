@@ -53,7 +53,7 @@ Drills with their own media get a folder by drill id: `drill.json` (status, vide
 `poster.jpg` and `notes.md` (running notes and feedback). `content/drills/index.json` lists them. The coach briefing
 plays the video when `status` is `ready`, otherwise shows the poster, otherwise the pictogram. Posters are cached for
 offline; videos stream. See [content/drills/README.md](content/drills/README.md). Coaches (profile +
-reference image) are in `content/coaches/`, and a generation prompt for every drill is in `content/prompts/`.
+reference image) are in `content/coach/`, and a generation prompt for every drill is in `content/prompts/`.
 
 ## Coming next
 See [IDEAS.md](IDEAS.md) for the backlog of ideas.

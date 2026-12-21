@@ -6,9 +6,9 @@ One prompt per drill in `drills.js`, named `<drill-id>.md`. Work through them **
 
 1. Open the next drill in the table that has no clip yet (no `content/drills/<id>/video.mp4`).
 2. Generate the clip from the **Prompt** section of that file, with the coach's reference image as the character reference:
-   - Drills marked **Dani Ross**: `content/coaches/dani-ross.webp`, profile in `content/coaches/dani-ross.md`.
+   - Drills marked **Dani Ross**: `content/coach/reference.webp`, profile in `content/coach/dani-ross.md`.
    - Drills marked **generic**: the same reference image for now. More named coaches are coming for these.
-3. Export H.264 MP4, 720×1280 (9:16), 8 s, 30 fps, AAC audio, aim for under 3 MB. Keep the motion loopable where the prompt says it stays in place.
+3. Export H.264 MP4, 720×1280 (9:16), 8 s, 30 fps, AAC audio (keep it: the app plays muted with a sound toggle), aim for under 3 MB. Keep the motion loopable where the prompt says it stays in place.
 4. Save a poster still (JPG, 720×1280) from a clear mid-move frame.
 5. Commit to `main`, all in one commit named `Add coach clip: <Drill name>`:
    - `content/drills/<id>/video.mp4`
