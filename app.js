@@ -715,7 +715,7 @@ function gameAction(act, a) {
     S.gameDay = { ...(S.gameDay || {}), [asp.id]: asp.drills[(asp.drills.indexOf(cur) + 1) % asp.drills.length] };
     save(); render();
   }
-  else if (act === 'g-play') { U.mode = 'gameday'; U.plan = gdPlan(); startSession(); }
+  else if (act === 'g-play') { U.mode = 'gameday'; U.plan = gdPlan(); U.bi = 0; U.view = 'brief'; render(); scrollTo(0, 0); }
 }
 
 /* sounds */
@@ -1134,7 +1134,7 @@ function stopwatchSheet() {
 }
 
 const VIEWS = { gameday: renderGameDay, attempt: renderAttempt, measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone,
-  equip: renderEquip, sched: renderSched, sdone: renderSchedDone, plan: renderPlan, play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
+  equip: renderEquip, sched: renderSched, sdone: renderSchedDone, plan: renderPlan, brief: () => U.plan?.length ? renderBrief() : (U.view = 'plan', render()), play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
 
 function quitAttempts() {
   const a = att(); if (!a.list.length) return go('measure');
@@ -1288,24 +1288,105 @@ function setupAction(act, a) {
   }
 }
 
-/* session preview */
+/* ---------- session flow: board → coach briefing → get ready / work / rest ---------- */
+const SHUFFLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
+const CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
+const NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+const REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>';
+const BOLT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
+const SOUND = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>${on ? '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="m16 9 6 6M22 9l-6 6"/>'}</svg>`;
+
+const FOCUS = { 'first-step': 'Burst', vertical: 'Jump' };
+const PLACE_PILL = { home: 'At home', outside: 'Outside', court: 'At the court', gym: 'At the gym' };
+const setSec = L => L.sets * L.work + (L.sets - 1) * L.rest;           // one drill, without the get-ready time
+const setsLine = L => `${L.sets} × ${L.work} s`;
+const fmtClock = s => `${Math.floor(s / 60)}:${pad2(Math.max(0, s % 60))}`;
+const planDrill = p => { const d = drillById(p.id); return { p, d, L: d.levels[p.level - 1] }; };
+/* the label above a drill: its game-day aspect, or its category and level */
+const drillKick = (p, d) => p.aspect ? aspectOf(p.aspect).name : `${CAT_NAME[d.cat]} · Level ${p.level}`;
+
+/* thin bar across the top: one segment per drill, the current one filled by `part` (0–1) */
+function segBar(i, part, n = U.plan.length) {
+  return `<div class="segs" role="img" aria-label="Drill ${i + 1} of ${n}" style="--n:${n}">${Array.from({ length: n }, (_, k) =>
+    `<i style="--f:${k < i ? 1 : k === i ? part : 0}"></i>`).join('')}</div>`;
+}
+/* a countdown ring; the arc is kept in step by tick() */
+const RING = { r: 128, w: 14, size: 280 };
+function ring(cls, num, sub = '') {
+  const { r, w, size } = cls === 'rest' ? { r: 120, w: 10, size: 260 } : RING, c = 2 * Math.PI * r;
+  return `<div class="ring ${cls}" style="--sz:${size}px"><svg viewBox="0 0 ${size} ${size}" aria-hidden="true">
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${w}" class="track"/>
+    <circle id="p-arc" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${w}" class="arc" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${arcOff(c).toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/></svg>
+    <div class="ring-num"><span id="p-time">${num}</span>${sub ? `<small>${sub}</small>` : ''}</div></div>`;
+}
+const arcOff = c => c * (1 - Math.max(0, Math.min(1, P.sec ? (P.end - Date.now()) / (P.sec * 1000) : 0)));
+
+/* 1 · today's board */
 function renderPlan() {
   if (!U.plan?.length) { U.view = 'equip'; return render(); }
-  const eq = U.equip || [];
-  $('#app').innerHTML = bar("Today's session", 't-equip') + `
-    <section class="pad guide">
-      <div class="planhead"><div><b>${fmtMin(planSec(U.plan))}</b><span>${U.plan.length} drills</span></div>
-        <p class="muted small">${eq.length ? 'With: ' + eq.map(id => EQUIPMENT.find(e => e.id === id)?.short).join(', ') : 'No equipment'}</p></div>
-      <ol class="plan">${U.plan.map((p, i) => { const d = drillById(p.id), L = d.levels[p.level - 1];
-        return `<li><span class="pnum">${i + 1}</span><span class="dicon">${drillArt(d.id)}</span><div><b>${d.name}</b><span class="lv">Level ${p.level} · ${L.label}</span>
-          <span class="muted small">${CAT_NAME[d.cat]} · ${L.sets} × ${L.work}s, rest ${L.rest}s</span></div></li>`; }).join('')}</ol>
-      <button class="btn" data-act="t-play">Start session</button>
-      <button class="btn ghost" data-act="t-shuffle">Shuffle drills</button>
-    </section>`;
+  const rows = U.plan.map((p, i) => ({ ...planDrill(p), i }));
+  const warm = rows.filter(r => r.d.cat === 'warmup'), main = rows.filter(r => r.d.cat !== 'warmup');
+  const sk = SKILLS.find(s => s.id === curSk());
+  const box = boxById(U.place);
+  const pill = box ? (box.mine ? box.name : PLACE_PILL[box.id] || box.name) : '';
+  const avg = U.plan.reduce((t, p) => t + p.level, 0) / U.plan.length;
+  const inten = avg < 1.67 ? 1 : avg < 2.34 ? 2 : 3;
+  const gear = [...new Set(U.plan.flatMap(p => drillById(p.id).equip))];
+  const cats = [...new Set(main.map(r => r.d.cat))];
+  const mins = list => fmtMin(list.reduce((t, r) => t + drillSec(r.d, r.p.level), 0)).toUpperCase();
+  const row = r => `<button class="bd-row" data-act="t-brief" data-i="${r.i}"><span class="dicon">${drillArt(r.d.id)}</span><b>${esc(r.d.name)}</b><span>${setsLine(r.L)}</span></button>`;
+  $('#app').innerHTML = `<section class="board">
+    <header class="mbar pad"><button class="iconbtn" data-act="t-equip" aria-label="Back">${ICONS.back}</button><h3>Today's session</h3>
+      <button class="iconbtn accent" data-act="t-shuffle" aria-label="Shuffle drills">${SHUFFLE}</button></header>
+    <div class="pad bd-body">
+      <div class="bd-hero">
+        <div class="bd-top"><div><span class="bd-kick">${esc(sk.name)}${FOCUS[sk.id] ? ' · ' + FOCUS[sk.id] : ''}</span>
+          <span class="bd-min">${Math.max(1, Math.round(planSec(U.plan) / 60))}<small> min</small></span></div>
+          ${pill ? `<span class="bd-pill">${esc(pill)}</span>` : ''}</div>
+        <div class="bd-stats">
+          <div><span>Drills</span><b>${U.plan.length}</b></div>
+          <div><span>Intensity</span><b class="inten"><span aria-hidden="true">${[1, 2, 3].map(k => `<i class="${k <= inten ? 'on' : ''}"></i>`).join('')}</span>${['Low', 'Medium', 'High'][inten - 1]}</b></div>
+          <div><span>Gear</span><b>${esc(eqShort(gear))}</b></div>
+        </div>
+        ${cats.length ? `<div class="bd-chips">${cats.map(c => `<span>${CAT_NAME[c]}</span>`).join('')}</div>` : ''}
+      </div>
+      ${warm.length ? `<h4 class="bd-h">WARM-UP · ${mins(warm)}</h4>${warm.map(row).join('')}` : ''}
+      ${main.length ? `<h4 class="bd-h">MAIN · ${mins(main)}</h4>${main.map(row).join('')}` : ''}
+    </div>
+    <div class="dock pad"><button class="btn" data-act="t-brief" data-i="0">${PLAY}Start session</button></div>
+  </section>`;
+}
+
+/* 2 · coach briefing, one page per drill */
+function renderBrief() {
+  const n = U.plan.length, i = U.bi = Math.max(0, Math.min(n - 1, U.bi || 0));
+  const { p, d, L } = planDrill(U.plan[i]);
+  $('#app').innerHTML = `<section class="brief">
+    <div class="pad flow-top">${segBar(i, 1)}
+      <div class="p-top"><button class="iconbtn round" data-act="t-board" aria-label="Close briefing">${CLOSE}</button>
+        <span class="kick">COACH BRIEFING · ${i + 1} OF ${n}</span>
+        <button class="linkbtn" data-act="t-play">Skip</button></div></div>
+    <div class="pad br-body">
+      <div class="br-demo"><span class="br-tag">Demo · coach video coming</span>
+        <span class="br-art" id="br-art">${drillArt(d.id)}</span>
+        <button class="br-replay" data-act="t-replay" aria-label="Replay demo">${REPLAY}</button></div>
+      <div class="br-title"><span class="br-kick">${esc(drillKick(p, d))}</span><h1>${esc(d.name)}</h1>
+        <p>${esc(L.label)}${L.note ? ' · ' + esc(L.note) : ''}</p></div>
+      <div class="br-stats"><div><span>Sets</span><b>${L.sets}</b></div><div><span>Work</span><b>${L.work}<small> s</small></b></div><div><span>Rest</span><b>${L.rest}<small> s</small></b></div></div>
+      <ol class="br-how">${d.how.map((h, k) => `<li><b>${k + 1}</b>${esc(h)}</li>`).join('')}</ol>
+    </div>
+    <div class="dock pad br-dock">
+      <button class="sq" data-act="t-bprev" aria-label="Previous drill" ${i ? '' : 'disabled'}>${PREV}</button>
+      ${i + 1 < n ? `<button class="nx" data-act="t-bnext">Next${NEXT}</button>` : ''}
+      <button class="btn" data-act="t-play">${PLAY}Start workout</button>
+    </div>
+  </section>`;
 }
 
 /* ---------- player ---------- */
-const P = { i: 0, set: 1, phase: 'ready', end: 0, left: 0, paused: false, timer: null, cueAt: 0, cueShown: '', results: [] };
+const P = { i: 0, set: 1, phase: 'ready', end: 0, left: 0, sec: 0, paused: false, timer: null, cueAt: 0, cueShown: '', results: [] };
 const READY_SEC = 10;
 
 function startSession() {
@@ -1314,17 +1395,28 @@ function startSession() {
   beep(1, 1);
   U.view = 'play'; enterPhase('ready');
 }
-function cur() { const p = U.plan[P.i], d = drillById(p.id); return { p, d, L: d.levels[p.level - 1] }; }
+function cur() { return planDrill(U.plan[P.i]); }
 function enterPhase(ph) {
   P.phase = ph;
   const { L, d } = cur();
   const sec = ph === 'ready' ? READY_SEC : ph === 'work' ? L.work : ph === 'rest' ? L.rest : 0;
-  P.end = Date.now() + sec * 1000; P.left = sec;
+  P.end = Date.now() + sec * 1000; P.left = sec; P.sec = sec;
   P.cueShown = ''; P.cueAt = 0;
-  if (ph === 'work') { beep(1320, 450); if (d.cue) scheduleCue(d); }
+  if (ph === 'work') { pbeep(1320, 450); if (d.cue) scheduleCue(d); }
   renderPlay();
   clearInterval(P.timer);
   if (sec) P.timer = setInterval(tick, 200);
+}
+/* player beeps follow the sound button; measuring always beeps */
+const pbeep = (f, ms) => { if (!S.mute) beep(f, ms); };
+/* seconds left in the whole session, counting from the current phase */
+function sessionLeft() {
+  const { L } = cur(), sl = Math.max(0, P.left);
+  let t = P.phase === 'ready' ? sl + setSec(L)
+    : P.phase === 'work' ? sl + (L.sets - P.set) * (L.work + L.rest)
+    : P.phase === 'rest' ? sl + (L.sets - P.set) * L.work + (L.sets - P.set - 1) * L.rest : 0;
+  for (let k = P.i + 1; k < U.plan.length; k++) t += READY_SEC + setSec(planDrill(U.plan[k]).L);
+  return t;
 }
 function scheduleCue(d) {
   const lvl = cur().p.level;
@@ -1336,28 +1428,30 @@ function tick() {
   const left = Math.ceil((P.end - Date.now()) / 1000);
   if (left !== P.left) {
     P.left = left;
-    if ((P.phase === 'ready' || P.phase === 'rest') && left > 0 && left <= 3) beep(880, 150);
-    const t = $('#p-time'); if (t) t.textContent = Math.max(0, left);
+    if ((P.phase === 'ready' || P.phase === 'rest') && left > 0 && left <= 3) pbeep(880, 150);
+    const t = $('#p-time'); if (t) t.textContent = P.phase === 'work' ? pad2(Math.max(0, left)) : Math.max(0, left);
+    const l = $('#p-left'); if (l) l.textContent = fmtClock(sessionLeft()) + ' left';
   }
+  const arc = $('#p-arc'); if (arc) arc.style.strokeDashoffset = arcOff(+arc.getAttribute('stroke-dasharray')).toFixed(1);
   if (P.phase === 'work' && P.cueAt && Date.now() >= P.cueAt) fireCue();
   if (Date.now() >= P.end) nextPhase();
 }
 function fireCue() {
   const { d, p } = cur(), el = $('#p-cue');
   const gap = () => Date.now() + (p.level >= 3 ? 1500 : p.level === 2 ? 2000 : 2800) + Math.random() * 1200;
-  if (d.cue === 'beep') { beep(1500, 500); P.cueShown = 'GO'; P.cueAt = 0; }
-  else if (d.cue === 'beeps') { beep(1500, 350); P.cueShown = 'GO'; P.cueAt = gap(); }
+  if (d.cue === 'beep') { pbeep(1500, 500); P.cueShown = 'GO!'; P.cueAt = 0; }
+  else if (d.cue === 'beeps') { pbeep(1500, 350); P.cueShown = 'GO!'; P.cueAt = gap(); }
   else {
     const dirs = d.cue === 'arrow4' ? (p.level === 1 ? ['↑', '←', '→'] : ['↑', '↓', '←', '→']) : ['←', '→'];
     const dir = dirs[Math.floor(Math.random() * dirs.length)];
-    beep({ '←': 700, '→': 1100, '↑': 1400, '↓': 500 }[dir], 200); P.cueShown = dir; P.cueAt = gap();
+    pbeep({ '←': 700, '→': 1100, '↑': 1400, '↓': 500 }[dir], 200); P.cueShown = dir; P.cueAt = gap();
   }
-  if (el) { el.textContent = P.cueShown; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  if (el) { el.textContent = P.cueShown; el.classList.toggle('arrow', !/GO/.test(P.cueShown)); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 }
 function nextPhase() {
   const { L } = cur();
   if (P.phase === 'ready') return enterPhase('work');
-  if (P.phase === 'work') { beep(660, 120); setTimeout(() => beep(660, 120), 180);
+  if (P.phase === 'work') { pbeep(660, 120); setTimeout(() => pbeep(660, 120), 180);
     if (P.set < L.sets) return enterPhase('rest');
     P.results[P.i].done = true; return U.mode === 'gameday' ? nextDrill() : enterPhase('rate'); }
   if (P.phase === 'rest') { P.set++; return enterPhase('work'); }
@@ -1368,30 +1462,57 @@ function nextDrill() {
   P.i++; P.set = 1; enterPhase('ready');
 }
 
+/* the drill's key coaching point, shown during the work set */
+const workTip = d => d.tip || d.how[d.how.length - 1];
+
 function renderPlay() {
-  const { d, L, p } = cur(), n = U.plan.length;
-  const label = { ready: 'Get ready', work: 'Go', rest: 'Rest', rate: 'Drill done' }[P.phase];
-  const dots = Array.from({ length: L.sets }, (_, k) => `<i class="${k + 1 < P.set || (k + 1 === P.set && P.phase === 'rate') ? 'fin' : k + 1 === P.set ? 'on' : ''}"></i>`).join('');
-  const body = P.phase === 'rate' ? `
-      <div class="p-rate"><h2>How was ${esc(d.name)}?</h2>
+  const { d, L, p } = cur(), n = U.plan.length, ph = P.phase;
+  const part = ph === 'rate' ? 1 : (P.set - (ph === 'rest' ? 0 : 1)) / L.sets;
+  const pause = `<button class="btn ghost" data-act="t-pause">${P.paused ? 'Resume' : 'Pause'}</button>`;
+  const quit = `<button class="iconbtn round" data-act="t-quit" aria-label="End session">${CLOSE}</button>`;
+  const dots = Array.from({ length: L.sets }, (_, k) => `<i class="${k + 1 < P.set || (k + 1 === P.set && ph === 'rate') ? 'fin' : k + 1 === P.set ? 'on' : ''}"></i>`).join('');
+  const nameRow = `<div class="p-name"><span class="p-art">${drillArt(d.id)}</span><h1>${esc(d.name)}</h1>
+    <div class="p-sets" aria-label="Set ${Math.min(P.set, L.sets)} of ${L.sets}">${dots}<span>Set ${Math.min(P.set, L.sets)} of ${L.sets}</span></div></div>`;
+  const drillTop = `<div class="p-top">${quit}<span class="p-title">Drill ${P.i + 1} of ${n}</span><span style="width:44px"></span></div>`;
+  let main, ctrl;
+  if (ph === 'ready') {
+    main = `<div class="p-top">${quit}<span class="p-title" id="p-left">${fmtClock(sessionLeft())} left</span>
+        <button class="iconbtn round" data-act="t-sound" aria-label="${S.mute ? 'Sound off' : 'Sound on'}" aria-pressed="${!S.mute}">${SOUND(!S.mute)}</button></div>
+      <div class="p-center"><span class="p-phase accent">GET READY</span>${ring('ready', Math.max(0, P.left))}
+        <p class="muted">${S.mute ? 'Sound is off. Watch the count.' : 'Beeps on 3, 2, 1.'} Prop the phone where you can see it.</p></div>
+      <div class="upcard"><span class="ucart lime">${drillArt(d.id)}</span><span class="utxt">
+        <span class="ukick">${P.i ? 'UP NEXT' : 'FIRST UP'} · ${esc((p.aspect ? aspectOf(p.aspect).name : CAT_NAME[d.cat]).toUpperCase())}</span>
+        <b>${esc(d.name)}</b><span>${setsLine(L)} · ${esc(L.label)}</span></span></div>`;
+    ctrl = `${pause}<button class="btn" data-act="t-skip">Start now</button>`;
+  } else if (ph === 'work') {
+    const waiting = d.cue && !P.cueShown && /beep/.test(d.cue);
+    const cue = P.cueShown || (waiting ? 'Wait…' : 'GO!');
+    main = drillTop + nameRow + `
+      <div class="p-center work"><span class="p-cue${cue.length === 1 ? ' arrow' : ''}" id="p-cue" aria-live="assertive">${cue}</span>
+        <span class="p-big" id="p-time">${pad2(Math.max(0, P.left))}</span><span class="p-unit">seconds</span></div>
+      <div class="p-tip">${BOLT}<span>${esc(workTip(d))}</span></div>`;
+    ctrl = `${pause}<button class="btn dark" data-act="t-skip">${P.set < L.sets ? 'Next set' : 'Finish drill'}</button>`;
+  } else if (ph === 'rest') {
+    const nx = U.plan[P.i + 1] && planDrill(U.plan[P.i + 1]);
+    main = drillTop + `
+      <div class="p-center"><span class="p-phase">REST · BREATHE</span>${ring('rest', Math.max(0, P.left), 'seconds')}</div>
+      <div class="p-next"><span class="ukick">NEXT</span>
+        <div class="upcard"><span class="ucart">${drillArt(d.id)}</span><span class="utxt"><b>Set ${P.set + 1} of ${L.sets}</b><span>${esc(d.name)} · ${esc(L.label)}</span></span></div>
+        <div class="upcard then"><span class="ucart">${nx ? drillArt(nx.d.id) : ICONS.check}</span><span class="utxt"><span class="ukick">THEN</span>
+          <span class="tname">${nx ? `${esc(nx.d.name)} · ${setsLine(nx.L)}` : 'Session done'}</span></span></div></div>`;
+    ctrl = `<button class="btn ghost" data-act="t-more">+15 s</button><button class="btn" data-act="t-skip">Skip rest</button>`;
+  } else {
+    main = drillTop + nameRow + `
+      <div class="p-rate"><h2>How was ${esc(d.name)}?</h2><p class="muted">Your answer sets the level next time.</p>
         <div class="rates"><button class="btn ghost" data-act="t-feel" data-f="hard">Too hard</button>
         <button class="btn" data-act="t-feel" data-f="ok">Just right</button>
-        <button class="btn ghost" data-act="t-feel" data-f="easy">Too easy</button></div></div>` : `
-      <div class="p-phase">${label}</div>
-      <div class="p-time" id="p-time">${P.left}</div>
-      <div class="p-cue" id="p-cue" aria-live="assertive">${P.phase === 'work' && d.cue ? (P.cueShown || (/beep/.test(d.cue) ? 'Wait…' : '')) : ''}</div>
-      <ul class="p-how">${d.how.map(h => `<li>${h}</li>`).join('')}</ul>
-      <div class="p-ctrl">
-        <button class="btn ghost" data-act="t-pause">${P.paused ? 'Resume' : 'Pause'}</button>
-        <button class="btn ghost" data-act="t-skip">${P.phase === 'ready' ? 'Start now' : P.phase === 'rest' ? 'Skip rest' : 'Next set'}</button>
-      </div>`;
-  $('#app').innerHTML = `<section class="play ph-${P.phase}">
-    <header class="p-top pad"><button class="iconbtn" data-act="t-quit" aria-label="End session">✕</button><span>Drill ${P.i + 1} of ${n}</span><span style="width:44px"></span></header>
-    <div class="pad p-main">
-      <div class="p-name"><span class="p-art">${drillArt(d.id)}</span><h1>${d.name}</h1><span>${p.aspect ? aspectOf(p.aspect).name : `Level ${p.level}`} · ${L.label}${L.note ? ' · ' + L.note : ''}</span></div>
-      <div class="p-sets" aria-label="Set ${P.set} of ${L.sets}">${dots}<span>Set ${Math.min(P.set, L.sets)} of ${L.sets}</span></div>
-      ${body}
-    </div></section>`;
+        <button class="btn ghost" data-act="t-feel" data-f="easy">Too easy</button></div></div>`;
+    ctrl = '';
+  }
+  $('#app').innerHTML = `<section class="play ph-${ph}">
+    <div class="pad flow-top">${segBar(P.i, part, n)}</div>
+    <div class="pad p-main">${main}</div>
+    ${ctrl ? `<div class="dock pad p-ctrl">${ctrl}</div>` : ''}</section>`;
 }
 
 function finishSession(partial) {
@@ -1445,10 +1566,16 @@ function trainAction(act, a) {
   else if (['t-save', 't-update', 't-rename', 't-del'].includes(act)) setupAction(act, a);
   else if (act === 't-build' || act === 't-shuffle') {
     if (act === 't-build') { U.equip = [...document.querySelectorAll('.equip input:checked')].map(x => x.value); S.equip = U.equip; S.place = pressedBox()?.id || U.place || null; save(); }
-    U.plan = buildSession(U.equip || []); U.view = 'plan'; render(); scrollTo(0, 0);
+    U.mode = null; U.plan = buildSession(U.equip || []); U.view = 'plan'; render(); scrollTo(0, 0);
   }
-  else if (act === 't-play') { U.mode = null; startSession(); }
+  else if (act === 't-brief') { U.bi = +a.dataset.i || 0; U.view = 'brief'; render(); scrollTo(0, 0); }
+  else if (act === 't-bprev' || act === 't-bnext') { U.bi += act === 't-bnext' ? 1 : -1; render(); scrollTo(0, 0); }
+  else if (act === 't-board') { U.view = U.mode === 'gameday' ? 'gameday' : 'plan'; if (U.mode === 'gameday') { U.mode = null; U.plan = null; } render(); scrollTo(0, 0); }
+  else if (act === 't-replay') { const el = $('#br-art'); if (el) { el.classList.remove('demo'); void el.offsetWidth; el.classList.add('demo'); } }
+  else if (act === 't-play') startSession();
   else if (act === 't-pause') { P.paused = !P.paused; a.textContent = P.paused ? 'Resume' : 'Pause'; }
+  else if (act === 't-sound') { S.mute = !S.mute; save(); renderPlay(); }
+  else if (act === 't-more') { if (P.phase === 'rest') { P.end += 15000; P.sec += 15; tick(); } }
   else if (act === 't-skip') { if (P.phase === 'ready') enterPhase('work'); else if (P.phase === 'work' || P.phase === 'rest') nextPhase(); }
   else if (act === 't-feel') { P.results[P.i].feel = a.dataset.f; nextDrill(); }
   else if (act === 't-quit') {
