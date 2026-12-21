@@ -1,0 +1,22 @@
+{
+  "id": "wall",
+  "drillId": "wall",
+  "title": "Wall Drill",
+  "subtitle": "Acceleration march for sprint starts",
+  "status": "video-pending-upload",
+  "video": "videos/wall.mp4",
+  "poster": "videos/wall-poster.jpg",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps and short breaths, no music, no speech",
+  "repsInVideo": 6,
+  "cues": [
+    "Hands flat on the wall at shoulder height, arms straight",
+    "Body in one straight line from head to heel",
+    "Drive the knee to hip height, toe pulled up",
+    "Stay on the balls of your feet, hips high"
+  ],
+  "notes": "AI coach video approved 2026-12-21. The MP4 itself is not in this repo yet; add it at videos/wall.mp4 (and the poster at videos/wall-poster.jpg), then set status to ready. In drills.js this is the existing drill with id 'wall'."
+}
