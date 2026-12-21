@@ -1,12 +1,18 @@
 // Offline support: serve the app shell from cache, refresh it in the background.
-const CACHE = 'firststep-v15';
+const CACHE = 'firststep-v16';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'drills.js', 'icons.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
+// Drill content: precache each drill.json and poster (small). Videos are streamed, never cached.
+const DRILLS = 'content/drills/';
+const drillFiles = () => fetch(DRILLS + 'index.json').then(r => r.json()).then(ix => Promise.all((ix.drills || []).map(id =>
+  fetch(`${DRILLS}${id}/drill.json`).then(r => r.json()).then(m => [`${DRILLS}${id}/drill.json`, ...(m.poster ? [`${DRILLS}${id}/${m.poster}`] : [])]).catch(() => []))))
+  .then(l => [DRILLS + 'index.json', ...l.flat()]).catch(() => []);
+const isVideo = req => req.headers.has('range') || /\.(mp4|webm|mov)$/i.test(new URL(req.url).pathname);
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).then(drillFiles).then(f => Promise.all(f.map(u => c.add(u).catch(() => {})))))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || isVideo(e.request)) return;
   e.respondWith(caches.match(e.request).then(hit => {
-    const net = fetch(e.request).then(r => { if (r.ok && new URL(e.request.url).origin === location.origin) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); } return r; }).catch(() => hit);
+    const net = fetch(e.request).then(r => { if (r.status === 200 && new URL(e.request.url).origin === location.origin) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); } return r; }).catch(() => hit);
     return hit || net;
   }));
 });

@@ -48,6 +48,13 @@ Design: see [DESIGN.md](DESIGN.md) (the "Night" design system: dark, lime accent
 Sources: NSCA *Developing Speed* (ed. Ian Jeffreys), NSCA *Developing Agility and Quickness* 2nd ed. (ed. Jay Dawes),
 NSCA Kinetic Select, and meta-analyses on plyometric and resisted-sprint training. Descriptions are our own words.
 
+## Drill content (`content/drills/`)
+Drills with their own media get a folder by drill id: `drill.json` (status, video, poster, cues, notes), `video.mp4`,
+`poster.jpg` and `notes.md` (running notes and feedback). `content/drills/index.json` lists them. The coach briefing
+plays the video when `status` is `ready`, otherwise shows the poster, otherwise the pictogram. Posters are cached for
+offline; videos stream. See [content/drills/README.md](content/drills/README.md). The coach's look for new clips is
+`content/coach/reference.webp`.
+
 ## Coming next
 See [IDEAS.md](IDEAS.md) for the backlog of ideas.
 

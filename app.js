@@ -1359,6 +1359,28 @@ function renderPlan() {
   </section>`;
 }
 
+/* drill media: content/drills/<id>/drill.json, listed in content/drills/index.json */
+const MEDIA = {};
+const DRILL_DIR = 'content/drills/';
+fetch(DRILL_DIR + 'index.json').then(r => r.ok ? r.json() : { drills: [] })
+  .then(ix => Promise.all((ix.drills || []).map(id => fetch(`${DRILL_DIR}${id}/drill.json`).then(r => r.ok ? r.json() : null).then(m => {
+    if (!m) return;
+    const f = n => n ? `${DRILL_DIR}${id}/${n}` : null;
+    MEDIA[id] = { video: m.status === 'ready' ? f(m.video) : null, poster: f(m.poster), title: m.title || '' };
+  }).catch(() => {}))))
+  .then(() => { if (U.view === 'brief') render(); }).catch(() => {});
+
+function demoPanel(d) {
+  const m = MEDIA[d.id], replay = `<button class="br-replay" data-act="t-replay" aria-label="Replay demo">${REPLAY}</button>`;
+  if (m?.video) return `<div class="br-demo has-media"><span class="br-tag">Coach demo</span>
+    <video id="br-vid" src="${esc(m.video)}" poster="${esc(m.poster || '')}" autoplay muted loop playsinline preload="metadata" aria-label="Coach demo of ${esc(d.name)}"
+      onerror="this.closest('.br-demo').classList.add('no-vid')"></video>${replay}</div>`;
+  if (m?.poster) return `<div class="br-demo has-media"><span class="br-tag">Coach demo · video coming</span>
+    <img src="${esc(m.poster)}" alt="Coach showing ${esc(d.name)}"></div>`;
+  return `<div class="br-demo"><span class="br-tag">Demo · coach video coming</span>
+    <span class="br-art" id="br-art">${drillArt(d.id)}</span>${replay}</div>`;
+}
+
 /* 2 · coach briefing, one page per drill */
 function renderBrief() {
   const n = U.plan.length, i = U.bi = Math.max(0, Math.min(n - 1, U.bi || 0));
@@ -1369,9 +1391,7 @@ function renderBrief() {
         <span class="kick">COACH BRIEFING · ${i + 1} OF ${n}</span>
         <button class="linkbtn" data-act="t-play">Skip</button></div></div>
     <div class="pad br-body">
-      <div class="br-demo"><span class="br-tag">Demo · coach video coming</span>
-        <span class="br-art" id="br-art">${drillArt(d.id)}</span>
-        <button class="br-replay" data-act="t-replay" aria-label="Replay demo">${REPLAY}</button></div>
+      ${demoPanel(d)}
       <div class="br-title"><span class="br-kick">${esc(drillKick(p, d))}</span><h1>${esc(d.name)}</h1>
         <p>${esc(L.label)}${L.note ? ' · ' + esc(L.note) : ''}</p></div>
       <div class="br-stats"><div><span>Sets</span><b>${L.sets}</b></div><div><span>Work</span><b>${L.work}<small> s</small></b></div><div><span>Rest</span><b>${L.rest}<small> s</small></b></div></div>
@@ -1571,6 +1591,7 @@ function trainAction(act, a) {
   else if (act === 't-brief') { U.bi = +a.dataset.i || 0; U.view = 'brief'; render(); scrollTo(0, 0); }
   else if (act === 't-bprev' || act === 't-bnext') { U.bi += act === 't-bnext' ? 1 : -1; render(); scrollTo(0, 0); }
   else if (act === 't-board') { U.view = U.mode === 'gameday' ? 'gameday' : 'plan'; if (U.mode === 'gameday') { U.mode = null; U.plan = null; } render(); scrollTo(0, 0); }
+  else if (act === 't-replay' && $('#br-vid')) { const v = $('#br-vid'); v.currentTime = 0; v.play().catch(() => {}); }
   else if (act === 't-replay') { const el = $('#br-art'); if (el) { el.classList.remove('demo'); void el.offsetWidth; el.classList.add('demo'); } }
   else if (act === 't-play') startSession();
   else if (act === 't-pause') { P.paused = !P.paused; a.textContent = P.paused ? 'Resume' : 'Pause'; }
