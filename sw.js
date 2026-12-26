@@ -1,5 +1,5 @@
 // Offline support: serve the app shell from cache, refresh it in the background.
-const CACHE = 'firststep-v19';
+const CACHE = 'firststep-v20';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'drills.js', 'playbooks.js', 'icons.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 // Drill content: precache each drill.json and poster (small). Videos are streamed, never cached.
 const DRILLS = 'content/drills/';

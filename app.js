@@ -106,6 +106,8 @@ const ICONS = {
   up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
   video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>',
   training: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v6M7 8v12M21 8v12M25 11v6M7 14h14"/></svg>',
+  practices: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="8" height="8" rx="2.5"/><rect x="16" y="4" width="8" height="8" rx="2.5"/><rect x="4" y="16" width="8" height="8" rx="2.5"/><rect x="16" y="16" width="8" height="8" rx="2.5"/></svg>',
+  coaches: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="9" r="4.5"/><path d="M3 24c0-5 3.5-8 8-8s8 3 8 8M19 5a4.5 4.5 0 0 1 0 8M22 17c2 1 3 3.5 3 7"/></svg>',
   trophy: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h12v7a6 6 0 0 1-12 0V4zM8 7H4v2a4 4 0 0 0 4 4M20 7h4v2a4 4 0 0 1-4 4M14 17v4M9 24h10M11 21h6"/></svg>',
 };
 
@@ -359,25 +361,116 @@ function skillCard(sk) {
     </section>`;
 }
 
-/* the practice library on the home page: one tile per practice, grouped by what it builds */
-function practiceTile(sk) {
-  const p = practice(sk), lv = S.skillLv?.[sk], c = coachForSkill(sk), on = sk === curSk();
-  const sub = lv ? (lv.due ? 'Bar test due' : tierName(lv.tier, sk)) : 'Not tested yet';
-  return `<button class="ptile${on ? ' on' : ''}" data-act="pick" data-sk="${sk}" aria-pressed="${on}">
-      <span class="uicon">${ICONS[p.icon]}</span><b>${esc(p.name)}</b><span class="pt-sub">${esc(sub)}</span>${c ? `<span class="pt-coach">${esc(coachName(c))}</span>` : ''}</button>`;
+/* one line about where the athlete stands in a practice */
+const levelText = sk => { const lv = S.skillLv?.[sk]; return lv ? (lv.due ? 'Bar test due' : tierName(lv.tier, sk)) : 'Not tested yet'; };
+
+/* home: switch today's practice without leaving the page */
+const practiceSwitch = () => `<nav class="pswitch" aria-label="Choose a practice">${READY.map(sk => `<button data-act="pick" data-sk="${sk}" aria-pressed="${sk === curSk()}">${ICONS[practice(sk).icon]}<span>${esc(practice(sk).tab)}</span></button>`).join('')}</nav>`;
+
+/* the head coach's pick for today, from simple load rules (see content/coach/sam-whitaker/prompt.md):
+   no hard legs the day after hard legs, two hard leg days a week, then the practice left alone the longest */
+function headPick() {
+  const now = new Date(), wk = mondayKey(now), tk = todayKey(), y = dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+  const log = S.workouts.filter(w => practice(w.skill || 'first-step')).map(w => ({ sk: w.skill || 'first-step', at: new Date(w.at) }));
+  const hard = [...new Set(log.filter(w => hardLegs(w.sk) && mondayKey(w.at) === wk).map(w => dayKey(w.at)))];
+  const recent = log.some(w => hardLegs(w.sk) && [tk, y].includes(dayKey(w.at)));
+  const light = recent || hard.length >= 2;
+  const doneToday = new Set(log.filter(w => dayKey(w.at) === tk).map(w => w.sk));
+  const last = sk => Math.max(0, ...log.filter(w => w.sk === sk).map(w => +w.at));
+  const pool = READY.filter(sk => !doneToday.has(sk) && !(light && hardLegs(sk)));
+  if (!pool.length) return null;
+  const sk = pool.reduce((a, b) => last(b) < last(a) ? b : a), days = Math.round((new Date(tk) - new Date(dayKey(new Date(last(sk))))) / DAY_MS);
+  const why = recent ? 'Your legs worked hard, so go lighter next.'
+    : light ? 'Two hard leg days this week is enough. Go lighter.'
+    : !last(sk) ? 'You have not trained this one yet.'
+    : `It has been ${days} day${days === 1 ? '' : 's'} since your last one.`;
+  return { sk, why };
 }
-const practiceLibrary = () => `<section class="section pad"><div class="shead"><h3>Practices</h3></div>
-    ${PRACTICE_GROUPS.map(g => `<h4 class="pt-group">${esc(g.name)}</h4><div class="ptiles">${g.practices.map(practiceTile).join('')}</div>`).join('')}</section>`;
+function headPickRow() {
+  const c = headCoach(), p = c && headPick(); if (!p) return '';
+  return `<div class="pad"><button class="br-coach hpick" data-act="pick" data-sk="${p.sk}">${face(c)}<span class="bc-txt"><small>${esc(coachName(c))}'s pick for today</small><b>${esc(practice(p.sk).name)}</b><small>${esc(p.why)}</small></span>${NEXT}</button></div>`;
+}
+
+/* Practices tab: every practice, grouped by what it builds */
+function practiceTile(sk) {
+  const p = practice(sk), c = coachForSkill(sk);
+  return `<button class="ptile" data-act="p-open" data-sk="${sk}">
+      <span class="uicon">${ICONS[p.icon]}</span><b>${esc(p.name)}</b><span class="pt-sub">${esc(levelText(sk))}</span>${c ? `<span class="pt-coach">${esc(coachName(c))}</span>` : ''}</button>`;
+}
+const practiceLibrary = () => `<section class="pad ptab">${PRACTICE_GROUPS.map(g => `<h2 class="pt-group">${esc(g.name)}</h2><div class="ptiles">${g.practices.map(practiceTile).join('')}</div>`).join('')}</section>`;
+
+/* one practice: what it is for, the coach, the level, and its whole drill library */
+const drillsOf = sk => DRILLS.filter(d => d.cat !== 'gameday' && d.goals.includes(sk));
+const dots = n => `<i class="ddots" role="img" aria-label="${DIFF_NAME[n]}">${[1, 2, 3, 4, 5].map(k => `<s class="${k <= n ? 'on' : ''}"></s>`).join('')}</i>`;
+function drillRows() {
+  const sk = curSk(), have = new Set(S.equip || []);
+  const list = drillsOf(sk).filter(d => (!U.pcat || catName(d) === U.pcat) && (!U.pfit || d.equip.every(e => have.has(e))))
+    .sort((a, b) => a.tags.difficulty - b.tags.difficulty);
+  return `<p class="muted small" aria-live="polite">${list.length} drill${list.length === 1 ? '' : 's'}, easiest first</p>
+    ${list.map(d => `<button class="bd-row" data-act="d-open" data-id="${esc(d.id)}"><span class="dicon">${drillArt(d.id)}</span><b>${esc(d.name)}</b>${dots(d.tags.difficulty)}</button>`).join('')
+      || '<div class="empty">No drills match. Try another filter.</div>'}`;
+}
+function renderPractice() {
+  const sk = curSk(), p = practice(sk), m = MX(), c = coachForSkill(sk), cats = [...new Set(drillsOf(sk).map(catName))];
+  $('#app').innerHTML = bar(p.name) + `
+    <section class="pad prpage">
+      <div class="prhero"><span class="prart">${ICONS[p.icon]}</span><p>${esc(p.goal)}</p>
+        <div class="exbtns"><button class="btn ink" data-act="t-start" data-sk="${sk}">Start workout</button>
+          <button class="btn outline" data-act="measure" data-sk="${sk}">${ICONS.stopwatch}Measure</button></div></div>
+      ${c ? coachRow(c) : ''}
+    </section>
+    ${levelBar(sk)}
+    <section class="pad prpage">
+      <div class="prfacts"><div><span>Each week</span><b>${esc(p.dose.perWeek)}</b></div><div><span>Test</span><b>${esc(m.entry ? m.measureTitle : m.kick)}</b></div></div>
+      ${p.dose.notes ? `<p class="muted">${esc(p.dose.notes)}</p>` : ''}
+      <h2>Drills</h2>
+      <div class="pcats" role="group" aria-label="Filter drills">
+        ${S.equip ? `<button class="chip" data-act="p-fit" aria-pressed="${!!U.pfit}">Fits my gear</button>` : ''}
+        ${cats.map(k => `<button class="chip" data-act="p-cat" data-c="${esc(k)}" aria-pressed="${U.pcat === k}">${esc(k)}</button>`).join('')}</div>
+      <div class="stack" id="p-list">${drillRows()}</div>
+    </section>`;
+}
+/* one drill from the library: demo, steps, all three levels and the source */
+const MATCH_TEXT = { same: 'Source', variation: 'Based on', book: 'From the book', supports: 'Supported by', own: 'Our own drill', none: 'Source still needed' };
+function renderDrill() {
+  const d = drillById(U.did); if (!d) { U.view = 'practice'; return render(); }
+  const src = d.source, now = lvlOf(d.id), gear = EQUIPMENT.filter(e => d.equip.includes(e.id)).map(e => e.name);
+  const label = MATCH_TEXT[src.match], title = ['own', 'none'].includes(src.match) ? '' : src.title;
+  $('#app').innerHTML = bar(practice(curSk()).name, 'd-close') + `
+    <section class="pad br-body">
+      ${demoPanel(d)}
+      ${coachChip(d)}
+      <div class="br-title"><span class="br-kick">${esc(catName(d))}</span><h1>${esc(d.name)}</h1></div>
+      ${drillTags(d)}
+      <ol class="br-how">${d.how.map((h, k) => `<li><b>${k + 1}</b>${esc(h)}</li>`).join('')}</ol>
+      <h2>Levels</h2>
+      <div class="dlevels">${d.levels.map((L, k) => `<div class="${k + 1 === now ? 'on' : ''}"><b>${k + 1}</b><span>${esc(L.label)}<small>${setsLine(L)}, rest ${L.rest} s${k + 1 === now ? ' · You are here' : ''}</small></span></div>`).join('')}</div>
+      <p class="muted">${gear.length ? `You need: ${esc(gear.join(', '))}.` : 'No equipment needed.'}</p>
+      <p class="muted small">${label}${title ? `: ${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title)}` : ''}</p>
+    </section>`;
+}
+function libraryAction(act, a) {
+  if (act === 'p-open') { U.pcat = null; U.pfit = false; U.view = 'practice'; render(); scrollTo(0, 0); }
+  else if (act === 'p-cat' || act === 'p-fit') {
+    if (act === 'p-fit') U.pfit = !U.pfit; else U.pcat = U.pcat === a.dataset.c ? null : a.dataset.c;
+    document.querySelectorAll('.pcats .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.act === 'p-fit' ? !!U.pfit : b.dataset.c === U.pcat));
+    $('#p-list').innerHTML = drillRows();
+  }
+  else if (act === 'd-open') { U.py = scrollY; U.did = a.dataset.id; U.view = 'drill'; render(); scrollTo(0, 0); }
+  else if (act === 'd-close') { U.did = null; U.view = 'practice'; render(); scrollTo(0, U.py || 0); }
+}
+
+const TABS = [['training', 'Today'], ['practices', 'Practices'], ['coaches', 'Coaches'], ['results', 'Results']];
 
 function renderHome() {
   checkLevels();
   checkBadges();
   const did = activeDays().has(todayKey()), m = MX();
-  const tab = U.tab === 'results' ? 'results' : 'training';
+  const tab = TABS.some(t => t[0] === U.tab) ? U.tab : 'training';
   const header = tab === 'training'
     ? `<header class="top pad"><span class="brand"><span class="logo">${ICONS.bolt}</span>TrainApp</span>
       <button class="iconbtn round" data-act="settings" aria-label="Settings">${ICONS.gear}</button></header>`
-    : `<header class="top pad"><h1 class="ptitle">Results</h1>
+    : `<header class="top pad"><h1 class="ptitle">${TABS.find(t => t[0] === tab)[1]}</h1>
       <button class="iconbtn round" data-act="settings" aria-label="Settings">${ICONS.gear}</button></header>`;
   const sc = S.schedule, wk = sc?.days?.length ? weekDoneCount() : null;
   const subline = wk != null ? `${Math.min(wk, sc.days.length)} of ${sc.days.length} workouts this week` : did ? 'Nice work today. Keep it rolling.' : 'Ready to train?';
@@ -388,11 +481,11 @@ function renderHome() {
       <div><h1>Hey, ${esc(S.name)}</h1><p class="sub">${subline}</p></div>${dashes}
     </section>
     <div class="pad">${streakChips()}</div>
+    ${headPickRow()}
+    ${practiceSwitch()}
     ${levelBar(cur)}
     ${skillCard(cur)}
     ${gameDayRow()}
-    ${practiceLibrary()}
-    ${headCoachRow()}
     <section class="section pad stack">${weekStrip()}</section>`;
   const ts = testsOf();
   const results = `
@@ -401,15 +494,17 @@ function renderHome() {
     ${ts.length ? `<section class="section pad"><h2>All measurements</h2>${history()}</section>` : ''}
     ${benchSection()}
     ${badgesSection()}`;
-  $('#app').innerHTML = `${header}${tab === 'training' ? training : results}
+  $('#app').innerHTML = `${header}${tab === 'training' ? training : tab === 'practices' ? practiceLibrary() : tab === 'coaches' ? staffSection() : results}
     <p class="foot pad">Saved on this phone only.</p>
     <nav class="tabbar" aria-label="Main">
-      <button data-act="tab" data-tab="training" aria-current="${tab === 'training' ? 'page' : 'false'}">${ICONS.training}<span>Training</span></button>
-      <button data-act="tab" data-tab="results" aria-current="${tab === 'results' ? 'page' : 'false'}">${ICONS.trophy}<span>Results</span></button>
+      ${TABS.map(([id, name]) => `<button data-act="tab" data-tab="${id}" aria-current="${tab === id ? 'page' : 'false'}">${ICONS[id === 'results' ? 'trophy' : id]}<span>${name}</span></button>`).join('')}
     </nav>`;
   drawChart();
-  const tabs = $('.skilltabs'), at = tabs?.querySelector('[aria-selected=true]');
-  if (at) tabs.scrollLeft = at.offsetLeft - (tabs.clientWidth - at.offsetWidth) / 2;
+  /* keep the chosen practice in view in the sideways-scrolling rows */
+  document.querySelectorAll('.skilltabs, .pswitch').forEach(row => {
+    const at = row.querySelector('[aria-selected=true], [aria-pressed=true]');
+    if (at) row.scrollLeft = at.offsetLeft - (row.clientWidth - at.offsetWidth) / 2;
+  });
 }
 
 /* ---------- weekly schedule, re-test prompts, calendar reminders ---------- */
@@ -1275,7 +1370,7 @@ function stopwatchSheet() {
   });
 }
 
-const VIEWS = { gameday: renderGameDay, attempt: renderAttempt, measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone,
+const VIEWS = { practice: renderPractice, drill: renderDrill, gameday: renderGameDay, attempt: renderAttempt, measure: renderMeasurePage, guide: renderGuide, film: renderFilm, rec: renderRec, mark: renderMark, done: renderDone,
   equip: renderEquip, sched: renderSched, sdone: renderSchedDone, plan: renderPlan, coach: renderCoach, streak: renderStreak, brief: () => U.plan?.length ? renderBrief() : (U.view = 'plan', render()), play: () => P.results.length && U.plan ? renderPlay() : (U.view = 'plan', render()), wdone: renderWDone };
 
 function quitAttempts() {
@@ -1511,7 +1606,7 @@ function renderPlan() {
 }
 
 /* one safety line per practice; it changes when yesterday was already hard on the legs */
-const hardLegs = sk => /legs/.test(practice(sk)?.dose.hardOn || '');
+const hardLegs = sk => /legs|whole body/.test(practice(sk)?.dose.hardOn || '');
 function safetyNote(p) {
   const y = new Date(); y.setDate(y.getDate() - 1); const yk = dayKey(y);
   const twice = hardLegs(p.id) && S.workouts.some(w => dayKey(new Date(w.at)) === yk && hardLegs(w.skill || 'first-step'));
@@ -1534,7 +1629,7 @@ fetch(DRILL_DIR + 'index.json').then(r => r.ok ? r.json() : { drills: [] })
     const f = n => n ? `${DRILL_DIR}${id}/${n}` : null;
     MEDIA[id] = { video: m.status === 'ready' ? f(m.video) : null, poster: f(m.poster), title: m.title || '' };
   }).catch(() => {}))))
-  .then(() => { if (U.view === 'brief') render(); }).catch(() => {});
+  .then(() => { if (U.view === 'brief' || U.view === 'drill') render(); }).catch(() => {});
 
 /* the drill's coach clip: muted loop; if it can't load (offline), its poster stays */
 function clipTag(d, id) {
@@ -1579,17 +1674,15 @@ function coachChip(d) {
   return `<button class="br-coach" data-act="c-open" data-id="${esc(c.id)}" aria-label="Meet ${esc(coachName(c))}">
     ${face(c)}<span class="bc-txt"><b>${esc(coachName(c))}</b><small>${esc(c.role || '')}</small></span>${NEXT}</button>`;
 }
-function headCoachRow() {
-  const c = headCoach(); if (!c) return '';
-  return `<section class="section pad"><div class="shead"><h3>Your head coach</h3></div>
-    <button class="br-coach" data-act="c-open" data-id="${esc(c.id)}">${face(c)}<span class="bc-txt"><b>${esc(coachName(c))}</b><small>Your levels and your coaching staff</small></span>${NEXT}</button></section>`;
-}
-/* head coach page: the coaches, the practices each one leads and where the athlete stands in them */
+const coachRow = c => `<button class="br-coach" data-act="c-open" data-id="${esc(c.id)}">${face(c)}<span class="bc-txt"><b>${esc(coachName(c))}</b><small>${esc(c.role || '')}</small></span>${NEXT}</button>`;
+/* Coaches tab: the head coach, then each coach with the practices they lead and the athlete's level in them */
 function staffSection() {
-  return `<div class="cp-sec"><h3>Your coaching staff</h3>${COACHES.filter(c => !c.head).map(c => `<div class="staff">
-      <button class="br-coach" data-act="c-open" data-id="${esc(c.id)}">${face(c)}<span class="bc-txt"><b>${esc(coachName(c))}</b><small>${esc(c.role || '')}</small></span>${NEXT}</button>
-      ${READY.filter(sk => c.goals.includes(sk)).map(sk => { const lv = S.skillLv?.[sk];
-        return `<button class="staff-pr" data-act="pick" data-sk="${sk}"><span>${esc(practice(sk).name)}</span><b>${lv ? esc(tierName(lv.tier, sk)) : 'Not tested yet'}</b></button>`; }).join('')}</div>`).join('')}</div>`;
+  const h = headCoach();
+  if (!COACHES.length) return '<div class="pad"><div class="empty">Your coaches could not be loaded. Check your connection.</div></div>';
+  return `<section class="pad staffs">
+    ${h ? `<button class="hcard" data-act="c-open" data-id="${esc(h.id)}">${face(h)}<span class="bc-txt"><small>Your head coach</small><b>${esc(coachName(h))}</b><em>“${esc(h.motto)}”</em></span>${NEXT}</button>` : ''}
+    ${COACHES.filter(c => !c.head).map(c => `<div class="staff">${coachRow(c)}
+      ${READY.filter(sk => c.goals.includes(sk)).map(sk => `<button class="staff-pr" data-act="p-open" data-sk="${sk}"><span>${esc(practice(sk).name)}</span><b>${esc(levelText(sk))}</b></button>`).join('')}</div>`).join('')}</section>`;
 }
 function openCoach(id, then) { U.coach = id; U.coachThen = then; S.coachMet = { ...(S.coachMet || {}), [id]: new Date().toISOString() }; save(); U.view = 'coach'; render(); scrollTo(0, 0); }
 /* first session of a practice: meet the coach before the briefing */
@@ -1616,7 +1709,6 @@ function renderCoach() {
       ${c.motto ? `<blockquote class="cp-motto">“${esc(c.motto.replace(/^"|"$/g, ''))}”</blockquote>` : ''}
       ${c.story?.length ? `<div class="cp-sec"><h3>${their[0].toUpperCase() + their.slice(1)} story</h3>${c.story.map(s => `<p>${esc(s)}</p>`).join('')}</div>` : ''}
       ${c.expertise?.length ? `<div class="cp-chips">${c.expertise.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
-      ${c.head ? staffSection() : ''}
       ${drills.length ? `<div class="cp-sec"><h3>Drills ${they} ${they === 'they' ? 'lead' : 'leads'} <small>${drills.length}</small></h3>
         <ul class="cp-drills">${(all ? drills : drills.slice(0, 6)).map(d => `<li><span class="dicon">${drillArt(d.id)}</span>${esc(d.name)}</li>`).join('')}</ul>
         ${all ? '' : `<button class="linkbtn" data-act="c-all">Show all ${drills.length}</button>`}</div>` : ''}
@@ -1626,10 +1718,7 @@ function renderCoach() {
   </section>`;
 }
 function coachAction(act, a) {
-  if (act === 'c-open') { /* from the head coach's page, closing goes back to that page */
-    U.coachFrom = U.view === 'coach' ? { id: U.coach, then: U.coachThen } : null;
-    U.coachAll = false; U.coachSeen = true; openCoach(a.dataset.id, U.view === 'coach' ? U.coachThen : U.view || null); }
-  else if (act === 'c-close' && U.coachFrom) { const f = U.coachFrom; U.coachFrom = null; U.coachAll = false; openCoach(f.id, f.then); }
+  if (act === 'c-open') { U.coachAll = false; U.coachSeen = true; openCoach(a.dataset.id, U.view || null); }
   else if (act === 'c-close') { const then = U.coachThen; U.coach = null; U.coachAll = false; U.coachSeen = false; U.view = then || null; render(); scrollTo(0, 0); }
   else if (act === 'c-all') { U.coachAll = true; render(); }
   else if (act === 'c-replay') { const v = $('#c-vid'); if (v) { v.parentNode.classList.remove('ended'); v.currentTime = 0; v.play().catch(() => {}); } }
@@ -1932,7 +2021,7 @@ $('#app').addEventListener('click', e => {
   const act = a.dataset.act;
   if (a.dataset.sk && READY.includes(a.dataset.sk)) { if (U.sk !== a.dataset.sk) U.sel = null; U.sk = a.dataset.sk; }
   if (act === 'r-sk') { render(); return; }
-  if (act === 'pick') { U.view = null; U.tab = 'training'; U.coach = U.coachFrom = null; render(); scrollTo(0, 0); return; }
+  if (act === 'pick') { U.view = null; U.tab = 'training'; render(); scrollTo(0, 0); return; }
   if (act === 'measure') go('measure');
   else if (act === 'back') go(null);
   else if (act === 'sel') { U.sel = +a.dataset.i; render(); }
@@ -1940,6 +2029,7 @@ $('#app').addEventListener('click', e => {
   else if (act.startsWith('t-')) trainAction(act, a);
   else if (act.startsWith('s-')) schedAction(act, a);
   else if (act.startsWith('g-')) gameAction(act, a);
+  else if (/^[pd]-/.test(act)) libraryAction(act, a);
   else if (act.startsWith('c-')) coachAction(act, a);
   else if (act.startsWith('k-')) streakAction(act);
   else if (act === 'settings') settingsSheet();

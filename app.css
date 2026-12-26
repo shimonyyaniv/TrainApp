@@ -811,8 +811,9 @@ button.schip{cursor:pointer}
 /* ---------- practice library ---------- */
 .sk-group{font-size:15px;color:var(--mute);margin-top:10px}
 .sk-group:first-child{margin-top:0}
-.pt-group{margin:16px 0 8px;font-family:var(--f-body);font-size:13px;font-weight:600;color:var(--mute)}
-.shead+.pt-group{margin-top:0}
+.pt-group{margin:22px 0 10px}
+.pt-group:first-child{margin-top:0}
+.ptab,.staffs{padding-top:20px}
 .ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ptile{display:grid;justify-items:start;align-content:start;gap:2px;text-align:start;padding:14px;border-radius:var(--r-tile);background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .ptile .uicon{width:48px;height:48px;margin-bottom:8px}
@@ -821,7 +822,6 @@ button.schip{cursor:pointer}
 .pt-sub{font-size:13px;color:var(--orange)}
 .pt-coach{font-size:13px;color:var(--mute)}
 .ptile:last-child:nth-child(odd){grid-column:1/-1}
-.ptile.on{border-color:var(--orange)}
 .exart.ico{margin:-34px 0 -14px auto;width:132px;color:var(--orange-ink)}
 .testhead{display:flex;align-items:center;gap:14px}
 .bd-safe,.br-care{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:14px;line-height:1.4;color:var(--mute)}
@@ -839,6 +839,46 @@ button.schip{cursor:pointer}
 .br-coach .face{width:44px;height:44px;border-radius:22px;flex:none;display:grid;place-items:center;background:var(--card2);color:var(--orange);font-family:var(--f-head);font-weight:700;font-size:16px;box-shadow:0 0 0 2px var(--orange)}
 .cp-hero:has(.cp-initials){height:300px}
 .cp-initials{position:absolute;inset:0;padding-bottom:110px;display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:72px;letter-spacing:-3px;color:var(--orange);background:var(--card2)}
-.staff{display:grid;gap:2px;margin-bottom:8px}
+.staffs{display:grid;gap:14px}
+.staff{display:grid;gap:2px}
 .staff-pr{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;padding:0 14px 0 66px;font-size:15px;color:var(--mute);text-align:start;border:0;background:none}
 .staff-pr b{font-size:14px;font-weight:600;color:var(--ink)}
+
+/* ---------- four tabs, practice page, drill page ---------- */
+.tabbar{grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:12px}
+.pswitch{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:relative;padding:4px max(18px,env(safe-area-inset-right)) 14px max(18px,env(safe-area-inset-left))}
+.pswitch::-webkit-scrollbar{display:none}
+.pswitch button{flex:none;width:78px;display:grid;justify-items:center;gap:4px;padding:10px 4px 8px;border-radius:var(--r-btn);background:var(--card);border:1px solid var(--line);color:var(--mute);font-size:12px;font-weight:600}
+.pswitch svg{width:28px;height:28px}
+.pswitch [aria-pressed=true]{border-color:var(--orange);color:var(--orange)}
+.br-coach.hpick{margin:12px 0}
+.hpick .bc-txt{gap:1px}
+.hcard{display:flex;align-items:center;gap:16px;width:100%;padding:18px;border-radius:var(--r-card);border:0;background:var(--orange);color:var(--orange-ink);text-align:start}
+.hcard .face,.hcard img{width:64px;height:64px;border-radius:32px;flex:none;display:grid;place-items:center;object-fit:cover;background:var(--orange-ink);color:var(--orange);font-family:var(--f-head);font-weight:700;font-size:24px}
+.hcard .bc-txt{flex:1;display:grid;gap:2px}
+.hcard small{font-size:13px;font-weight:600}
+.hcard b{font-family:var(--f-head);font-size:20px;line-height:1.15}
+.hcard em{font-style:normal;font-size:14px}
+.hcard>svg{width:20px;height:20px;flex:none}
+.prpage{display:grid;gap:14px;padding-top:10px;padding-bottom:14px}
+.prpage h2{margin-top:10px}
+.prhero{position:relative;padding:20px;border-radius:var(--r-card);background:var(--orange);color:var(--orange-ink);display:grid;gap:10px}
+.prhero p{font-size:17px;font-weight:600;line-height:1.35}
+.prart svg{width:56px;height:56px;display:block}
+.prfacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.prfacts>div{padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;gap:4px;align-content:start}
+.prfacts span{font-size:12px;color:var(--mute)}
+.prfacts b{font-size:14px;font-weight:600;line-height:1.35}
+.pcats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}
+.pcats::-webkit-scrollbar{display:none}
+.pcats .chip{flex:none;font-size:14px;padding:0 14px}
+.ddots{display:inline-flex;gap:3px;font-style:normal;flex:none;padding-inline-end:4px}
+.ddots s{width:6px;height:6px;border-radius:3px;background:var(--line)}
+.ddots s.on{background:var(--orange)}
+.dlevels{display:grid;gap:8px}
+.dlevels>div{display:flex;gap:14px;align-items:center;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.dlevels>div.on{border-color:var(--orange)}
+.dlevels b{font-family:var(--f-head);font-size:20px;color:var(--orange)}
+.dlevels span{display:grid;font-size:15px}
+.dlevels small{font-size:13px;color:var(--mute)}
+.br-body a{color:var(--orange)}
