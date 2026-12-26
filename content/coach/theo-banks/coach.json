@@ -22,8 +22,8 @@
     "He was not the most talented player on any team, so he became the fittest one.",
     "Now he teaches players to go hard, recover fast and go again."
   ],
-  "avatar": null,
-  "image": null,
+  "avatar": "avatar.jpg",
+  "image": "still.jpg",
   "intro": {
     "status": "none",
     "video": "intro.mp4",
@@ -35,5 +35,5 @@
   },
   "profile": "../theo-banks.md",
   "prompt": "prompt.md",
-  "reference": null
+  "reference": "reference.webp"
 }
