@@ -20,8 +20,8 @@
     "He has seen talent burn out in March and quiet workers become captains.",
     "He plans the whole season, picks the right coach for each day and stays with the athlete the whole way."
   ],
-  "avatar": null,
-  "image": null,
+  "avatar": "avatar.jpg",
+  "image": "still.jpg",
   "intro": {
     "status": "none",
     "video": "intro.mp4",
@@ -33,6 +33,6 @@
   },
   "profile": "../sam-whitaker.md",
   "prompt": "prompt.md",
-  "reference": null,
+  "reference": "reference.webp",
   "head": true
 }
