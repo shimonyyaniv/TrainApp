@@ -23,8 +23,8 @@
     "She got there slowly: three years of patient strength work after her first coach rushed her into a knee injury.",
     "Now she builds players from the floor up, one clean rep at a time."
   ],
-  "avatar": null,
-  "image": null,
+  "avatar": "avatar.jpg",
+  "image": "still.jpg",
   "intro": {
     "status": "none",
     "video": "intro.mp4",
@@ -36,5 +36,5 @@
   },
   "profile": "../maya-cole.md",
   "prompt": "prompt.md",
-  "reference": null
+  "reference": "reference.webp"
 }
