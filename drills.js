@@ -8,7 +8,7 @@
     levels               3 levels, each { label, sets, work, rest, note }  (work/rest in seconds)
     cue                  optional in-set cue: 'beep' (one random GO), 'beeps' (repeated random GOs),
                          'arrow' (random left/right), 'arrow4' (random forward/back/left/right)
-    source               where the drill comes from
+    source               where the drill comes from; keep content/drills/SOURCES.md in step
 */
 const EQUIPMENT = [
   { id: 'space', name: 'Room to sprint 10 m', short: 'Space' },
@@ -39,6 +39,7 @@ const SRC = {
   jumpfx: 'Plyometric training meta-analyses, basketball (2021, 2024, 2026): strongest effect on vertical jump',
   depth: 'NSCA, Essentials of Strength Training and Conditioning (depth jumps and landing progressions)',
   strength: 'NSCA, Essentials of Strength Training and Conditioning (single-leg and isometric work)',
+  none: 'No published source recorded yet (see content/drills/SOURCES.md)',
   pregame: 'Common basketball pre-game warm-up routine (dynamic warm-up, ball work, form shooting)',
 };
 
@@ -186,14 +187,14 @@ const DRILLS = [
       { label: 'Walk-through both sides', sets: 3, work: 20, rest: 30 },
       { label: 'Full speed, 2 dribbles', sets: 4, work: 15, rest: 40 },
       { label: 'Full speed to a layup', sets: 5, work: 15, rest: 45 }],
-    source: SRC.steps },
+    source: SRC.none },
   { id: 'crossstep', name: 'Crossover step starts', cat: 'footwork', trains: ['first-step', 'lateral'], goals: ['first-step'], equip: ['space'],
     how: ['Stance, feet shoulder width.', 'Turn your hips and cross the far leg over.', 'Sprint 5 m diagonally.'],
     levels: [
       { label: 'Both sides, controlled', sets: 3, work: 15, rest: 40 },
       { label: 'Full speed, alternate sides', sets: 4, work: 12, rest: 45 },
       { label: 'From triple threat with a ball', sets: 5, work: 12, rest: 45 }],
-    source: SRC.steps },
+    source: SRC.none },
   { id: 'slidesprint', name: 'Slide to sprint', cat: 'footwork', trains: ['first-step', 'lateral', 'acceleration'], goals: ['first-step', 'defense'], equip: ['space'],
     how: ['Defensive stance.', 'Two quick slides.', 'Open the hips and sprint 5 m.'],
     levels: [

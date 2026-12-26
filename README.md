@@ -47,6 +47,7 @@ Design: see [DESIGN.md](DESIGN.md) (the "Night" design system: dark, lime accent
 53 drills, 22 of them for Jump High and 9 just for the game day warm-up. Each drill has: category, what it trains, goals, equipment, how-to steps, 3 levels (sets, work, rest) and a source.
 Sources: NSCA *Developing Speed* (ed. Ian Jeffreys), NSCA *Developing Agility and Quickness* 2nd ed. (ed. Jay Dawes),
 NSCA Kinetic Select, and meta-analyses on plyometric and resisted-sprint training. Descriptions are our own words.
+The source of every drill, and how well it has been checked, is in [content/drills/SOURCES.md](content/drills/SOURCES.md).
 
 ## Drill content (`content/drills/`)
 Drills with their own media get a folder by drill id: `drill.json` (status, video, poster, cues, notes), `video.mp4`,
