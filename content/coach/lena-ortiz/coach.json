@@ -24,8 +24,8 @@
     "She learned the quiet work nobody posts about, and then played four full seasons without missing a night.",
     "Now she keeps players on the court."
   ],
-  "avatar": null,
-  "image": null,
+  "avatar": "avatar.jpg",
+  "image": "still.jpg",
   "intro": {
     "status": "none",
     "video": "intro.mp4",
@@ -37,5 +37,5 @@
   },
   "profile": "../lena-ortiz.md",
   "prompt": "prompt.md",
-  "reference": null
+  "reference": "reference.webp"
 }
