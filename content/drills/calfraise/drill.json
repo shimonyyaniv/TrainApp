@@ -1,0 +1,21 @@
+{
+  "id": "calfraise",
+  "title": "Single-leg calf raises",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Stand on one leg, lightly touching a wall or door for balance.",
+    "Rise as high as you can on the ball of the foot.",
+    "Lower slowly."
+  ],
+  "notes": "Made in Muse on 2026-12-21. Single-leg raises at the wall, fingertips for balance, full rise and slow lower; ends facing camera with his nod.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 3
+}
