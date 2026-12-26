@@ -1,0 +1,21 @@
+{
+  "id": "kneelstart",
+  "title": "Half-kneeling starts",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Kneel on one knee, front foot flat",
+    "Explode up and forward, sprint 5 m",
+    "Switch the front leg every rep"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Two half-kneeling starts, one per leg, each exploding into a 5 m sprint with forward lean; walk-back between reps, resets tall facing camera. Note: in pure side profile the front-leg swap reads subtly on screen. Worker used a second take to make the swap cleaner (the chunk spare generation).",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 2
+}
