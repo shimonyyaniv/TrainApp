@@ -1,0 +1,39 @@
+{
+  "id": "nia-brooks",
+  "name": "Nia Brooks",
+  "role": "Defense coach",
+  "pronouns": [
+    "she",
+    "her",
+    "her"
+  ],
+  "goals": [
+    "defense"
+  ],
+  "expertise": [
+    "Stance",
+    "Slides",
+    "Closeouts",
+    "Recovering to the ball"
+  ],
+  "motto": "Stay low. Stay in front.",
+  "story": [
+    "Former defensive stopper who always asked for the other team's best scorer.",
+    "She was undersized at every level, so she learned to win with her feet and her eyes.",
+    "Now she teaches players to love the part of the game nobody claps for."
+  ],
+  "avatar": null,
+  "image": null,
+  "intro": {
+    "status": "none",
+    "video": "intro.mp4",
+    "poster": null,
+    "durationSeconds": 10,
+    "aspectRatio": "9:16",
+    "width": 720,
+    "height": 1280
+  },
+  "profile": "../nia-brooks.md",
+  "prompt": "prompt.md",
+  "reference": null
+}

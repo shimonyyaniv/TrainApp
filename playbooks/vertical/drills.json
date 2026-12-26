@@ -1,0 +1,1668 @@
+{
+  "practice": "vertical",
+  "drills": [
+    {
+      "id": "snapdown",
+      "name": "Snap-downs",
+      "cat": "warmup",
+      "goals": [
+        "vertical",
+        "prevention"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [],
+      "how": [
+        "Rise up on your toes, arms high.",
+        "Snap your arms down and drop fast into a quarter squat.",
+        "Stick it: chest up, knees over toes. This teaches landing."
+      ],
+      "levels": [
+        {
+          "label": "Slow and controlled",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Fast snap, stick 2 s",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Snap-down into a jump",
+          "sets": 2,
+          "work": 20,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Essentials of Strength Training and Conditioning (depth jumps and landing progressions)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "armsback",
+        "props": [
+          "ground",
+          "arrowDown"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "cmj",
+      "name": "Max countermovement jumps",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [],
+      "how": [
+        "Feet hip width.",
+        "Quick dip, big arm swing, jump as high as you can.",
+        "Land soft, reset fully. Every rep is a max effort."
+      ],
+      "levels": [
+        {
+          "label": "3 max jumps, full reset",
+          "sets": 3,
+          "work": 15,
+          "rest": 60
+        },
+        {
+          "label": "5 max jumps, full reset",
+          "sets": 3,
+          "work": 20,
+          "rest": 75
+        },
+        {
+          "label": "3 jumps, minimal ground time",
+          "sets": 4,
+          "work": 15,
+          "rest": 75
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "glutes",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analyses, basketball (2021, 2024, 2026): strongest effect on vertical jump",
+        "match": "supports",
+        "also": {
+          "title": "Figueira et al., PLoS One 2025: repeated countermovement jump",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12036856/"
+        }
+      },
+      "icon": {
+        "pose": "jump",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "tuck",
+      "name": "Tuck jumps",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [],
+      "how": [
+        "Jump straight up.",
+        "Pull your knees up to your chest at the top.",
+        "Land soft on the balls of your feet and go again."
+      ],
+      "levels": [
+        {
+          "label": "Single tuck, stick the landing",
+          "sets": 3,
+          "work": 15,
+          "rest": 45
+        },
+        {
+          "label": "Continuous tucks",
+          "sets": 3,
+          "work": 15,
+          "rest": 45
+        },
+        {
+          "label": "Continuous, highest knees",
+          "sets": 4,
+          "work": 15,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "calves",
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analysis, youth basketball (Frontiers in Physiology, 2024)",
+        "match": "supports",
+        "also": {
+          "title": "Figueira et al., PLoS One 2025: double-leg tuck jump",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12036856/"
+        }
+      },
+      "icon": {
+        "pose": "tuck",
+        "props": [
+          "ground",
+          "hopTicks"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "approach",
+      "name": "Approach jumps",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Take 3 steps, the last two quick (right-left or left-right).",
+        "Plant both feet, arms swing back.",
+        "Explode up and reach as high as you can."
+      ],
+      "levels": [
+        {
+          "label": "1-step approach",
+          "sets": 3,
+          "work": 15,
+          "rest": 45
+        },
+        {
+          "label": "3-step approach",
+          "sets": 4,
+          "work": 15,
+          "rest": 60
+        },
+        {
+          "label": "3-step approach, reach for the rim",
+          "sets": 5,
+          "work": 15,
+          "rest": 60,
+          "note": "Use a hoop if you have one"
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "glutes",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analyses, basketball (2021, 2024, 2026): strongest effect on vertical jump",
+        "match": "supports"
+      },
+      "icon": {
+        "pose": "jump",
+        "props": [
+          "ground",
+          "speed"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "onefoot",
+      "name": "One-foot take-offs",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Like a layup: 2–3 steps in.",
+        "Take off from one foot, drive the other knee up hard.",
+        "Reach high. Switch take-off foot each set."
+      ],
+      "levels": [
+        {
+          "label": "Walk-in, knee drive",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "3-step run-up",
+          "sets": 4,
+          "work": 20,
+          "rest": 45
+        },
+        {
+          "label": "Full run-up, max height",
+          "sets": 4,
+          "work": 20,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "calves",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analyses, basketball (2021, 2024, 2026): strongest effect on vertical jump",
+        "match": "supports"
+      },
+      "icon": {
+        "pose": "layup",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "boxjump",
+      "name": "Box jumps",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Stand a foot from the box.",
+        "Dip, swing your arms and jump up onto it.",
+        "Land soft and tall. Step down, never jump down."
+      ],
+      "levels": [
+        {
+          "label": "Low box, stick it",
+          "sets": 3,
+          "work": 15,
+          "rest": 45,
+          "note": "3 jumps per set"
+        },
+        {
+          "label": "Higher box",
+          "sets": 4,
+          "work": 15,
+          "rest": 60
+        },
+        {
+          "label": "From a half-kneeling start",
+          "sets": 4,
+          "work": 15,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Essentials of Strength Training and Conditioning (depth jumps and landing progressions)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "broad",
+        "props": [
+          "ground",
+          "trail"
+        ],
+        "gear": [
+          "box:30,31,12,10"
+        ]
+      }
+    },
+    {
+      "id": "depth",
+      "name": "Drop jumps",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Stand on a low box (knee height or lower).",
+        "Step off, land on both feet.",
+        "Level 2+: bounce straight up the moment you land."
+      ],
+      "levels": [
+        {
+          "label": "Drop and stick the landing",
+          "sets": 3,
+          "work": 15,
+          "rest": 45
+        },
+        {
+          "label": "Drop and jump up",
+          "sets": 3,
+          "work": 15,
+          "rest": 60,
+          "note": "3 reps per set"
+        },
+        {
+          "label": "Drop and max jump, fastest contact",
+          "sets": 4,
+          "work": 15,
+          "rest": 75
+        }
+      ],
+      "tags": {
+        "difficulty": 5,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "calves",
+          "knees"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 14,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ],
+        "supervise": true
+      },
+      "source": {
+        "title": "NSCA, Essentials of Strength Training and Conditioning (depth jumps and landing progressions)",
+        "match": "book",
+        "also": {
+          "title": "Figueira et al., PLoS One 2025: jump from box",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12036856/"
+        }
+      },
+      "icon": {
+        "pose": "crouch",
+        "props": [
+          "ground",
+          "arrowDown"
+        ],
+        "gear": [
+          "box:2,30,10,11"
+        ]
+      }
+    },
+    {
+      "id": "rimtouch",
+      "name": "Repeated rim touches",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "hoop"
+      ],
+      "how": [
+        "Stand under the rim (or the net, or the backboard).",
+        "Jump and touch as high as you can.",
+        "Land and go straight back up."
+      ],
+      "levels": [
+        {
+          "label": "Touch the net, reset each time",
+          "sets": 3,
+          "work": 15,
+          "rest": 45
+        },
+        {
+          "label": "Continuous touches",
+          "sets": 3,
+          "work": 20,
+          "rest": 60
+        },
+        {
+          "label": "Alternate hands, continuous",
+          "sets": 4,
+          "work": 20,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "calves",
+          "quads",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee",
+          "shoulder"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analysis, youth basketball (Frontiers in Physiology, 2024)",
+        "match": "supports"
+      },
+      "icon": {
+        "pose": "reach",
+        "props": [
+          "ground",
+          "hoopR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "wallsit",
+      "name": "Wall sit",
+      "cat": "strength",
+      "goals": [
+        "vertical",
+        "strength",
+        "prevention"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Back against the wall, slide down until knees are bent about 90°.",
+        "Feet flat, knees over ankles.",
+        "Hold. Push your back into the wall."
+      ],
+      "levels": [
+        {
+          "label": "Hold 30 s",
+          "sets": 2,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "Hold 45 s",
+          "sets": 2,
+          "work": 45,
+          "rest": 30
+        },
+        {
+          "label": "Single leg, 20 s each",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Essentials of Strength Training and Conditioning (single-leg and isometric work)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "wallsit",
+        "props": [
+          "ground",
+          "wallL",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "ju-stepstretch",
+      "name": "Alternate-leg push-off",
+      "cat": "warmup",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "One foot on a low box, one on the floor.",
+        "Push off and switch feet in the air.",
+        "Stay tall and light."
+      ],
+      "levels": [
+        {
+          "label": "Slow steps",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Quick switches",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Higher push-offs",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "low",
+        "body": [
+          "calves",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/246/alternate-leg-push-off/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "boxstep",
+        "props": [
+          "ground",
+          "hopTicks"
+        ],
+        "gear": [
+          "box:20,30,14,11"
+        ]
+      }
+    },
+    {
+      "id": "ju-reach",
+      "name": "Jump and reach",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Stand side-on to a wall.",
+        "Dip, swing, jump and tap the wall as high as you can.",
+        "Land soft on both feet and reset."
+      ],
+      "levels": [
+        {
+          "label": "3 jumps per set",
+          "sets": 3,
+          "work": 15,
+          "rest": 45
+        },
+        {
+          "label": "4 jumps per set",
+          "sets": 4,
+          "work": 15,
+          "rest": 60
+        },
+        {
+          "label": "5 jumps, beat your mark",
+          "sets": 4,
+          "work": 20,
+          "rest": 75
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "glutes",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/176/jump-and-reach/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "reach",
+        "props": [
+          "ground",
+          "wallR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "ju-pause",
+      "name": "Pause squat jump",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [],
+      "how": [
+        "Sink into a half squat and hold it 3 seconds.",
+        "Jump straight up with no extra dip.",
+        "This builds power without the bounce."
+      ],
+      "levels": [
+        {
+          "label": "3 jumps per set",
+          "sets": 3,
+          "work": 20,
+          "rest": 45
+        },
+        {
+          "label": "4 jumps per set",
+          "sets": 3,
+          "work": 25,
+          "rest": 60
+        },
+        {
+          "label": "5 jumps per set",
+          "sets": 4,
+          "work": 25,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "plyo1",
+        "title": "NSCA: Plyometric Training",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/plyometric-training/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "crouch",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "ju-latcone",
+      "name": "Side cone jumps",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "cones"
+      ],
+      "how": [
+        "Stand next to a low cone, feet together.",
+        "Jump sideways over it and land soft.",
+        "Knees stay over your toes on every landing."
+      ],
+      "levels": [
+        {
+          "label": "Stick each landing",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Back and forth, no pause",
+          "sets": 3,
+          "work": 12,
+          "rest": 50
+        },
+        {
+          "label": "A line of 4 cones",
+          "sets": 4,
+          "work": 12,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/120/lateral-cone-jumps/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "tuck",
+        "props": [
+          "ground",
+          "cone",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "ju-fwdcone",
+      "name": "Forward cone jumps",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "cones"
+      ],
+      "how": [
+        "Line up 4 low cones about 1 m apart.",
+        "Jump over each one, both feet together.",
+        "Land soft and go again."
+      ],
+      "levels": [
+        {
+          "label": "Stick each landing",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Small reset between jumps",
+          "sets": 3,
+          "work": 12,
+          "rest": 50
+        },
+        {
+          "label": "No pause",
+          "sets": 4,
+          "work": 10,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "glutes",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/118/forward-cone-jumps/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "broad",
+        "props": [
+          "ground",
+          "cones"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "ju-block",
+      "name": "Block jumps",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Stand facing a wall, hands at your shoulders.",
+        "Quick dip, then jump and reach both hands high.",
+        "Land on both feet, step sideways and go again."
+      ],
+      "levels": [
+        {
+          "label": "On the spot",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "One side step each time",
+          "sets": 3,
+          "work": 20,
+          "rest": 50
+        },
+        {
+          "label": "Two fast side steps",
+          "sets": 4,
+          "work": 20,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "plyo2",
+        "title": "NSCA: Plyometric Exercises",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/plyometric-exercises/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "reach",
+        "props": [
+          "ground",
+          "wallR",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "ju-depthbox",
+      "name": "Drop jump to box",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "You need two boxes and a coach watching.",
+        "Step off the low one and land on both feet.",
+        "Jump up onto the second box straight away."
+      ],
+      "levels": [
+        {
+          "label": "Drop and stick, no jump",
+          "sets": 3,
+          "work": 12,
+          "rest": 60,
+          "note": "3 reps per set"
+        },
+        {
+          "label": "Low boxes, 3 reps",
+          "sets": 3,
+          "work": 15,
+          "rest": 75
+        },
+        {
+          "label": "Faster contact, 4 reps",
+          "sets": 4,
+          "work": 15,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 5,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "glutes",
+          "calves",
+          "knees"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 14,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ],
+        "supervise": true
+      },
+      "source": {
+        "ref": "d1",
+        "title": "NSCA Coach 3.1: Methods for Screening and Preventing Common Injuries in Division I Basketball Players",
+        "url": "https://nsca.com/contentassets/9dab08fc28274f3ba1d76af31bbbe40b/coach3.1-screening_and_preventing_common_injuries_in_division_i_basketball_players.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "crouch",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": [
+          "box:3,30,11,11",
+          "box:31,31,11,10"
+        ]
+      }
+    },
+    {
+      "id": "ju-seatedbox",
+      "name": "Seated box jump",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Sit on a bench with a low box in front of you.",
+        "Rock forward and jump onto the box.",
+        "Stand tall, then step down."
+      ],
+      "levels": [
+        {
+          "label": "Stand up fast, no jump",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Low box",
+          "sets": 3,
+          "work": 15,
+          "rest": 50
+        },
+        {
+          "label": "Higher box",
+          "sets": 4,
+          "work": 15,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "wallsit",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": [
+          "box:3,30,11,11",
+          "box:31,31,11,10"
+        ]
+      }
+    },
+    {
+      "id": "ju-latbound",
+      "name": "Single-leg push-off",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "One foot on the box, the other on the floor.",
+        "Drive through the box foot and jump straight up.",
+        "Land on the same foot. Switch legs each set."
+      ],
+      "levels": [
+        {
+          "label": "Drive and rise, no jump",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Small jump",
+          "sets": 4,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Max height",
+          "sets": 4,
+          "work": 15,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "glutes",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/230/single-leg-push-off/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "boxstep",
+        "props": [
+          "ground",
+          "speed"
+        ],
+        "gear": [
+          "box:20,30,14,11"
+        ]
+      }
+    },
+    {
+      "id": "ju-mbthrow",
+      "name": "Overhead ball throw",
+      "cat": "power",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "medball",
+        "space"
+      ],
+      "how": [
+        "Hold a light medicine ball low, hips back.",
+        "Explode up and throw it high behind you.",
+        "Look first: nobody behind you."
+      ],
+      "levels": [
+        {
+          "label": "Slow, learn the path",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "4 hard throws",
+          "sets": 3,
+          "work": 20,
+          "rest": 50
+        },
+        {
+          "label": "5 throws for distance",
+          "sets": 4,
+          "work": 20,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "low",
+        "body": [
+          "glutes",
+          "shoulders",
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "shoulder",
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "plyo1",
+        "title": "NSCA: Plyometric Training",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/plyometric-training/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "armsback",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": [
+          "medhigh"
+        ]
+      }
+    },
+    {
+      "id": "ju-stepknee",
+      "name": "Step-up with knee drive",
+      "cat": "strength",
+      "goals": [
+        "vertical",
+        "strength"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Whole foot on a knee-high box.",
+        "Drive up and bring the other knee to hip height.",
+        "Lower slowly. Switch legs halfway."
+      ],
+      "levels": [
+        {
+          "label": "Bodyweight",
+          "sets": 2,
+          "work": 40,
+          "rest": 30
+        },
+        {
+          "label": "3 s down",
+          "sets": 3,
+          "work": 40,
+          "rest": 40
+        },
+        {
+          "label": "Hold dumbbells if you have them",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "knee",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": [
+          "box:20,30,14,11"
+        ]
+      }
+    },
+    {
+      "id": "ju-soleus",
+      "name": "Bent-knee calf raise",
+      "cat": "strength",
+      "goals": [
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Hands on a wall, knees bent and staying bent.",
+        "Rise onto the balls of your feet.",
+        "Lower for 3 seconds."
+      ],
+      "levels": [
+        {
+          "label": "Two feet",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "Two feet up, one foot down",
+          "sets": 3,
+          "work": 30,
+          "rest": 25
+        },
+        {
+          "label": "One foot, switch halfway",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "aaosfoot",
+        "title": "American Academy of Orthopaedic Surgeons: Foot and Ankle Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/foot-and-ankle-conditioning-program",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "squat",
+        "props": [
+          "ground",
+          "arrowUp",
+          "pauseL"
+        ],
+        "gear": []
+      }
+    }
+  ]
+}

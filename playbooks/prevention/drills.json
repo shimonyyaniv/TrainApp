@@ -1,0 +1,2793 @@
+{
+  "practice": "prevention",
+  "drills": [
+    {
+      "id": "pr-run",
+      "name": "Build-up forward run",
+      "cat": "warmup",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Run the length of your space at an easy pace.",
+        "Land softly under your body.",
+        "A little faster every trip."
+      ],
+      "levels": [
+        {
+          "label": "Easy",
+          "sets": 2,
+          "work": 20,
+          "rest": 15
+        },
+        {
+          "label": "Medium",
+          "sets": 2,
+          "work": 20,
+          "rest": 15
+        },
+        {
+          "label": "Up to 80%",
+          "sets": 3,
+          "work": 20,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "low",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "shield"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-zigback",
+      "name": "Backward zig-zag shuffle",
+      "cat": "warmup",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Shuffle backward on a diagonal, 3 steps.",
+        "Open your hips and go the other way.",
+        "Stay low, eyes up."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 2,
+          "work": 20,
+          "rest": 15
+        },
+        {
+          "label": "Quicker",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "With carioca steps",
+          "sets": 3,
+          "work": 20,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "low",
+        "body": [
+          "hips",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "backpedal",
+        "props": [
+          "ground",
+          "zig"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-hipout",
+      "name": "Hip out, hip in",
+      "cat": "warmup",
+      "goals": [
+        "prevention",
+        "mobility"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Jog a few steps, lift one knee and turn it out.",
+        "Next time, lift it out and turn it in.",
+        "Stand tall and do not lean."
+      ],
+      "levels": [
+        {
+          "label": "Walking",
+          "sets": 2,
+          "work": 25,
+          "rest": 10
+        },
+        {
+          "label": "Jogging",
+          "sets": 2,
+          "work": 25,
+          "rest": 15
+        },
+        {
+          "label": "Jogging, bigger circles",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "fifa",
+        "title": "FIFA, hosted by Washington University Orthopedics: FIFA 11+ injury prevention booklet",
+        "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "knee",
+        "props": [
+          "ground",
+          "shield"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-stand",
+      "name": "Single-leg stand",
+      "cat": "balance",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Stand on one leg, knee soft.",
+        "Hips level, big toe pressed down.",
+        "Switch legs halfway."
+      ],
+      "levels": [
+        {
+          "label": "Eyes open",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "Arms crossed",
+          "sets": 2,
+          "work": 60,
+          "rest": 10
+        },
+        {
+          "label": "Eyes closed",
+          "sets": 3,
+          "work": 40,
+          "rest": 15
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "ankles",
+          "feet"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/112/single-leg-stand/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "oneleg",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-rotate",
+      "name": "Balance with rotation",
+      "cat": "balance",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Stand on one leg.",
+        "Turn your chest left and right slowly.",
+        "The knee stays over your toes."
+      ],
+      "levels": [
+        {
+          "label": "Small turns",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "Big turns",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "Hold a ball out in front",
+          "sets": 3,
+          "work": 40,
+          "rest": 15
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "ankles",
+          "hips",
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "airplane",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-toss",
+      "name": "Balance and catch",
+      "cat": "balance",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "ball",
+        "wall"
+      ],
+      "how": [
+        "Stand on one leg facing a wall.",
+        "Pass the ball to the wall and catch it.",
+        "Stay balanced. Switch legs halfway."
+      ],
+      "levels": [
+        {
+          "label": "Chest passes",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "Passes to each side",
+          "sets": 3,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "Small hop as you catch",
+          "sets": 3,
+          "work": 40,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "ankles",
+          "knees"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "oneleg",
+        "props": [
+          "ground",
+          "wallR"
+        ],
+        "gear": [
+          "ballin"
+        ]
+      }
+    },
+    {
+      "id": "pr-ballroll",
+      "name": "Balance and ball roll",
+      "cat": "balance",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "ball"
+      ],
+      "how": [
+        "Stand on one leg.",
+        "Roll the ball around your foot with your hand.",
+        "Hinge from the hip, back flat. Switch legs."
+      ],
+      "levels": [
+        {
+          "label": "Half circle",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "Full circle",
+          "sets": 2,
+          "work": 50,
+          "rest": 15
+        },
+        {
+          "label": "Both directions",
+          "sets": 3,
+          "work": 50,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "ankles",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "airplane",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "ballfloor"
+        ]
+      }
+    },
+    {
+      "id": "pr-testpartner",
+      "name": "Push your partner",
+      "cat": "balance",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "partner"
+      ],
+      "how": [
+        "Both of you stand on one leg, an arm's length apart.",
+        "Try to tip each other with small pushes.",
+        "Knee over toes the whole time. Switch legs."
+      ],
+      "levels": [
+        {
+          "label": "Gentle",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "Stronger",
+          "sets": 2,
+          "work": 50,
+          "rest": 15
+        },
+        {
+          "label": "From different sides",
+          "sets": 3,
+          "work": 50,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "ankles",
+          "hips",
+          "core"
+        ],
+        "with": "partner",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "fifa",
+        "title": "FIFA, hosted by Washington University Orthopedics: FIFA 11+ injury prevention booklet",
+        "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "oneleg",
+        "props": [
+          "ground",
+          "person"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-yreach",
+      "name": "Y reach",
+      "cat": "balance",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Stand on one leg.",
+        "Reach the other foot forward, back and out, then back and across.",
+        "Touch lightly and return. This is also your test."
+      ],
+      "levels": [
+        {
+          "label": "Short reaches",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "Longer reaches",
+          "sets": 3,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "Hands on hips, max reach",
+          "sets": 3,
+          "work": 50,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "ankles",
+          "knees",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "plisky",
+        "title": "J. Orthop. Sports Phys. Ther., 2006: Star Excursion Balance Test as a predictor of injury in high school basketball players",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17193868/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "yreach",
+        "props": [
+          "ground",
+          "wye"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-linejump",
+      "name": "Single-leg line jumps",
+      "cat": "land",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Stand on one leg by a line.",
+        "Jump forward and back over it.",
+        "Land soft with a bent knee. Switch legs halfway."
+      ],
+      "levels": [
+        {
+          "label": "Forward and back, 10 each",
+          "sets": 2,
+          "work": 25,
+          "rest": 30
+        },
+        {
+          "label": "Side to side, 10 each",
+          "sets": 2,
+          "work": 25,
+          "rest": 30
+        },
+        {
+          "label": "Mix both, 15 each",
+          "sets": 3,
+          "work": 30,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "ankles",
+          "calves",
+          "knees"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "oneleg",
+        "props": [
+          "ground",
+          "line",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-skate",
+      "name": "Skate jumps, stick it",
+      "cat": "land",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Jump sideways from one leg to the other.",
+        "Land soft and freeze for 2 seconds.",
+        "Knee over toes, never falling in."
+      ],
+      "levels": [
+        {
+          "label": "Short jumps",
+          "sets": 2,
+          "work": 25,
+          "rest": 30
+        },
+        {
+          "label": "Longer",
+          "sets": 3,
+          "work": 25,
+          "rest": 35
+        },
+        {
+          "label": "Longer, touch the floor",
+          "sets": 3,
+          "work": 30,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "knees",
+          "glutes",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "skater",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-droplanding",
+      "name": "Drop landing",
+      "cat": "land",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Step off a low box. Do not jump.",
+        "Land on both feet, quietly.",
+        "Hold 2 seconds. Knees apart, chest up."
+      ],
+      "levels": [
+        {
+          "label": "Low step",
+          "sets": 2,
+          "work": 20,
+          "rest": 40,
+          "note": "4 reps per set"
+        },
+        {
+          "label": "Low box",
+          "sets": 3,
+          "work": 20,
+          "rest": 45,
+          "note": "4 reps per set"
+        },
+        {
+          "label": "Land on one foot, low step",
+          "sets": 3,
+          "work": 20,
+          "rest": 50,
+          "note": "3 each leg"
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "high",
+        "body": [
+          "knees",
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "d1",
+        "title": "NSCA Coach 3.1: Methods for Screening and Preventing Common Injuries in Division I Basketball Players",
+        "url": "https://nsca.com/contentassets/9dab08fc28274f3ba1d76af31bbbe40b/coach3.1-screening_and_preventing_common_injuries_in_division_i_basketball_players.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "crouch",
+        "props": [
+          "ground",
+          "arrowDown",
+          "hopTicks"
+        ],
+        "gear": [
+          "box:3,30,11,11"
+        ]
+      }
+    },
+    {
+      "id": "pr-latjump",
+      "name": "Lateral jumps",
+      "cat": "land",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Stand on one leg, slight bend.",
+        "Jump about 1 m sideways to the other leg.",
+        "Land gently, keep your balance, go back."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 2,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Steady",
+          "sets": 2,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "Steady, further",
+          "sets": 3,
+          "work": 30,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "knees",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "fifa",
+        "title": "FIFA, hosted by Washington University Orthopedics: FIFA 11+ injury prevention booklet",
+        "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "skater",
+        "props": [
+          "ground",
+          "line"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-cross",
+      "name": "Cross jumps",
+      "cat": "land",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Picture a cross on the floor.",
+        "Jump forward, back, side to side and diagonally over it.",
+        "Two feet, soft knees."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 2,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Quick",
+          "sets": 2,
+          "work": 30,
+          "rest": 35
+        },
+        {
+          "label": "As fast as you can stay soft",
+          "sets": 3,
+          "work": 30,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "knees",
+          "ankles",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "fifa",
+        "title": "FIFA, hosted by Washington University Orthopedics: FIFA 11+ injury prevention booklet",
+        "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "hop",
+        "props": [
+          "ground",
+          "ex"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-contact",
+      "name": "Shoulder contact",
+      "cat": "land",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "partner"
+      ],
+      "how": [
+        "Jog side by side with your partner.",
+        "Jump toward each other and touch shoulders.",
+        "Land on both feet, hips and knees bent."
+      ],
+      "levels": [
+        {
+          "label": "Small jumps",
+          "sets": 2,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Higher",
+          "sets": 2,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Stronger contact",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "knees",
+          "core"
+        ],
+        "with": "partner",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "fifa",
+        "title": "FIFA, hosted by Washington University Orthopedics: FIFA 11+ injury prevention booklet",
+        "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "jump",
+        "props": [
+          "ground",
+          "person"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-nordic",
+      "name": "Nordic hamstring curl",
+      "cat": "hamgroin",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "partner"
+      ],
+      "how": [
+        "Kneel while your partner holds your ankles.",
+        "Lower your body forward as slowly as you can.",
+        "Catch yourself with your hands. Expect sore legs at first."
+      ],
+      "levels": [
+        {
+          "label": "3 reps",
+          "sets": 1,
+          "work": 25,
+          "rest": 0
+        },
+        {
+          "label": "2 sets of 4",
+          "sets": 2,
+          "work": 30,
+          "rest": 75
+        },
+        {
+          "label": "2 sets of 6",
+          "sets": 2,
+          "work": 40,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "none",
+        "body": [
+          "hamstrings"
+        ],
+        "with": "partner",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "hamstring"
+        ]
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "nordic",
+        "props": [
+          "ground",
+          "holder"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-copen",
+      "name": "Copenhagen side plank",
+      "cat": "hamgroin",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Side plank with your top leg on a bench.",
+        "Lift your bottom leg up to meet it.",
+        "Lower slowly. Switch sides."
+      ],
+      "levels": [
+        {
+          "label": "Knee on the bench, hold 10 s each",
+          "sets": 2,
+          "work": 25,
+          "rest": 45
+        },
+        {
+          "label": "Foot on the bench, hold 15 s each",
+          "sets": 2,
+          "work": 35,
+          "rest": 60
+        },
+        {
+          "label": "6 slow lifts each side",
+          "sets": 2,
+          "work": 45,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "none",
+        "body": [
+          "groin",
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "adductor",
+        "title": "British Journal of Sports Medicine: The Adductor Strengthening Programme (Copenhagen exercise), randomised trial",
+        "url": "https://researchprofiles.ku.dk/da/publications/the-adductor-strengthening-programme-prevents-groin-problems-amon/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "copen",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "box:34,30,9,11"
+        ]
+      }
+    },
+    {
+      "id": "pr-squeeze",
+      "name": "Groin squeeze",
+      "cat": "hamgroin",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "ball"
+      ],
+      "how": [
+        "Lie on your back, knees bent.",
+        "Put a basketball between your knees.",
+        "Squeeze for 5 seconds, relax for 3."
+      ],
+      "levels": [
+        {
+          "label": "Half effort",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        },
+        {
+          "label": "Stronger",
+          "sets": 2,
+          "work": 40,
+          "rest": 20
+        },
+        {
+          "label": "Legs straight, ball at your ankles",
+          "sets": 3,
+          "work": 40,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "bridge2",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "ballknee"
+        ]
+      }
+    },
+    {
+      "id": "pr-adduct",
+      "name": "Side-lying inner thigh lift",
+      "cat": "hamgroin",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Lie on your side, top leg bent in front.",
+        "Lift the bottom leg straight up.",
+        "Hold 2 seconds and lower. Switch sides."
+      ],
+      "levels": [
+        {
+          "label": "8 each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "10 each side",
+          "sets": 2,
+          "work": 50,
+          "rest": 20
+        },
+        {
+          "label": "5 s holds",
+          "sets": 3,
+          "work": 50,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaoship",
+        "title": "American Academy of Orthopaedic Surgeons: Hip Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sidelow",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-legraise",
+      "name": "Straight-leg raise",
+      "cat": "knee",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "On your back, one knee bent, the other leg straight.",
+        "Tighten the thigh and lift to knee height.",
+        "Hold 3 seconds, lower slowly. Switch."
+      ],
+      "levels": [
+        {
+          "label": "8 each leg",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "10 each leg",
+          "sets": 3,
+          "work": 50,
+          "rest": 20
+        },
+        {
+          "label": "5 s holds",
+          "sets": 3,
+          "work": 50,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "quads",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaosknee",
+        "title": "American Academy of Orthopaedic Surgeons: Knee Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/kneelower-leg/knee-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "supineleg",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-toesquat",
+      "name": "Squat to toe raise",
+      "cat": "knee",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Squat until your knees are at 90°.",
+        "Stand up and rise onto your toes.",
+        "Lower slowly. Knees over toes."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "Full rhythm",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        },
+        {
+          "label": "3 s down",
+          "sets": 3,
+          "work": 40,
+          "rest": 25
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "quads",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "fifa",
+        "title": "FIFA, hosted by Washington University Orthopedics: FIFA 11+ injury prevention booklet",
+        "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "squat",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-3dlunge",
+      "name": "3-D lunges",
+      "cat": "knee",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Lunge forward, then to the side, then back and across.",
+        "Push back to the middle each time.",
+        "One leg, then the other."
+      ],
+      "levels": [
+        {
+          "label": "Small steps",
+          "sets": 2,
+          "work": 40,
+          "rest": 25
+        },
+        {
+          "label": "Deeper",
+          "sets": 2,
+          "work": 45,
+          "rest": 30
+        },
+        {
+          "label": "Reach your hands to your foot",
+          "sets": 3,
+          "work": 45,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "knees",
+          "groin",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sidelunge",
+        "props": [
+          "ground",
+          "wye"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-lungerot",
+      "name": "Walking lunge with rotation",
+      "cat": "knee",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Step into a lunge.",
+        "Turn your chest over the front leg.",
+        "Come back to the middle and step through."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 2,
+          "work": 25,
+          "rest": 20
+        },
+        {
+          "label": "Hold a ball",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "Knee lift between lunges",
+          "sets": 3,
+          "work": 30,
+          "rest": 25
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "knees",
+          "hips",
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "twist",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-slsquat",
+      "name": "Single-leg squat to bench",
+      "cat": "knee",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Stand on one leg in front of a bench.",
+        "Sit down slowly to touch it.",
+        "Stand up on the same leg. Knee over toes."
+      ],
+      "levels": [
+        {
+          "label": "Down on one, up on two",
+          "sets": 2,
+          "work": 40,
+          "rest": 40
+        },
+        {
+          "label": "Down and up on one",
+          "sets": 3,
+          "work": 40,
+          "rest": 45
+        },
+        {
+          "label": "3 s down",
+          "sets": 3,
+          "work": 50,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "knees",
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "d1",
+        "title": "NSCA Coach 3.1: Methods for Screening and Preventing Common Injuries in Division I Basketball Players",
+        "url": "https://nsca.com/contentassets/9dab08fc28274f3ba1d76af31bbbe40b/coach3.1-screening_and_preventing_common_injuries_in_division_i_basketball_players.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "yreach",
+        "props": [
+          "ground",
+          "arrowDown"
+        ],
+        "gear": [
+          "box:3,30,11,11"
+        ]
+      }
+    },
+    {
+      "id": "pr-stepdown",
+      "name": "Slow step-down",
+      "cat": "knee",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Stand on a low step on one leg.",
+        "Lower the other heel to tap the floor.",
+        "3 seconds down, hips level. Switch."
+      ],
+      "levels": [
+        {
+          "label": "Very low step",
+          "sets": 2,
+          "work": 40,
+          "rest": 30
+        },
+        {
+          "label": "Normal step",
+          "sets": 3,
+          "work": 40,
+          "rest": 40
+        },
+        {
+          "label": "Higher step",
+          "sets": 3,
+          "work": 50,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "knees",
+          "quads",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "yreach",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": [
+          "box:14,38,11,3"
+        ]
+      }
+    },
+    {
+      "id": "pr-spanish",
+      "name": "Spanish squat hold",
+      "cat": "knee",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "band"
+      ],
+      "how": [
+        "Loop a strong band behind your knees, anchored in front.",
+        "Sit back until your thighs are nearly level.",
+        "Hold, chest up. Good for sore jumper's knees if it does not hurt."
+      ],
+      "levels": [
+        {
+          "label": "Hold 20 s",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Hold 30 s",
+          "sets": 4,
+          "work": 30,
+          "rest": 60
+        },
+        {
+          "label": "Hold 40 s",
+          "sets": 5,
+          "work": 40,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "knees",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "iso",
+        "title": "Study (PubMed 30095504): Short- and long-duration isometric contractions in patellar tendinopathy",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30095504/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "spanish",
+        "props": [
+          "ground",
+          "bandknee"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-ankleband",
+      "name": "Band ankle pulls",
+      "cat": "ankle",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "band"
+      ],
+      "how": [
+        "Sit with your leg straight, band around your foot.",
+        "Pull your toes toward you, then push away.",
+        "Then turn the foot in and out."
+      ],
+      "levels": [
+        {
+          "label": "Two directions",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "Four directions",
+          "sets": 2,
+          "work": 60,
+          "rest": 15
+        },
+        {
+          "label": "Stronger band",
+          "sets": 3,
+          "work": 60,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaosfoot",
+        "title": "American Academy of Orthopaedic Surgeons: Foot and Ankle Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/foot-and-ankle-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sitfold",
+        "props": [
+          "ground",
+          "bandR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-calfecc",
+      "name": "Calf raise, slow lower",
+      "cat": "ankle",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Balls of your feet on a step.",
+        "Rise on two feet.",
+        "Lower on one foot for 3 seconds."
+      ],
+      "levels": [
+        {
+          "label": "Two feet, slow",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "Two up, one down",
+          "sets": 3,
+          "work": 40,
+          "rest": 25
+        },
+        {
+          "label": "One foot only",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "aaosfoot",
+        "title": "American Academy of Orthopaedic Surgeons: Foot and Ankle Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/foot-and-ankle-conditioning-program",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "toes",
+        "props": [
+          "ground",
+          "arrowDown"
+        ],
+        "gear": [
+          "box:14,39,16,2"
+        ]
+      }
+    },
+    {
+      "id": "pr-tib",
+      "name": "Toe raises against a wall",
+      "cat": "ankle",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Lean your back on a wall, feet a step out.",
+        "Pull your toes up as high as they go.",
+        "Lower slowly."
+      ],
+      "levels": [
+        {
+          "label": "10 reps",
+          "sets": 2,
+          "work": 25,
+          "rest": 20
+        },
+        {
+          "label": "15 reps",
+          "sets": 3,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "Feet further out",
+          "sets": 3,
+          "work": 35,
+          "rest": 25
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "ankles",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "wallsit",
+        "props": [
+          "ground",
+          "wallL",
+          "arrowUp"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-marble",
+      "name": "Marble pickups",
+      "cat": "ankle",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Put 10 marbles or small stones on the floor.",
+        "Pick them up with your toes and drop them in a cup.",
+        "Switch feet halfway."
+      ],
+      "levels": [
+        {
+          "label": "10 each foot",
+          "sets": 1,
+          "work": 60,
+          "rest": 0
+        },
+        {
+          "label": "20 each foot",
+          "sets": 1,
+          "work": 90,
+          "rest": 0
+        },
+        {
+          "label": "Standing on one leg",
+          "sets": 1,
+          "work": 90,
+          "rest": 0
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "feet"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaosfoot",
+        "title": "American Academy of Orthopaedic Surgeons: Foot and Ankle Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/foot-and-ankle-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sitchair",
+        "props": [
+          "ground",
+          "spots"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-plankleg",
+      "name": "Plank with leg lifts",
+      "cat": "trunk",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Front plank on your forearms.",
+        "Lift one leg, hold 2 seconds, lower.",
+        "Hips do not move."
+      ],
+      "levels": [
+        {
+          "label": "Plank only, 20 s",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Leg lifts, 20 s",
+          "sets": 3,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Leg lifts, 30 s",
+          "sets": 3,
+          "work": 30,
+          "rest": 25
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "core",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "plankleg",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-sideplank",
+      "name": "Side plank with rotation",
+      "cat": "trunk",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Side plank, top arm to the sky.",
+        "Reach that arm under your body.",
+        "Turn back up. Switch sides halfway."
+      ],
+      "levels": [
+        {
+          "label": "Hold only",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "With rotation",
+          "sets": 2,
+          "work": 40,
+          "rest": 25
+        },
+        {
+          "label": "Slower rotation",
+          "sets": 3,
+          "work": 50,
+          "rest": 25
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "core",
+          "shoulders",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "shoulder"
+        ]
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sideplank",
+        "props": [
+          "ground",
+          "arrowDown"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-clam",
+      "name": "Clamshell",
+      "cat": "trunk",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Lie on your side, knees bent, feet together.",
+        "Open the top knee without rolling back.",
+        "Lower slowly. Switch sides."
+      ],
+      "levels": [
+        {
+          "label": "10 each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "15 each side",
+          "sets": 2,
+          "work": 60,
+          "rest": 15
+        },
+        {
+          "label": "Band above your knees if you have one",
+          "sets": 3,
+          "work": 60,
+          "rest": 15
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaoship",
+        "title": "American Academy of Orthopaedic Surgeons: Hip Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "clam",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-hipabd",
+      "name": "Side-lying leg lift",
+      "cat": "trunk",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Lie on your side, body in one line.",
+        "Lift the top leg, toes pointing forward.",
+        "Hold 2 seconds, lower slowly. Switch."
+      ],
+      "levels": [
+        {
+          "label": "8 each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "10 each side",
+          "sets": 2,
+          "work": 50,
+          "rest": 15
+        },
+        {
+          "label": "5 s holds",
+          "sets": 3,
+          "work": 50,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaoship",
+        "title": "American Academy of Orthopaedic Surgeons: Hip Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sideleg",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-bandwalk",
+      "name": "Band side walks",
+      "cat": "trunk",
+      "goals": [
+        "prevention",
+        "strength"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [
+        "band"
+      ],
+      "how": [
+        "Band around your ankles or above your knees.",
+        "Low stance, step sideways without dragging your feet.",
+        "Knees push out the whole time."
+      ],
+      "levels": [
+        {
+          "label": "5 steps each way",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "10 steps each way",
+          "sets": 3,
+          "work": 30,
+          "rest": 25
+        },
+        {
+          "label": "Lower stance",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "hips",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "bandlegs"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "pr-super",
+      "name": "Supermans",
+      "cat": "trunk",
+      "goals": [
+        "prevention"
+      ],
+      "trains": [
+        "injury-prevention"
+      ],
+      "equip": [],
+      "how": [
+        "Lie face down, arms long.",
+        "Lift your arms and legs a little.",
+        "Hold 3 seconds, look at the floor."
+      ],
+      "levels": [
+        {
+          "label": "Arms only",
+          "sets": 2,
+          "work": 25,
+          "rest": 15
+        },
+        {
+          "label": "Arms and legs",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "5 s holds",
+          "sets": 3,
+          "work": 35,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "back",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/9/supermans/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "superman",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    }
+  ]
+}

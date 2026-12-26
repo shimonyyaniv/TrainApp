@@ -1,6 +1,10 @@
 # Drill sources
 
-Which source each drill in `drills.js` came from. One row per drill, checked 2026-12-25.
+> The first 53 drills are listed below. **All other drills carry their source inside the practice library**: the `source` field in
+> `playbooks/<practice>/drills.json`, shown in the table of each `playbooks/<practice>/README.md`, with the publications in
+> `playbooks/sources.json`. The 44 skill drills below moved there too, with the same status.
+
+Which source each of the first 53 drills came from. One row per drill, checked 2026-12-25.
 
 - **Recorded source** is what was written in `drills.js` when the drill was added.
 - **Supporting reference** was found later. It shows the same or a very similar drill, but it is not where ours came from.
@@ -85,5 +89,5 @@ counter step. It does not name a rip-through or a crossover step.
 
 ## Adding a drill
 
-Every new drill needs a row here in the same change, with the publication, its page or link, and a status.
-If there is no published source, write "None". Do not cite a review as if it described the drill.
+Every new drill needs a `source` in its `drills.json` in the same change, with the publication, its page or link, and a `match`
+status (see `playbooks/README.md`). `scripts/check-playbooks.mjs` stops without one. If there is no published source, write `none` or `own`. Do not cite a review as if it described the drill.

@@ -1,0 +1,39 @@
+{
+  "id": "theo-banks",
+  "name": "Theo Banks",
+  "role": "Conditioning coach",
+  "pronouns": [
+    "he",
+    "him",
+    "his"
+  ],
+  "goals": [
+    "conditioning"
+  ],
+  "expertise": [
+    "Conditioning",
+    "Repeat sprints",
+    "Pacing",
+    "Recovery between efforts"
+  ],
+  "motto": "Fourth quarter is where I live.",
+  "story": [
+    "Former sixth man who made his career out of still running when everyone else had stopped.",
+    "He was not the most talented player on any team, so he became the fittest one.",
+    "Now he teaches players to go hard, recover fast and go again."
+  ],
+  "avatar": null,
+  "image": null,
+  "intro": {
+    "status": "none",
+    "video": "intro.mp4",
+    "poster": null,
+    "durationSeconds": 10,
+    "aspectRatio": "9:16",
+    "width": 720,
+    "height": 1280
+  },
+  "profile": "../theo-banks.md",
+  "prompt": "prompt.md",
+  "reference": null
+}

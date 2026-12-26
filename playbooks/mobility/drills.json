@@ -1,0 +1,2887 @@
+{
+  "practice": "mobility",
+  "drills": [
+    {
+      "id": "mo-wallrock",
+      "name": "Wall ankle rocks",
+      "cat": "ankle",
+      "goals": [
+        "mobility",
+        "prevention"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Front foot a few cm from the wall.",
+        "Push your knee to the wall, heel stays down.",
+        "Hold 1 second and come back. Switch halfway."
+      ],
+      "levels": [
+        {
+          "label": "Close to the wall",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "Move back 1 cm",
+          "sets": 2,
+          "work": 50,
+          "rest": 10
+        },
+        {
+          "label": "Knee straight, then in, then out",
+          "sets": 2,
+          "work": 60,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "ankles",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "d1",
+        "title": "NSCA Coach 3.1: Methods for Screening and Preventing Common Injuries in Division I Basketball Players",
+        "url": "https://nsca.com/contentassets/9dab08fc28274f3ba1d76af31bbbe40b/coach3.1-screening_and_preventing_common_injuries_in_division_i_basketball_players.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "wallknee",
+        "props": [
+          "ground",
+          "wallR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-anklemob",
+      "name": "Standing ankle mobilization",
+      "cat": "ankle",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Hands on a wall, one foot forward.",
+        "Drive the knee over the middle toes.",
+        "Heel glued to the floor."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 2,
+          "work": 30,
+          "rest": 10
+        },
+        {
+          "label": "Hold 2 s each time",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "Front foot on a low step",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/224/standing-ankle-mobilization/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "calfwall",
+        "props": [
+          "ground",
+          "wallR",
+          "arrowRL"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-calf",
+      "name": "Calf stretch",
+      "cat": "ankle",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Hands on the wall, one leg straight behind you.",
+        "Press the back heel down.",
+        "Hold and breathe. Switch halfway."
+      ],
+      "levels": [
+        {
+          "label": "20 s each leg",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "30 s each leg",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "Hands lower, longer step",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/152/standing-dorsi-flexion-calf-stretch/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "calfwall",
+        "props": [
+          "ground",
+          "wallR",
+          "pauseL"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-soleus",
+      "name": "Bent-knee calf stretch",
+      "cat": "ankle",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Same as the calf stretch, but bend the back knee.",
+        "Sink down, heel stays on the floor.",
+        "You feel it lower, near your heel."
+      ],
+      "levels": [
+        {
+          "label": "20 s each leg",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "30 s each leg",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "Rock gently at the end",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaosfoot",
+        "title": "American Academy of Orthopaedic Surgeons: Foot and Ankle Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/foot-and-ankle-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "calfwall",
+        "props": [
+          "ground",
+          "wallR",
+          "arrowDownL"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-towel",
+      "name": "Towel foot stretch",
+      "cat": "ankle",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Sit with one leg straight.",
+        "Loop a towel around the ball of your foot.",
+        "Pull gently toward you. Switch halfway."
+      ],
+      "levels": [
+        {
+          "label": "20 s each leg",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "30 s each leg",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "Turn the foot in, then out",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "calves",
+          "feet"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaosfoot",
+        "title": "American Academy of Orthopaedic Surgeons: Foot and Ankle Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/foot-and-ankle-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sitfold",
+        "props": [
+          "ground",
+          "towel"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-footroll",
+      "name": "Foot roll",
+      "cat": "ankle",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "ball"
+      ],
+      "how": [
+        "Sit down with a small hard ball under your foot. A golf or tennis ball works.",
+        "Roll it slowly from heel to toes.",
+        "Stay on tender spots for a breath."
+      ],
+      "levels": [
+        {
+          "label": "45 s each foot",
+          "sets": 1,
+          "work": 90,
+          "rest": 0
+        },
+        {
+          "label": "1 min each foot",
+          "sets": 1,
+          "work": 120,
+          "rest": 0
+        },
+        {
+          "label": "Standing, more pressure",
+          "sets": 1,
+          "work": 120,
+          "rest": 0
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "feet"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaosfoot",
+        "title": "American Academy of Orthopaedic Surgeons: Foot and Ankle Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/foot-and-ankle-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sitchair",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "smallball"
+        ]
+      }
+    },
+    {
+      "id": "mo-toecurl",
+      "name": "Towel toe curls",
+      "cat": "ankle",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Sit with a towel flat on the floor.",
+        "Scrunch it toward you with your toes.",
+        "Push it back out. Switch feet."
+      ],
+      "levels": [
+        {
+          "label": "10 each foot",
+          "sets": 1,
+          "work": 60,
+          "rest": 10
+        },
+        {
+          "label": "20 each foot",
+          "sets": 2,
+          "work": 60,
+          "rest": 10
+        },
+        {
+          "label": "Standing",
+          "sets": 2,
+          "work": 60,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "feet"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaosfoot",
+        "title": "American Academy of Orthopaedic Surgeons: Foot and Ankle Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/foot-and-ankle-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sitchair",
+        "props": [
+          "ground",
+          "towelfloor"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-hipflex",
+      "name": "Half-kneeling hip flexor stretch",
+      "cat": "hip",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "One knee down, the other foot in front.",
+        "Squeeze the glute of the kneeling leg.",
+        "Move forward a little. Do not arch your back."
+      ],
+      "levels": [
+        {
+          "label": "20 s each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "30 s each side",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "Reach the arm up and over",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "d1",
+        "title": "NSCA Coach 3.1: Methods for Screening and Preventing Common Injuries in Division I Basketball Players",
+        "url": "https://nsca.com/contentassets/9dab08fc28274f3ba1d76af31bbbe40b/coach3.1-screening_and_preventing_common_injuries_in_division_i_basketball_players.pdf",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "kneel",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-hipflexlie",
+      "name": "Lying hip flexor stretch",
+      "cat": "hip",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Lie on the edge of a bench.",
+        "Hug one knee to your chest.",
+        "Let the other leg hang and relax."
+      ],
+      "levels": [
+        {
+          "label": "20 s each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "30 s each side",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "Bend the hanging knee",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/146/supine-hip-flexor-stretch/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "benchhang",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "box:9,31,17,9"
+        ]
+      }
+    },
+    {
+      "id": "mo-9090",
+      "name": "90-90 hip stretch",
+      "cat": "hip",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Lie down with your calves on a bench or against a wall, hips and knees at 90°.",
+        "Cross one ankle over the other knee.",
+        "Relax and let the hip open. Switch sides."
+      ],
+      "levels": [
+        {
+          "label": "20 s each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "30 s each side",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "Press the knee away gently",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/148/supine-90-90-hip-rotator-stretch/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "figure4",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-shinbox",
+      "name": "Seated hip switches",
+      "cat": "hip",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Sit tall, feet wide, knees bent.",
+        "Drop both knees to one side, then the other.",
+        "Use your hands behind you if you need to."
+      ],
+      "levels": [
+        {
+          "label": "Hands behind you",
+          "sets": 2,
+          "work": 30,
+          "rest": 10
+        },
+        {
+          "label": "One hand",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "No hands",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "sit90",
+        "props": [
+          "ground",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-elbowinstep",
+      "name": "Lunge, elbow to instep",
+      "cat": "hip",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Step into a long lunge.",
+        "Lower your elbow toward your front foot.",
+        "Hold 2 seconds, then switch legs."
+      ],
+      "levels": [
+        {
+          "label": "Hands on the floor",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "Elbow down",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "Straighten the front leg after",
+          "sets": 2,
+          "work": 50,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "groin",
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/140/lunge-with-elbow-instep/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "deeplunge",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-legcross",
+      "name": "Leg crossover stretch",
+      "cat": "hip",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Lie on your back, arms wide.",
+        "Cross one leg over your body.",
+        "Both shoulders stay down. Breathe."
+      ],
+      "levels": [
+        {
+          "label": "20 s each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "30 s each side",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "Straight leg",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/231/leg-crossover-stretch/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "crossleg",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-straddle",
+      "name": "Side straddle",
+      "cat": "hip",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Sit with your legs wide.",
+        "Lean over one leg with a long back.",
+        "Then the other, then the middle."
+      ],
+      "levels": [
+        {
+          "label": "Knees soft",
+          "sets": 2,
+          "work": 45,
+          "rest": 10
+        },
+        {
+          "label": "Longer holds",
+          "sets": 2,
+          "work": 60,
+          "rest": 10
+        },
+        {
+          "label": "Reach past your foot",
+          "sets": 2,
+          "work": 75,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "groin",
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaosspine",
+        "title": "American Academy of Orthopaedic Surgeons: Spine Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/back/spine-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "straddle",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-kneechest",
+      "name": "Knee to chest",
+      "cat": "hip",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Lie on your back.",
+        "Pull one knee to your chest.",
+        "Hold 5 seconds and relax. Switch."
+      ],
+      "levels": [
+        {
+          "label": "One knee",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "Longer holds",
+          "sets": 2,
+          "work": 50,
+          "rest": 5
+        },
+        {
+          "label": "Both knees",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "back",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaosspine",
+        "title": "American Academy of Orthopaedic Surgeons: Spine Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/back/spine-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "kneechest",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-itb",
+      "name": "Standing side-hip stretch",
+      "cat": "hip",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Stand next to a wall.",
+        "Cross the outside leg behind the other.",
+        "Push your hip toward the wall. Switch sides."
+      ],
+      "levels": [
+        {
+          "label": "20 s each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "30 s each side",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "Reach overhead too",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaoship",
+        "title": "American Academy of Orthopaedic Surgeons: Hip Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sidebend",
+        "props": [
+          "ground",
+          "wallR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-quad",
+      "name": "Standing quad stretch",
+      "cat": "hip",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Hold a wall for balance.",
+        "Pull one heel to your backside.",
+        "Knees together, stand tall. Switch halfway."
+      ],
+      "levels": [
+        {
+          "label": "20 s each leg",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "30 s each leg",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "No wall",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaosknee",
+        "title": "American Academy of Orthopaedic Surgeons: Knee Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/kneelower-leg/knee-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "quadhold",
+        "props": [
+          "ground",
+          "wallR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-deepsquat",
+      "name": "Deep squat hold",
+      "cat": "hip",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Sink into the deepest squat you can, heels down.",
+        "Push your knees out with your elbows.",
+        "Breathe and sway a little."
+      ],
+      "levels": [
+        {
+          "label": "Hold a door frame",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "Free",
+          "sets": 3,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "Reach one arm up at a time",
+          "sets": 3,
+          "work": 40,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "ankles",
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "deepsquat",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-catcow",
+      "name": "Cat-cow",
+      "cat": "spine",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "On hands and knees.",
+        "Round your back up like a cat.",
+        "Let it sink and look forward. Move with your breath."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 2,
+          "work": 30,
+          "rest": 5
+        },
+        {
+          "label": "Bigger range",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "Pause at each end",
+          "sets": 2,
+          "work": 50,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/15/cat-cow/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "quad",
+        "props": [
+          "ground",
+          "arch"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-child",
+      "name": "Child's pose",
+      "cat": "spine",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Kneel and sit back on your heels.",
+        "Reach your arms long in front.",
+        "Let your forehead rest. Breathe slowly."
+      ],
+      "levels": [
+        {
+          "label": "Hold 30 s",
+          "sets": 2,
+          "work": 30,
+          "rest": 5
+        },
+        {
+          "label": "Hold 45 s",
+          "sets": 2,
+          "work": 45,
+          "rest": 5
+        },
+        {
+          "label": "Walk hands left and right",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "back",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/227/childs-pose/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "child",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-cobra",
+      "name": "Cobra",
+      "cat": "spine",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Lie face down, hands under your shoulders.",
+        "Lift your chest a little. Hips stay down.",
+        "Hold 3 seconds and lower."
+      ],
+      "levels": [
+        {
+          "label": "Low lift",
+          "sets": 2,
+          "work": 30,
+          "rest": 10
+        },
+        {
+          "label": "Higher",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "Look over each shoulder",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "back",
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/16/cobra/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "cobra",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-downdog",
+      "name": "Downward dog",
+      "cat": "spine",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "From hands and knees, lift your hips high.",
+        "Push the floor away, long back.",
+        "Pedal your heels down one at a time."
+      ],
+      "levels": [
+        {
+          "label": "Bent knees",
+          "sets": 2,
+          "work": 30,
+          "rest": 10
+        },
+        {
+          "label": "Pedal the heels",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "Straight legs",
+          "sets": 2,
+          "work": 45,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hamstrings",
+          "calves",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/18/downward-facing-dog/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "downdog",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-tspine",
+      "name": "Plank with rotation",
+      "cat": "spine",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Start in a push-up position.",
+        "Turn and reach one arm to the sky.",
+        "Come back and switch. Hips stay high."
+      ],
+      "levels": [
+        {
+          "label": "Knees down",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        },
+        {
+          "label": "Full plank",
+          "sets": 2,
+          "work": 40,
+          "rest": 20
+        },
+        {
+          "label": "2 s hold at the top",
+          "sets": 3,
+          "work": 40,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "back",
+          "shoulders",
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "back",
+          "shoulder"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/330/high-plank-t-spine-rotation/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sideplank",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-seatrot",
+      "name": "Seated rotation stretch",
+      "cat": "spine",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Sit with one leg straight, the other crossed over.",
+        "Turn toward the bent knee.",
+        "Sit tall. Switch sides."
+      ],
+      "levels": [
+        {
+          "label": "20 s each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "30 s each side",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "Look behind you",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "back",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaoship",
+        "title": "American Academy of Orthopaedic Surgeons: Hip Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sit90",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-hamstring",
+      "name": "Lying hamstring stretch",
+      "cat": "hamstring",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Lie on your back and lift one leg.",
+        "Hold behind the thigh and straighten the knee.",
+        "Gentle pull, never pain. Switch halfway."
+      ],
+      "levels": [
+        {
+          "label": "Knee a little bent",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "Straighter",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "Use a towel, longer hold",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "aaosknee",
+        "title": "American Academy of Orthopaedic Surgeons: Knee Conditioning Program",
+        "url": "https://www.orthoinfo.org/bodypart/kneelower-leg/knee-conditioning-program",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "supineleg",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-hamwalk",
+      "name": "Hamstring sweeps",
+      "cat": "hamstring",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Step one heel forward, toes up.",
+        "Hinge and sweep both hands past your foot.",
+        "Stand tall and switch."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 2,
+          "work": 30,
+          "rest": 10
+        },
+        {
+          "label": "Walking",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "Deeper hinge",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hamstrings",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "sweep",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-triangle",
+      "name": "Triangle side bends",
+      "cat": "hamstring",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Stand with feet wide.",
+        "Slide one hand down toward that foot.",
+        "Reach the other arm up. Switch sides."
+      ],
+      "levels": [
+        {
+          "label": "To the knee",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "To the shin",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "Hold 5 s each",
+          "sets": 2,
+          "work": 50,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hamstrings",
+          "groin",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/225/standing-triangle-straddle-bends/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "triangle",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-chest",
+      "name": "Chest stretch",
+      "cat": "shoulder",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Put your forearm on a wall or door frame.",
+        "Turn your body away slowly.",
+        "Feel it across your chest. Switch sides."
+      ],
+      "levels": [
+        {
+          "label": "20 s each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "30 s each side",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        },
+        {
+          "label": "Arm a little higher",
+          "sets": 2,
+          "work": 60,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "chest",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/209/standing-chest-stretch/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "wallarm",
+        "props": [
+          "ground",
+          "wallR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-lat",
+      "name": "90-degree lat stretch",
+      "cat": "shoulder",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Hands on a bench or bar at hip height.",
+        "Step back and fold until your body makes an L.",
+        "Let your chest sink."
+      ],
+      "levels": [
+        {
+          "label": "Hold 20 s",
+          "sets": 2,
+          "work": 20,
+          "rest": 10
+        },
+        {
+          "label": "Hold 30 s",
+          "sets": 2,
+          "work": 30,
+          "rest": 10
+        },
+        {
+          "label": "Shift hips side to side",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "back",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/198/90-lat-stretch/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "lstretch",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "box:31,31,11,10"
+        ]
+      }
+    },
+    {
+      "id": "mo-ytw",
+      "name": "I, Y, T, W raises",
+      "cat": "shoulder",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Lie face down or hinge forward.",
+        "Lift your arms into an I, then Y, T and W.",
+        "Thumbs up, neck long."
+      ],
+      "levels": [
+        {
+          "label": "3 of each",
+          "sets": 2,
+          "work": 40,
+          "rest": 20
+        },
+        {
+          "label": "5 of each",
+          "sets": 2,
+          "work": 50,
+          "rest": 20
+        },
+        {
+          "label": "Hold 2 s each",
+          "sets": 3,
+          "work": 50,
+          "rest": 25
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "shoulders",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/237/shoulder-stability-mobility-series-i-y-t-w-formations/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "yarms",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-angel",
+      "name": "Floor snow angels",
+      "cat": "shoulder",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Lie on your back, knees bent.",
+        "Slide your arms up and down like a snow angel.",
+        "Low back and hands stay on the floor."
+      ],
+      "levels": [
+        {
+          "label": "Small range",
+          "sets": 2,
+          "work": 30,
+          "rest": 10
+        },
+        {
+          "label": "Full range",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "Standing against a wall",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "shoulders",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/124/supine-snow-angel-wipers-exercise/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "angel",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-tri",
+      "name": "Overhead triceps stretch",
+      "cat": "shoulder",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Reach one hand down your back.",
+        "Use the other hand to ease the elbow back.",
+        "Stand tall. Switch halfway."
+      ],
+      "levels": [
+        {
+          "label": "15 s each side",
+          "sets": 2,
+          "work": 30,
+          "rest": 5
+        },
+        {
+          "label": "20 s each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 5
+        },
+        {
+          "label": "Lean gently to the side",
+          "sets": 2,
+          "work": 50,
+          "rest": 5
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "arms",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/174/overhead-triceps-stretch/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "overtri",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-rollcalf",
+      "name": "Roll your calves",
+      "cat": "roll",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "roller"
+      ],
+      "how": [
+        "Sit with one calf on the roller.",
+        "Lift your hips and roll slowly.",
+        "Turn your foot in and out. Never roll on bone."
+      ],
+      "levels": [
+        {
+          "label": "30 s each leg",
+          "sets": 1,
+          "work": 60,
+          "rest": 10
+        },
+        {
+          "label": "45 s each leg",
+          "sets": 1,
+          "work": 90,
+          "rest": 10
+        },
+        {
+          "label": "Cross the legs for more pressure",
+          "sets": 1,
+          "work": 90,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "hss",
+        "title": "Hospital for Special Surgery: Foam Roller Exercises",
+        "url": "https://www.hss.edu/health-library/move-better/foam-roller-exercises",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "rollcalf",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "rollC"
+        ]
+      }
+    },
+    {
+      "id": "mo-rollham",
+      "name": "Roll your hamstrings",
+      "cat": "roll",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "roller"
+      ],
+      "how": [
+        "Sit with the roller above your knees.",
+        "Hands behind you, lift your hips.",
+        "Roll slowly up and down."
+      ],
+      "levels": [
+        {
+          "label": "Both legs",
+          "sets": 1,
+          "work": 60,
+          "rest": 10
+        },
+        {
+          "label": "Longer",
+          "sets": 1,
+          "work": 90,
+          "rest": 10
+        },
+        {
+          "label": "One leg at a time",
+          "sets": 1,
+          "work": 90,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "hss",
+        "title": "Hospital for Special Surgery: Foam Roller Exercises",
+        "url": "https://www.hss.edu/health-library/move-better/foam-roller-exercises",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "rollcalf",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "rollH"
+        ]
+      }
+    },
+    {
+      "id": "mo-rollquad",
+      "name": "Roll your quads",
+      "cat": "roll",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "roller"
+      ],
+      "how": [
+        "Lie face down with the roller under your thighs.",
+        "Roll from hip to just above the knee.",
+        "Shift side to side to cover the whole muscle."
+      ],
+      "levels": [
+        {
+          "label": "Both legs",
+          "sets": 1,
+          "work": 60,
+          "rest": 10
+        },
+        {
+          "label": "Longer",
+          "sets": 1,
+          "work": 90,
+          "rest": 10
+        },
+        {
+          "label": "One leg at a time",
+          "sets": 1,
+          "work": 90,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "hss",
+        "title": "Hospital for Special Surgery: Foam Roller Exercises",
+        "url": "https://www.hss.edu/health-library/move-better/foam-roller-exercises",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "plank",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "rollQ"
+        ]
+      }
+    },
+    {
+      "id": "mo-rollback",
+      "name": "Roll your upper back",
+      "cat": "roll",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "roller"
+      ],
+      "how": [
+        "Lie with the roller under your shoulder blades.",
+        "Hands behind your head, hips up.",
+        "Roll slowly. Stay off your lower back."
+      ],
+      "levels": [
+        {
+          "label": "45 s",
+          "sets": 1,
+          "work": 45,
+          "rest": 10
+        },
+        {
+          "label": "60 s",
+          "sets": 1,
+          "work": 60,
+          "rest": 10
+        },
+        {
+          "label": "Stop and lean back over it",
+          "sets": 1,
+          "work": 75,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "hss",
+        "title": "Hospital for Special Surgery: Foam Roller Exercises",
+        "url": "https://www.hss.edu/health-library/move-better/foam-roller-exercises",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "rollback",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "rollB"
+        ]
+      }
+    },
+    {
+      "id": "mo-legsup",
+      "name": "Legs up the wall",
+      "cat": "reset",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Lie down and rest your legs up a wall.",
+        "Arms relaxed, eyes closed.",
+        "Breathe slowly."
+      ],
+      "levels": [
+        {
+          "label": "2 minutes",
+          "sets": 1,
+          "work": 120,
+          "rest": 0
+        },
+        {
+          "label": "3 minutes",
+          "sets": 1,
+          "work": 180,
+          "rest": 0
+        },
+        {
+          "label": "5 minutes",
+          "sets": 1,
+          "work": 300,
+          "rest": 0
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hamstrings",
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "legswall",
+        "props": [
+          "ground",
+          "wallR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "mo-breath",
+      "name": "Belly breathing",
+      "cat": "reset",
+      "goals": [
+        "mobility"
+      ],
+      "trains": [
+        "mobility"
+      ],
+      "equip": [],
+      "how": [
+        "Lie down, one hand on your belly.",
+        "Breathe in for 4 seconds. Your hand rises.",
+        "Breathe out for 6 seconds."
+      ],
+      "levels": [
+        {
+          "label": "1 minute",
+          "sets": 1,
+          "work": 60,
+          "rest": 0
+        },
+        {
+          "label": "2 minutes",
+          "sets": 1,
+          "work": 120,
+          "rest": 0
+        },
+        {
+          "label": "3 minutes",
+          "sets": 1,
+          "work": 180,
+          "rest": 0
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "breath",
+        "props": [
+          "ground",
+          "waves"
+        ],
+        "gear": []
+      }
+    }
+  ]
+}

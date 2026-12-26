@@ -1,0 +1,41 @@
+{
+  "id": "lena-ortiz",
+  "name": "Lena Ortiz",
+  "role": "Mobility and injury prevention coach",
+  "pronouns": [
+    "she",
+    "her",
+    "her"
+  ],
+  "goals": [
+    "mobility",
+    "prevention"
+  ],
+  "expertise": [
+    "Mobility",
+    "Recovery",
+    "Balance",
+    "Landing",
+    "Injury prevention"
+  ],
+  "motto": "The best ability is availability.",
+  "story": [
+    "Former college guard who missed more games than she played: two ankles, one knee.",
+    "She learned the quiet work nobody posts about, and then played four full seasons without missing a night.",
+    "Now she keeps players on the court."
+  ],
+  "avatar": null,
+  "image": null,
+  "intro": {
+    "status": "none",
+    "video": "intro.mp4",
+    "poster": null,
+    "durationSeconds": 10,
+    "aspectRatio": "9:16",
+    "width": 720,
+    "height": 1280
+  },
+  "profile": "../lena-ortiz.md",
+  "prompt": "prompt.md",
+  "reference": null
+}

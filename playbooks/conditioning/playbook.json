@@ -1,0 +1,111 @@
+{
+  "id": "conditioning",
+  "name": "Conditioning",
+  "tab": "Engine",
+  "desc": "Be as fast in the 4th quarter",
+  "icon": "heart",
+  "coach": "theo-banks",
+  "goal": "Repeat hard sprints with short rests, all game long.",
+  "cats": {
+    "warmup": "Warm-up",
+    "interval": "Intervals",
+    "shuttle": "Shuttles",
+    "tempo": "Threshold",
+    "circuit": "Circuit",
+    "game": "With the ball",
+    "easy": "Easy"
+  },
+  "dose": {
+    "perWeek": "In season, games and practice do most of it: 0 to 1 extra. Off-season: 2 to 3",
+    "minutes": 20,
+    "hardOn": "whole body",
+    "notes": "If you practice every day, pick the bike or an easy session before adding more running."
+  },
+  "safety": "Stop if you feel dizzy, sick or have chest pain, and tell an adult right away.",
+  "tiers": [
+    "Starting out",
+    "Active teen",
+    "Club player",
+    "Elite junior",
+    "Top elite junior",
+    "Big engine"
+  ],
+  "measure": {
+    "kind": "entry",
+    "name": "Yo-Yo test, level 1",
+    "unit": "m",
+    "better": "higher",
+    "dp": 0,
+    "min": 40,
+    "max": 3640,
+    "step": 40,
+    "attempts": 1,
+    "retest": "Every 6 to 8 weeks",
+    "title": "Conditioning",
+    "kick": "Yo-Yo test",
+    "blurb": "Be as fast in the 4th quarter as in the 1st.",
+    "best": "Your best distance",
+    "none": "No test yet",
+    "what": "Yo-Yo",
+    "ask": "Distance in metres",
+    "placeholder": "e.g. 1000",
+    "method": "manual",
+    "steps": [
+      [
+        "Mark 20 metres",
+        "Two lines 20 m apart, and a 5 m rest area behind the start."
+      ],
+      [
+        "Play the test audio",
+        "Search for \"Yo-Yo intermittent recovery test level 1\". It beeps the pace for you."
+      ],
+      [
+        "Run there and back",
+        "You get 10 seconds of walking after each 40 m. The beeps get faster."
+      ],
+      [
+        "Stop after two misses",
+        "When you miss the line twice, you are done. Write down your total metres. Do it fresh, never the day before a game."
+      ]
+    ],
+    "bench": [
+      [
+        "Elite junior players",
+        1271
+      ],
+      [
+        "Sub-elite junior players",
+        861
+      ],
+      [
+        "Healthy boys, not athletes",
+        738
+      ]
+    ],
+    "bars": [
+      200,
+      720,
+      860,
+      1270,
+      1660,
+      2000
+    ],
+    "benchNote": "Averages from a study of junior basketball players (under 14 to under 17). Top elite junior is one standard deviation above the elite average. Big engine is our estimate.",
+    "evidence": "published",
+    "sources": [
+      "yyo"
+    ],
+    "retestDays": 42
+  },
+  "alsoTrack": [
+    "17s: crossings in one minute (target 17)",
+    "Line drill time, first run against last run",
+    "How fast your breathing calms down"
+  ],
+  "session": {
+    "minutes": 20,
+    "finish": [
+      "easy"
+    ]
+  }
+}

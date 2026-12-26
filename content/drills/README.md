@@ -1,7 +1,7 @@
 # Drill content
 
-Each drill that has its own media gets a folder here named by its id in `drills.js`.
-The drill's rules (sets, levels, how-to steps) stay in `drills.js`; this folder holds what an athlete watches and what we learn about the drill.
+Each drill that has its own media gets a folder here named by its id in `playbooks/<practice>/drills.json` (game-day drills are in `drills.js`).
+The drill's rules (sets, levels, how-to steps) stay there; this folder holds what an athlete watches and what we learn about the drill.
 
 ```
 content/drills/

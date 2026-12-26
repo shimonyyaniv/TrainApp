@@ -1,0 +1,64 @@
+{
+  "id": "vertical",
+  "name": "Jump High",
+  "tab": "Jump",
+  "desc": "Get up higher, faster",
+  "icon": "jump",
+  "coach": "maya-cole",
+  "goal": "Jump higher off one foot and two, and land well every time.",
+  "cats": {
+    "warmup": "Warm-up",
+    "power": "Power",
+    "strength": "Strength"
+  },
+  "dose": {
+    "perWeek": "1 time in season, 2 in the off-season",
+    "minutes": 20,
+    "hardOn": "legs",
+    "notes": "Never on back-to-back days. Quality jumps, long rests. Skip it if your knees or shins are sore."
+  },
+  "safety": "Skip jumping if your knees, shins or heels hurt.",
+  "measure": {
+    "kind": "video",
+    "name": "Vertical jump",
+    "unit": "in",
+    "better": "higher",
+    "retest": "Every 4 sessions",
+    "benchIn": [
+      [
+        "NBA",
+        29.5
+      ],
+      [
+        "G League",
+        28
+      ],
+      [
+        "NCAA D1",
+        27
+      ],
+      [
+        "High school varsity",
+        22
+      ]
+    ],
+    "barsIn": [
+      10,
+      14,
+      18,
+      22,
+      27,
+      28,
+      29.5
+    ],
+    "benchNote": "Standing vertical, no step. NBA is the Draft Combine median (2004–2023); the other levels are typical ranges.",
+    "evidence": "mixed",
+    "sources": [
+      "combine"
+    ]
+  },
+  "alsoTrack": [
+    "Running jump: how much rim or net you can touch",
+    "Quiet landings, knees over toes"
+  ]
+}

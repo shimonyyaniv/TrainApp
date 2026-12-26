@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "id": "power",
+      "name": "Speed and power",
+      "practices": [
+        "first-step",
+        "vertical",
+        "speed"
+      ]
+    },
+    {
+      "id": "engine",
+      "name": "Strength and fitness",
+      "practices": [
+        "strength",
+        "conditioning"
+      ]
+    },
+    {
+      "id": "body",
+      "name": "Stay healthy",
+      "practices": [
+        "mobility",
+        "prevention"
+      ]
+    },
+    {
+      "id": "defense",
+      "name": "Defense",
+      "practices": [
+        "defense"
+      ]
+    }
+  ],
+  "practices": [
+    "first-step",
+    "vertical",
+    "speed",
+    "strength",
+    "conditioning",
+    "mobility",
+    "prevention",
+    "defense"
+  ]
+}

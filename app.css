@@ -807,3 +807,38 @@ button.schip{cursor:pointer}
 .klegend span{display:inline-flex;align-items:center;gap:8px}
 .klegend .kc{width:20px;max-width:20px;font-size:0}
 .klegend .kc svg{width:11px;height:11px;right:-4px;bottom:-4px}
+
+/* ---------- practice library ---------- */
+.sk-group{font-size:15px;color:var(--mute);margin-top:10px}
+.sk-group:first-child{margin-top:0}
+.pt-group{margin:16px 0 8px;font-family:var(--f-body);font-size:13px;font-weight:600;color:var(--mute)}
+.shead+.pt-group{margin-top:0}
+.ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ptile{display:grid;justify-items:start;align-content:start;gap:2px;text-align:start;padding:14px;border-radius:var(--r-tile);background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.ptile .uicon{width:48px;height:48px;margin-bottom:8px}
+.ptile .uicon svg{width:28px;height:28px}
+.ptile b{font-size:16px;font-weight:600;line-height:1.2}
+.pt-sub{font-size:13px;color:var(--orange)}
+.pt-coach{font-size:13px;color:var(--mute)}
+.ptile:last-child:nth-child(odd){grid-column:1/-1}
+.ptile.on{border-color:var(--orange)}
+.exart.ico{margin:-34px 0 -14px auto;width:132px;color:var(--orange-ink)}
+.testhead{display:flex;align-items:center;gap:14px}
+.bd-safe,.br-care{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:14px;line-height:1.4;color:var(--mute)}
+.bd-safe svg,.br-care svg{width:18px;height:18px;flex:none;margin-top:1px}
+.bd-safe.warn,.br-care.strong{padding:12px 14px;border-radius:var(--r-btn);background:var(--accent-soft);color:var(--ink)}
+.bd-safe.warn svg,.br-care.strong svg{color:var(--orange)}
+.br-tags{display:flex;flex-wrap:wrap;gap:6px}
+.br-tags span{padding:5px 10px;border-radius:var(--r-pill);border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.skilltabs{display:flex;overflow-x:auto;scrollbar-width:none;position:relative}
+.skilltabs::-webkit-scrollbar{display:none}
+.skilltabs button{flex:1 0 auto;padding:0 14px}
+.booterr{display:grid;gap:12px;align-content:center;min-height:100vh;min-height:100dvh}
+
+/* coaches without photos, and the head coach's staff */
+.br-coach .face{width:44px;height:44px;border-radius:22px;flex:none;display:grid;place-items:center;background:var(--card2);color:var(--orange);font-family:var(--f-head);font-weight:700;font-size:16px;box-shadow:0 0 0 2px var(--orange)}
+.cp-hero:has(.cp-initials){height:300px}
+.cp-initials{position:absolute;inset:0;padding-bottom:110px;display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:72px;letter-spacing:-3px;color:var(--orange);background:var(--card2)}
+.staff{display:grid;gap:2px;margin-bottom:8px}
+.staff-pr{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;padding:0 14px 0 66px;font-size:15px;color:var(--mute);text-align:start;border:0;background:none}
+.staff-pr b{font-size:14px;font-weight:600;color:var(--ink)}
