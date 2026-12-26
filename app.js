@@ -18,16 +18,14 @@ const todayKey = () => dayKey(new Date());
 const fmtSec = s => s.toFixed(2);
 const fmtDate = iso => new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
-const SKILLS = [
-  { id: 'first-step', name: 'First step', desc: 'Explode past your defender', ready: true, icon: 'burst' },
-  { id: 'handles', name: 'Ball handling', desc: 'Tight, fast handles under pressure', icon: 'ball' },
-  { id: 'vertical', name: 'Jump High', desc: 'Get up higher, faster', ready: true, icon: 'jump' },
-  { id: 'defense', name: 'Defensive slides', desc: 'Stay in front of anyone', icon: 'slide' },
-];
+/* practices come from playbooks/<id>/ (see playbooks.js); READY lists their ids in home-page order */
+const READY = [];
+const practice = sk => PRACTICES.find(p => p.id === sk);
 
 /* ---------- per-skill measurement ---------- */
-const READY = ['first-step', 'vertical'];
 const cmToIn = cm => cm / 2.54;
+/* The two filmed tests need their own wording. Their benchmarks and level bars live in playbook.json.
+   Every other practice is measured by typing in a number, and is built by entryMet() from its playbook. */
 const MET = {
   'first-step': {
     title: 'Burst exercise', kick: '5 m burst', blurb: 'Explode out of your stance and beat your defender.',
@@ -38,12 +36,7 @@ const MET = {
     markTip: 'Scrub to the first frame where you move and tap Set start, then to where you cross the finish and tap Set finish.',
     camMsg: 'Prop the phone on its side so you can see both marks.', goMsg: 'Explode!', readyMsg: 'Go to the start mark and get in your stance.',
     manualBtn: 'Use a stopwatch time instead',
-    /* estimates, standing start timed from first movement (light-gate studies start later, so their numbers read lower) */
-    bench: [['NBA', 1.05], ['G League', 1.10], ['NCAA D1', 1.15], ['High school varsity', 1.30]],
-    /* level bars, one per tier in SPORTS.basketball.tiers. [0] is only the floor of the progress bar.
-       Varsity and up match the benchmarks above; Middle school and JV are our estimates. */
-    bars: [1.80, 1.55, 1.42, 1.30, 1.15, 1.10, 1.05],
-    benchNote: 'Estimates for a 5 m burst timed from first movement, based on published sprint tests of pro, semi-pro and college players.',
+    gainLbl: 'Faster by', what: 'burst', art: 'SPRINT',
   },
   'vertical': {
     title: 'Jump High', kick: 'Vertical jump', blurb: 'Get up higher and finish above the rim.',
@@ -54,12 +47,32 @@ const MET = {
     markTip: 'Scrub to the last frame where your toes touch the floor and tap Set take-off, then to the first frame they touch again and tap Set landing.',
     camMsg: 'Put the phone low, on its side, so it sees your feet clearly.', goMsg: 'Jump!', readyMsg: 'Stand on your spot, side-on to the phone.',
     manualBtn: 'Enter a measured height instead',
-    /* standing vertical (no step), stored in cm */
-    bench: [['NBA', 29.5 * 2.54], ['G League', 28 * 2.54], ['NCAA D1', 27 * 2.54], ['High school varsity', 22 * 2.54]],
-    bars: [10, 14, 18, 22, 27, 28, 29.5].map(i => i * 2.54),
-    benchNote: 'Standing vertical, no step. NBA is the Draft Combine median (2004–2023); the other levels are typical ranges.',
+    gainLbl: 'Higher by', what: 'jump', art: 'JUMPART',
   },
 };
+const BIG_ART = { SPRINT: () => SPRINT, JUMPART: () => JUMPART };
+function entryMet(p) {
+  const m = p.measure, u = { sec: 's', '%': '%', reps: ' reps' }[m.unit] || ' ' + m.unit, lower = m.better === 'lower';
+  const num = v => v.toFixed(m.dp);
+  return { entry: true, title: m.title, kick: m.kick, blurb: m.blurb, lower, fmt: num, unit: m.unit, u, sub: () => '', disp: v => v, axisDp: m.dp,
+    best: m.best, none: m.none, better: lower ? 'faster' : 'better', worse: lower ? 'slower' : 'lower', gainLbl: lower ? 'Faster by' : 'Up by',
+    diff: d => num(d) + (m.unit === 'reps' && num(d) === '1' ? ' rep' : u), measureTitle: m.name, result: m.name, what: m.what, attempts: m.attempts };
+}
+/* called once the playbooks are loaded */
+function setupPractices() {
+  PRACTICES.forEach(p => {
+    const m = p.measure;
+    MET[p.id] = { ...(m.kind === 'video' ? MET[p.id] : entryMet(p)), retestDays: m.retestDays, benchNote: m.benchNote,
+      bench: (m.benchIn ? m.benchIn.map(([n, v]) => [n, v * 2.54]) : m.bench), bars: m.barsIn ? m.barsIn.map(v => v * 2.54) : m.bars };
+    READY.push(p.id);
+  });
+  /* equipment added with the playbooks: tick it for athletes whose saved place already implies it */
+  if (!S.eqv) {
+    const pl = PLACES.find(x => x.id === S.place), NEW = ['court', 'weights', 'pullbar', 'medball', 'rope', 'ladder', 'roller', 'bike'];
+    if (pl && S.equip) S.equip = [...new Set([...S.equip, ...pl.equip.filter(e => NEW.includes(e))])];
+    S.eqv = 2; save();
+  }
+}
 const curSk = () => READY.includes(U.sk) ? U.sk : (READY.includes(S.skill) ? S.skill : 'first-step');
 const MX = (sk = curSk()) => MET[sk];
 const val = t => t.v ?? t.seconds;
@@ -76,6 +89,11 @@ const ICONS = {
   ball: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3"><circle cx="22" cy="22" r="16"/><path d="M6 22h32M22 6v32M11 10c6 6 6 18 0 24M33 10c-6 6-6 18 0 24"/></svg>',
   jump: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="8" r="4" fill="currentColor" stroke="none"/><path d="M22 14v14M14 12l8 6 8-6M22 28l-6 7M22 28l6 7M8 41h28"/></svg>',
   slide: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="9" r="4" fill="currentColor" stroke="none"/><path d="M22 15v11M10 18l12 2 12-2M22 26l-9 10M22 26l9 10M3 40h6M35 40h6"/></svg>',
+  cut: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38L18 22 10 14 28 8M28 8l-8-3M28 8l-3 8M30 38l4-8 4 8zM22 30l3-6 3 6z"/></svg>',
+  weight: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22h16M11 12v20M33 12v20M5 17v10M39 17v10"/></svg>',
+  heart: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 37C10 29 5 22 5 15.5a8.5 8.5 0 0 1 17-2 8.500 8.500 0 0 1 17 2C39 22 34 29 22 37z"/><path d="M11 21h6l3-6 4 11 3-5h6"/></svg>',
+  flow: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="4" fill="currentColor" stroke="none"/><path d="M15 19l5 11h18M20 30L6 34M16 22l14 2M5 40h34"/></svg>',
+  guard: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 5l14 5v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="M15 21l5 5 9-10"/></svg>',
   stopwatch: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="23" r="13"/><path d="M20 23l5-6M16 4h8M20 4v6M31 10l3-3"/></svg>',
   program: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="30" height="27" rx="5"/><path d="M5 16h30M13 4v7M27 4v7M14 26l4 4 8-8"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -208,14 +226,14 @@ function renderOnboarding() {
     });
     return;
   }
-  let pick = S.skill || 'first-step';
+  let pick = READY.includes(S.skill) ? S.skill : 'first-step';
   app.innerHTML = `<section class="ob">
     <div class="ob-body pad" style="padding-top:max(32px,env(safe-area-inset-top))">
       <h1>What do you want to work on, ${esc(S.name)}?</h1>
-      <p class="lead">Pick one skill. More are on the way.</p>
+      <p class="lead">Pick where to start. You can switch any time.</p>
       <div class="skills" role="group" aria-label="Skills">
-        ${SKILLS.map(s => `<button type="button" class="skill" data-id="${s.id}" aria-pressed="${s.id === pick}" ${s.ready ? '' : 'disabled'}>
-          ${ICONS[s.icon]}<div><b>${s.name}</b><span>${s.desc}</span></div>${s.ready ? '' : '<span class="tag">Soon</span>'}</button>`).join('')}
+        ${PRACTICE_GROUPS.map(g => `<h2 class="sk-group">${g.name}</h2>${g.practices.map(practice).map(p => `<button type="button" class="skill" data-id="${p.id}" aria-pressed="${p.id === pick}">
+          ${ICONS[p.icon]}<div><b>${p.name}</b><span>${p.desc}</span></div></button>`).join('')}`).join('')}
       </div>
       <div class="spacer"></div>
       <div class="dots" aria-hidden="true"><i></i><i class="on"></i></div>
@@ -255,7 +273,7 @@ function benchSection() {
   const nx = best != null ? nextLevel(best) : null;
   const top = best != null && !nx;
   const head = best == null ? 'Take a test to see where you stand.'
-    : top ? 'You are at NBA level. Unreal.'
+    : top ? (/NBA/.test(m.bench[0][0]) ? 'You are at NBA level. Unreal.' : 'You are past every mark on this list.')
     : `<b>${m.diff(Math.abs(nx[1] - best))}</b> to reach ${nx[0]}.`;
   return `<section class="section pad"><h2>How you compare</h2>
     <div class="bench">
@@ -275,7 +293,7 @@ function history() {
 
 /* ---------- progress chart: x = measurement number, y = seconds ---------- */
 function chartBox() {
-  return `<div class="chartbox"><svg id="chart" role="img" aria-label="${MX().kick} for each measurement"></svg><div class="chart-note">${MX().lower ? 'Faster is higher' : 'Higher is better'}</div></div>`;
+  return `<div class="chartbox"><svg id="chart" role="img" aria-label="${esc(MX().kick)} for each measurement"></svg><div class="chart-note">${MX().lower ? 'Faster is higher' : 'Higher is better'}</div></div>`;
 }
 let chartRO = null;
 function drawChart() {
@@ -287,7 +305,7 @@ function drawChart() {
     const m = MX(), ts = testsOf(), pts = ts.map(t => m.disp(val(t))), n = pts.length;
     if (!n) return;
     let lo = Math.min(...pts), hi = Math.max(...pts);
-    const padv = Math.max(m.lower ? 0.05 : 1, (hi - lo) * 0.25); lo = Math.max(0, lo - padv); hi = hi + padv;
+    const padv = Math.max(m.entry ? Math.max(hi * 0.04, m.lower ? 0.05 : 1) : m.lower ? 0.05 : 1, (hi - lo) * 0.25); lo = Math.max(0, lo - padv); hi = hi + padv;
     const step = (hi - lo) / 3;
     const x = i => n === 1 ? L + (W - L - R) / 2 : L + (W - L - R) * i / (n - 1);
     const y = v => T + (H - T - B) * (m.lower ? (v - lo) : (hi - v)) / (hi - lo);   // faster is higher
@@ -322,12 +340,12 @@ function skillCard(sk) {
     stats = `<div class="exstats">
       <div><span>Baseline</span><b>${num(base)}</b></div>
       <div><span>Best</span><b>${num(best)}</b></div>
-      <div><span>${m.lower ? 'Faster' : 'Higher'} by</span><b class="hl">${g > 0 ? num(g) : '–'}</b></div></div>`;
+      <div><span>${m.gainLbl}</span><b class="hl">${g > 0 ? num(g) : '–'}</b></div></div>`;
   }
   return `<section class="pad cardwrap">
       <article class="excard">
         <div class="extop"><span class="pill">${m.kick}</span></div>
-        ${ts.length ? '' : `<div class="exart">${sk === 'vertical' ? JUMPART : SPRINT}</div>`}
+        ${ts.length ? '' : `${m.art ? `<div class="exart">${BIG_ART[m.art]()}</div>` : `<div class="exart ico">${ICONS[practice(sk).icon]}</div>`}`}
         <div class="exbody">
           <h2>${m.title}</h2>
           <p>${m.blurb}</p>
@@ -341,14 +359,15 @@ function skillCard(sk) {
     </section>`;
 }
 
-function upNext(sk) {
-  const m = MET[sk], ts = testsOf(sk);
-  const lv = S.skillLv?.[sk];
-  const sub = ts.length ? `${lv ? (lv.due ? 'Bar test due · ' : tierName(lv.tier) + ' · ') : ''}Best ${m.fmt(bestOf(ts.map(val), sk))}${m.u}` : 'No baseline yet · Measure first';
-  return `<button class="upnext" data-act="pick" data-sk="${sk}">
-      <span class="uicon">${sk === 'vertical' ? ICONS.jump : ICONS.burst}</span>
-      <span class="utxt"><b>${m.title}</b><span>${sub}</span></span>${ICONS.chev}</button>`;
+/* the practice library on the home page: one tile per practice, grouped by what it builds */
+function practiceTile(sk) {
+  const p = practice(sk), lv = S.skillLv?.[sk], c = coachForSkill(sk), on = sk === curSk();
+  const sub = lv ? (lv.due ? 'Bar test due' : tierName(lv.tier, sk)) : 'Not tested yet';
+  return `<button class="ptile${on ? ' on' : ''}" data-act="pick" data-sk="${sk}" aria-pressed="${on}">
+      <span class="uicon">${ICONS[p.icon]}</span><b>${esc(p.name)}</b><span class="pt-sub">${esc(sub)}</span>${c ? `<span class="pt-coach">${esc(coachName(c))}</span>` : ''}</button>`;
 }
+const practiceLibrary = () => `<section class="section pad"><div class="shead"><h3>Practices</h3></div>
+    ${PRACTICE_GROUPS.map(g => `<h4 class="pt-group">${esc(g.name)}</h4><div class="ptiles">${g.practices.map(practiceTile).join('')}</div>`).join('')}</section>`;
 
 function renderHome() {
   checkLevels();
@@ -372,12 +391,12 @@ function renderHome() {
     ${levelBar(cur)}
     ${skillCard(cur)}
     ${gameDayRow()}
-    <section class="section pad"><div class="shead"><h3>Up next</h3></div>
-      <div class="stack">${READY.filter(k => k !== cur).map(upNext).join('')}</div></section>
+    ${practiceLibrary()}
+    ${headCoachRow()}
     <section class="section pad stack">${weekStrip()}</section>`;
   const ts = testsOf();
   const results = `
-    <div class="pad"><div class="skilltabs" role="tablist">${READY.map(sk => `<button role="tab" data-act="r-sk" data-sk="${sk}" aria-selected="${sk === curSk()}">${sk === 'vertical' ? 'Jump' : 'Burst'}</button>`).join('')}</div></div>
+    <div class="pad"><div class="skilltabs" role="tablist">${READY.map(sk => `<button role="tab" data-act="r-sk" data-sk="${sk}" aria-selected="${sk === curSk()}">${esc(practice(sk).tab)}</button>`).join('')}</div></div>
     <section class="pad"><div class="rcard">${resultsCard()}</div></section>
     ${ts.length ? `<section class="section pad"><h2>All measurements</h2>${history()}</section>` : ''}
     ${benchSection()}
@@ -389,6 +408,8 @@ function renderHome() {
       <button data-act="tab" data-tab="results" aria-current="${tab === 'results' ? 'page' : 'false'}">${ICONS.trophy}<span>Results</span></button>
     </nav>`;
   drawChart();
+  const tabs = $('.skilltabs'), at = tabs?.querySelector('[aria-selected=true]');
+  if (at) tabs.scrollLeft = at.offsetLeft - (tabs.clientWidth - at.offsetWidth) / 2;
 }
 
 /* ---------- weekly schedule, re-test prompts, calendar reminders ---------- */
@@ -417,8 +438,12 @@ function sessionsSinceTest(sk) {
 }
 
 function retestBanner(sk) {
-  const n = sessionsSinceTest(sk), what = sk === 'vertical' ? 'jump' : 'burst';
-  if (n === null) return `<button class="minibanner" data-act="measure" data-sk="${sk}"><b>Get your baseline</b><span>Measure your ${what} before your first workout.</span></button>`;
+  const n = sessionsSinceTest(sk), { what, retestDays } = MET[sk];
+  if (n === null) return `<button class="minibanner" data-act="measure" data-sk="${sk}"><b>Get your baseline</b><span>Do the ${what} test before your first workout.</span></button>`;
+  if (retestDays) {
+    const ts = testsOf(sk), days = Math.floor((Date.now() - new Date(ts[ts.length - 1].at)) / DAY_MS);
+    return days < retestDays ? '' : `<button class="minibanner" data-act="measure" data-sk="${sk}"><b>Re-test day</b><span>${Math.round(days / 7)} weeks since your last ${what} test.</span></button>`;
+  }
   if (n >= RETEST_EVERY) return `<button class="minibanner" data-act="measure" data-sk="${sk}"><b>Re-test day</b><span>${n} sessions since your last ${what} test.</span></button>`;
   return '';
 }
@@ -464,7 +489,7 @@ function renderSched() {
       <div class="daypick">${WEEK.map(wd => `<button class="dp" data-act="s-day" data-d="${wd}" aria-pressed="${sc.days.includes(wd)}" aria-label="${DAY_SHORT[wd]}">${DAY_SHORT[wd]}</button>`).join('')}</div>
       <p class="muted small">Leave a rest day between sessions when you can. Your legs get faster while they recover.</p>
       <div class="field"><label for="s-time">What time?</label><input type="time" id="s-time" value="${esc(sc.time)}"></div>
-      <p class="muted small">Every ${RETEST_EVERY} sessions the app asks you to re-test your burst, so your graph keeps growing.</p>
+      <p class="muted small">The app tells you when it is time to re-test, so your graph keeps growing.</p>
       <button class="btn" data-act="s-save" ${n ? '' : 'disabled'}>Save schedule</button>
       ${S.schedule ? '<button class="btn ghost" data-act="s-clear">Remove schedule</button>' : ''}
     </section>`;
@@ -540,6 +565,9 @@ function perfectWeek() {
   return WEEK.every((wd, i) => !sc.days.includes(wd) || done.has(dayKey(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i))));
 }
 
+/* best level in the practices rated on player levels (Rookie to NBA); strength, mobility and others have their own names */
+const playerTier = () => Math.max(0, ...READY.filter(sk => !practice(sk).tiers).map(sk => S.skillLv?.[sk]?.tier || 0));
+
 const BADGES = [
   { id: 'baseline', mark: '1st', name: 'Baseline set', hint: 'Do your first measurement', test: () => testsOf('first-step').length >= 1 },
   { id: 'pb1', mark: 'PB', name: 'New best', hint: 'Beat your best time', test: () => pbCount() >= 1 },
@@ -563,8 +591,8 @@ const BADGES = [
   { id: 'w8', mark: '8W', name: 'Unstoppable', hint: '8 weeks in a row on plan', test: () => weekStreak() >= 8 },
   { id: 'lv2', mark: 'L2', name: 'Level up', hint: 'Get any drill to level 2', test: () => maxLevel() >= 2 },
   { id: 'lv3', mark: 'L3', name: 'Maxed out', hint: 'Get any drill to level 3', test: () => maxLevel() >= 3 },
-  { id: 'varsity', mark: 'VAR', name: 'Varsity', hint: 'Pass the Varsity bar in any skill', test: () => Object.values(S.skillLv || {}).some(l => l.tier >= 3) },
-  { id: 'college', mark: 'D1', name: 'College ready', hint: 'Pass the College D1 bar in any skill', test: () => Object.values(S.skillLv || {}).some(l => l.tier >= 4) },
+  { id: 'varsity', mark: 'VAR', name: 'Varsity', hint: 'Pass a Varsity bar', test: () => playerTier() >= 3 },
+  { id: 'college', mark: 'D1', name: 'College ready', hint: 'Pass a College D1 bar', test: () => playerTier() >= 4 },
 ];
 
 /* award new badges; returns the ones just earned */
@@ -588,7 +616,7 @@ function badgesSection() {
 /* ---------- skill levels: pass a bar test to move up, a long break means a new bar test ---------- */
 const BREAK_DAYS = 21;                           // days without training or testing a skill before a bar test is due
 const DAY_MS = 864e5;
-const tiers = () => SPORT().tiers;
+const tiers = (sk = curSk()) => practice(sk).tiers || SPORT().tiers;
 const meets = (v, bar, sk) => !isBetter(bar, v, sk);           // v is at or past the bar
 const tierFor = (v, sk) => { const b = MET[sk].bars; let t = 0; for (let i = 1; i < b.length; i++) if (meets(v, b[i], sk)) t = i; return t; };
 function lastActive(sk) {
@@ -617,9 +645,9 @@ function levelAfterTest(sk, v) {
   if (due && passed < was) { lv.tier = was - 1; lv.at = at; return { kind: 'down', tier: was - 1, was }; }
   return { kind: due ? 'kept' : 'same', tier: was };
 }
-const tierName = t => tiers()[t];
+const tierName = (t, sk) => tiers(sk)[t];
 function levelBar(sk) {
-  const m = MET[sk], lv = S.skillLv?.[sk], T = tiers(), top = T.length - 1;
+  const m = MET[sk], lv = S.skillLv?.[sk], T = tiers(sk), top = T.length - 1;
   if (!lv) return `<section class="pad"><div class="lvcard">
       <div class="lvhead"><span class="lvk">${m.kick} level</span></div>
       <div class="lvname">Not rated yet</div>
@@ -643,7 +671,7 @@ function levelBar(sk) {
 /* result screen line about the level */
 function levelLine(r, sk) {
   if (!r) return '';
-  const m = MET[sk], T = tiers(), b = m.bars, nx = r.tier < T.length - 1 ? `Next bar: <b>${T[r.tier + 1]}</b> at ${m.fmt(b[r.tier + 1])}${m.u}` : 'You are at the top level.';
+  const m = MET[sk], T = tiers(sk), b = m.bars, nx = r.tier < T.length - 1 ? `Next bar: <b>${T[r.tier + 1]}</b> at ${m.fmt(b[r.tier + 1])}${m.u}` : 'You are at the top level.';
   if (r.kind === 'placed') return `<p class="nextlv">Your level: <b>${T[r.tier]}</b>. ${nx}</p>`;
   if (r.kind === 'up') return `<p class="lvup">${ICONS.up}Level up: ${T[r.tier]}</p><p class="nextlv">${nx}</p>`;
   if (r.kind === 'down') return `<p class="nextlv">Back to <b>${T[r.tier]}</b> after your break. Pass the ${T[r.was]} bar (${m.fmt(b[r.was])}${m.u}) to win it back.</p>`;
@@ -921,7 +949,53 @@ function renderMeasurePage() {
   drawChart();
 }
 
+function renderEntryGuide() {
+  const p = practice(curSk()), m = p.measure;
+  $('#app').innerHTML = bar('How to measure', 'm-home') + `
+    <section class="pad guide">
+      <div class="testhead"><span class="uicon">${ICONS[p.icon]}</span><div><h2>${esc(m.name)}</h2><span class="muted small">${m.attempts > 1 ? `Best of ${m.attempts} tries` : 'One good try'}</span></div></div>
+      <ol class="steps">${m.steps.map(([h, t], i) => `<li><span class="stepn">${i + 1}</span><div><b>${esc(h)}</b><p>${esc(t)}</p></div></li>`).join('')}</ol>
+      <button class="btn" data-act="m-enter">Enter my result</button>
+    </section>`;
+}
+const YB_REACH = ['front', 'backout', 'backin'];
+const FORMULA = { ybalance: v => YB_REACH.reduce((t, k) => t + v[k], 0) / (3 * v.leg) * 100 };
+function entrySheet() {
+  const m = practice(curSk()).measure, x = MX();
+  const fields = m.fields || [['v', m.ask, m.placeholder]];
+  sheet(`<h2>${esc(m.name)}</h2>
+    <form id="f-entry" class="field" autocomplete="off">
+      ${fields.map(([id, label, ph], i) => `<label for="en-${id}">${esc(label)}</label><input id="en-${id}" data-k="${id}" inputmode="decimal" placeholder="${esc(ph)}" enterkeyhint="${i + 1 < fields.length ? 'next' : 'done'}">`).join('')}
+      <button type="submit" hidden></button></form>
+    <p class="muted small" id="en-msg" aria-live="polite"></p>
+    <button class="btn" id="b-entry" disabled>Save result</button>
+    <button class="btn ghost" data-close>Cancel</button>`, el => {
+    const inputs = [...el.querySelectorAll('input[data-k]')], b = el.querySelector('#b-entry'), msg = el.querySelector('#en-msg');
+    const read = () => {
+      const raw = inputs.map(i => i.value.trim().replace(',', '.'));
+      if (raw.some(t => t === '' || !/^\d+(\.\d+)?$/.test(t))) return null;
+      const o = Object.fromEntries(inputs.map((i, k) => [i.dataset.k, +raw[k]]));
+      if (m.formula && !(o.leg > 0)) return null;
+      return m.formula ? FORMULA[m.formula](o) : o.v;
+    };
+    const ok = v => v != null && v >= m.min && v <= m.max && (m.unit !== 'reps' || Number.isInteger(v));
+    const check = () => {
+      const v = read(); b.disabled = !ok(v);
+      msg.textContent = v == null ? '' : !ok(v) ? (m.unit === 'reps' && !Number.isInteger(v) ? 'Count whole reps only.' : `Check your numbers. A result is between ${m.min} and ${m.max}${x.u}.`) : m.formula ? `Your score: ${x.fmt(v)}${x.u}` : '';
+    };
+    inputs.forEach(i => i.addEventListener('input', check));
+    const go = e => {
+      e?.preventDefault(); const v = read();
+      if (!ok(v)) { inputs.find(i => !i.value.trim())?.focus(); return; }
+      beep(1, 1); closeSheet(); addAttempt(v, m.method);
+    };
+    el.querySelector('#f-entry').addEventListener('submit', go);
+    b.addEventListener('click', go);
+  });
+}
+
 function renderGuide() {
+  if (MX().entry) return renderEntryGuide();
   const j = curSk() === 'vertical';
   $('#app').innerHTML = bar('How to measure', 'm-home') + `
     <section class="pad guide">
@@ -1049,7 +1123,7 @@ function renderMark() {
         ${FACTORS.map(([f, l]) => `<label><input type="radio" name="factor" value="${f}" ${M.factor === f ? 'checked' : ''}><span>${l}</span></label>`).join('')}
       </fieldset>
       <div class="result"><span>${m.result}</span><b id="t-result">--</b><p id="t-hint" class="muted small"></p></div>
-      <button class="btn" id="b-save-m" data-act="m-save" disabled>Save attempt ${Math.min(att().list.length + 1, ATTEMPTS)}</button>
+      <button class="btn" id="b-save-m" data-act="m-save" disabled>Save attempt ${Math.min(att().list.length + 1, attempts())}</button>
     </section>`;
   const v = $('#vid'), sc = $('#scrub');
   v.addEventListener('loadedmetadata', () => { sc.max = v.duration || 1; });
@@ -1091,19 +1165,19 @@ function markAction(act, a) {
   else if (act === 'm-set') { M[a.dataset.k] = v.currentTime; updateMark(); }
 }
 
-/* ---------- 3 attempts per measurement: the best one is saved ---------- */
-const ATTEMPTS = 3;
+/* ---------- attempts per measurement (3 when filmed, set in playbook.json otherwise): the best one is saved ---------- */
+const attempts = () => MX().attempts || 3;
 const att = () => (U.att && U.att.sk === curSk()) ? U.att : (U.att = { sk: curSk(), list: [] });
 function attBar() {
-  const a = att(), k = Math.min(a.list.length + 1, ATTEMPTS);
-  return `<div class="attbar pad"><span>Attempt ${k} of ${ATTEMPTS}</span>
-    <div class="adash" aria-hidden="true">${Array.from({ length: ATTEMPTS }, (_, i) => `<i class="${i < a.list.length ? 'fin' : i === a.list.length ? 'on' : ''}"></i>`).join('')}</div></div>`;
+  const a = att(), of = attempts(), k = Math.min(a.list.length + 1, of);
+  return `<div class="attbar pad"><span>Attempt ${k} of ${of}</span>
+    <div class="adash" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${i < a.list.length ? 'fin' : i === a.list.length ? 'on' : ''}"></i>`).join('')}</div></div>`;
 }
 function addAttempt(v, method) {
   const a = att(); a.list.push({ v: Math.round(v * 1000) / 1000, method });
   if (M.url) URL.revokeObjectURL(M.url);
   Object.assign(M, { url: null, start: null, finish: null, live: false });
-  if (a.list.length >= ATTEMPTS) return finishAttempts();
+  if (a.list.length >= attempts()) return finishAttempts();
   U.view = 'attempt'; render(); scrollTo(0, 0);
 }
 function finishAttempts() {
@@ -1113,7 +1187,7 @@ function finishAttempts() {
   U.att = null; U.view = 'done'; render(); scrollTo(0, 0);
 }
 function renderAttempt() {
-  const m = MX(), a = att(); if (!a.list.length) { U.view = 'film'; return render(); }
+  const m = MX(), a = att(); if (!a.list.length) { U.view = m.entry ? 'guide' : 'film'; return render(); }
   const last = a.list[a.list.length - 1].v, best = bestOf(a.list.map(x => x.v));
   $('#app').innerHTML = bar(`Measure · ${m.kick}`, 'm-quit') + attBar() + `
     <section class="pad guide attempt">
@@ -1121,7 +1195,7 @@ function renderAttempt() {
       <div class="abig">${m.fmt(last)}<small>${m.unit === 'sec' ? 's' : m.unit}</small></div>
       <p class="muted">${a.list.length > 1 ? `Best so far: ${m.fmt(best)}${m.u}. ` : ''}Take a short rest, then go again. Your best attempt counts.</p>
       ${attList(a.list)}
-      <button class="btn" data-act="m-next">Attempt ${a.list.length + 1} of ${ATTEMPTS}</button>
+      <button class="btn" data-act="m-next">Attempt ${a.list.length + 1} of ${attempts()}</button>
       <button class="btn ghost" data-act="m-finish">Finish with best of ${a.list.length}</button>
     </section>`;
 }
@@ -1151,7 +1225,7 @@ function renderDone() {
     : d > eps ? `${m.diff(d)} ${m.better} than last time.` : d < -eps ? `${m.diff(-d)} ${m.worse} than last time. Keep at it.` : 'Same as last time.';
   const earned = BADGES.filter(x => badges.includes(x.id));
   $('#app').innerHTML = `<section class="done pad" id="reveal">
-      <span class="kick" id="rv-kick">Measurement #${n} · ${m.result.toLowerCase()}…</span>
+      <span class="kick" id="rv-kick">Measurement #${n} · ${esc(m.result.toLowerCase())}…</span>
       <div class="big"><span id="rv">--</span><small>${m.unit === 'sec' ? 's' : m.unit}</small></div>
       <div class="after" id="rv-after" hidden>
         ${m.sub(v) ? `<p class="subval">${m.sub(v)}</p>` : ''}
@@ -1222,6 +1296,7 @@ function measureAction(act, a) {
   else if (act === 'm-rec-go') recGo();
   else if (act === 'm-rec-cancel') { U.view = 'rec'; render(); }
   else if (act === 'm-save') { const t = markValue(); if (!t) return; beep(1, 1); addAttempt(t, 'video'); }
+  else if (act === 'm-enter' || (act === 'm-next' && MX().entry)) entrySheet();
   else if (act === 'm-next') { U.view = 'film'; render(); scrollTo(0, 0); }
   else if (act === 'm-finish') finishAttempts();
   else if (act === 'm-quit') quitAttempts();
@@ -1229,9 +1304,10 @@ function measureAction(act, a) {
 }
 
 /* ---------- training: equipment check, session builder, player ---------- */
-const TARGET_SEC = 20 * 60;           // aim for about 20 minutes
+const targetSec = () => (practice(curSk()).session?.minutes || 20) * 60;  // aim for about this long
+const HARD_AFTER = 4;                 // sessions of a practice before its hardest landings and lifts appear
 const LEVEL_UP_AFTER = 3;             // completions at a level before moving up
-const CAT_NAME = { warmup: 'Warm-up', accel: 'Acceleration', power: 'Power', strength: 'Strength', reaction: 'Reaction', footwork: 'Footwork', resisted: 'Resisted' };
+const catName = d => practice(curSk())?.cats[d.cat] || PRACTICES.find(p => p.cats[d.cat])?.cats[d.cat] || d.cat;
 
 const drillById = id => DRILLS.find(d => d.id === id);
 const lvlOf = id => Math.min(3, Math.max(1, S.levels?.[id]?.level || 1));
@@ -1242,7 +1318,9 @@ const fmtMin = s => `${Math.max(1, Math.round(s / 60))} min`;
 
 function buildSession(equip) {
   const have = new Set(equip), used = new Set(), plan = [];
-  const fits = d => d.goals.includes(curSk()) && d.equip.every(e => have.has(e));
+  const ready = S.workouts.filter(w => (w.skill || 'first-step') === curSk()).length >= HARD_AFTER;
+  const heavy = t => t && (t.supervise || t.difficulty === 5 || (t.difficulty === 4 && t.impact === 'high'));
+  const fits = d => d.goals.includes(curSk()) && d.equip.every(e => have.has(e)) && (ready || !heavy(d.tags));
   // when each drill was last done (session index); never done = -1. Picking the oldest keeps sessions different.
   const last = {};
   S.workouts.forEach((w, i) => (w.drills || []).forEach(x => { last[x.id] = i; }));
@@ -1255,13 +1333,15 @@ function buildSession(equip) {
   };
   pick(['warmup']); pick(['warmup']);
   // with few drills available (e.g. at home) use at most half of them, so the next session can be different
-  const MAINS = ['accel', 'power', 'strength', 'reaction', 'footwork', 'resisted'];
+  const MAINS = [...new Set(DRILLS.filter(fits).map(d => d.cat))].filter(c => c !== 'warmup');
   const maxMain = Math.max(3, Math.floor(DRILLS.filter(d => fits(d) && MAINS.includes(d.cat)).length / 2));
   let mains = 0;
-  const room = () => mains < maxMain && planSec(plan) < TARGET_SEC - 180;
+  const room = () => mains < maxMain && planSec(plan) < targetSec() - 180;
   for (const c of shuffle(MAINS)) if (room() && pick([c])) mains++;
   while (room() && pick(MAINS)) mains++;
-  return plan;
+  // some kinds of drill belong at the end, such as core work after the big lifts
+  const finish = practice(curSk()).session?.finish || [], late = p => finish.includes(drillById(p.id).cat);
+  return [...plan.filter(p => !late(p)), ...plan.filter(late)];
 }
 
 /* equipment question: suggested places, the athlete's own saved setups, and the equipment list */
@@ -1366,14 +1446,15 @@ const REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const BOLT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
 const SOUND = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>${on ? '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="m16 9 6 6M22 9l-6 6"/>'}</svg>`;
 
-const FOCUS = { 'first-step': 'Burst', vertical: 'Jump' };
+const DIFF_NAME = ['', 'Beginner', 'Easy', 'Medium', 'Hard', 'Very hard'];  // tags.difficulty, 1 to 5
+const WITH_NAME = { partner: 'Needs a partner' };
 const PLACE_PILL = { home: 'At home', outside: 'Outside', court: 'At the court', gym: 'At the gym' };
 const setSec = L => L.sets * L.work + (L.sets - 1) * L.rest;           // one drill, without the get-ready time
 const setsLine = L => `${L.sets} × ${L.work} s`;
 const fmtClock = s => `${Math.floor(s / 60)}:${pad2(Math.max(0, s % 60))}`;
 const planDrill = p => { const d = drillById(p.id); return { p, d, L: d.levels[p.level - 1] }; };
 /* the label above a drill: its game-day aspect, or its category and level */
-const drillKick = (p, d) => p.aspect ? aspectOf(p.aspect).name : `${CAT_NAME[d.cat]} · Level ${p.level}`;
+const drillKick = (p, d) => p.aspect ? aspectOf(p.aspect).name : `${catName(d)} · Level ${p.level}`;
 
 /* thin bar across the top: one segment per drill, the current one filled by `part` (0–1) */
 function segBar(i, part, n = U.plan.length) {
@@ -1396,13 +1477,13 @@ function renderPlan() {
   if (!U.plan?.length) { U.view = 'equip'; return render(); }
   const rows = U.plan.map((p, i) => ({ ...planDrill(p), i }));
   const warm = rows.filter(r => r.d.cat === 'warmup'), main = rows.filter(r => r.d.cat !== 'warmup');
-  const sk = SKILLS.find(s => s.id === curSk());
+  const sk = practice(curSk());
   const box = boxById(U.place);
   const pill = box ? (box.mine ? box.name : PLACE_PILL[box.id] || box.name) : '';
   const avg = U.plan.reduce((t, p) => t + p.level, 0) / U.plan.length;
   const inten = avg < 1.67 ? 1 : avg < 2.34 ? 2 : 3;
   const gear = [...new Set(U.plan.flatMap(p => drillById(p.id).equip))];
-  const cats = [...new Set(main.map(r => r.d.cat))];
+  const cats = [...new Set(main.map(r => catName(r.d)))];
   const mins = list => fmtMin(list.reduce((t, r) => t + drillSec(r.d, r.p.level), 0)).toUpperCase();
   const row = r => `<button class="bd-row" data-act="t-brief" data-i="${r.i}"><span class="dicon">${drillArt(r.d.id)}</span><b>${esc(r.d.name)}</b><span>${setsLine(r.L)}</span></button>`;
   $('#app').innerHTML = `<section class="board">
@@ -1411,21 +1492,30 @@ function renderPlan() {
     <div class="pad bd-body">
       ${boardStreak()}
       <div class="bd-hero">
-        <div class="bd-top"><div><span class="bd-kick">${esc(sk.name)}${FOCUS[sk.id] ? ' · ' + FOCUS[sk.id] : ''}</span>
+        <div class="bd-top"><div><span class="bd-kick">${esc(sk.name)}</span>
           <span class="bd-min">${Math.max(1, Math.round(planSec(U.plan) / 60))}<small> min</small></span></div>
           ${pill ? `<span class="bd-pill">${esc(pill)}</span>` : ''}</div>
         <div class="bd-stats">
           <div><span>Drills</span><b>${U.plan.length}</b></div>
           <div><span>Intensity</span><b class="inten"><span aria-hidden="true">${[1, 2, 3].map(k => `<i class="${k <= inten ? 'on' : ''}"></i>`).join('')}</span>${['Low', 'Medium', 'High'][inten - 1]}</b></div>
-          <div><span>Gear</span><b>${esc(eqShort(gear))}</b></div>
+          <div><span>Gear</span><b>${esc(gear.length > 3 ? eqShort(gear.slice(0, 2)) + ' +' + (gear.length - 2) : eqShort(gear))}</b></div>
         </div>
-        ${cats.length ? `<div class="bd-chips">${cats.map(c => `<span>${CAT_NAME[c]}</span>`).join('')}</div>` : ''}
+        ${cats.length ? `<div class="bd-chips">${cats.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
       </div>
+      ${safetyNote(sk)}
       ${warm.length ? `<h4 class="bd-h">WARM-UP · ${mins(warm)}</h4>${warm.map(row).join('')}` : ''}
       ${main.length ? `<h4 class="bd-h">MAIN · ${mins(main)}</h4>${main.map(row).join('')}` : ''}
     </div>
     <div class="dock pad"><button class="btn" data-act="t-brief" data-i="0">${PLAY}Start session</button></div>
   </section>`;
+}
+
+/* one safety line per practice; it changes when yesterday was already hard on the legs */
+const hardLegs = sk => /legs/.test(practice(sk)?.dose.hardOn || '');
+function safetyNote(p) {
+  const y = new Date(); y.setDate(y.getDate() - 1); const yk = dayKey(y);
+  const twice = hardLegs(p.id) && S.workouts.some(w => dayKey(new Date(w.at)) === yk && hardLegs(w.skill || 'first-step'));
+  return `<p class="bd-safe${twice ? ' warn' : ''}">${ICONS.shield}<span>${esc(twice ? 'You trained your legs yesterday. Mobility is a better pick for today, or keep this one easy.' : p.safety)}</span></p>`;
 }
 
 /* streak line at the top of the board: today's session adds a day */
@@ -1462,7 +1552,8 @@ function demoPanel(d) {
 }
 
 /* coaches: content/coach/<id>/coach.json, listed in content/coach/index.json.
-   A coach leads the drills whose goals overlap his goals. His intro clip plays once its status is "ready". */
+   A coach leads the drills whose goals overlap the coach's goals. The intro clip plays once its status is "ready".
+   The head coach leads no drills: one is assigned to each athlete (S.headCoach) and leads the staff. */
 const COACHES = [];
 const COACH_DIR = 'content/coach/';
 fetch(COACH_DIR + 'index.json').then(r => r.ok ? r.json() : { coaches: [] })
@@ -1471,7 +1562,11 @@ fetch(COACH_DIR + 'index.json').then(r => r.ok ? r.json() : { coaches: [] })
     const f = n => n ? `${COACH_DIR}${id}/${n}` : null, it = c.intro || {};
     return { ...c, id, avatar: f(c.avatar), image: f(c.image), video: it.status === 'ready' ? f(it.video) : null, poster: f(it.poster), secs: it.durationSeconds };
   }).catch(() => null))))
-  .then(list => { COACHES.push(...list.filter(Boolean)); if (U.view === 'brief' || U.view === 'coach') render(); }).catch(() => {});
+  .then(list => { COACHES.push(...list.filter(Boolean)); if (!S.headCoach) { S.headCoach = COACHES.find(c => c.head)?.id || null; save(); }
+    if (READY.length && S.name && S.skill && (!U.view || U.view === 'brief' || U.view === 'coach')) render(); }).catch(() => {});
+const headCoach = () => COACHES.find(c => c.id === S.headCoach) || COACHES.find(c => c.head);
+const initials = n => n.split(' ').map(w => w[0]).join('');
+const face = c => c.avatar ? `<img src="${esc(c.avatar)}" alt="">` : `<span class="face" aria-hidden="true">${esc(initials(c.name))}</span>`;
 const coachById = id => COACHES.find(c => c.id === id);
 const coachForSkill = sk => COACHES.find(c => (c.goals || []).includes(sk));
 /* in a skill session the coach of that skill; on game day the first coach whose goals the drill has */
@@ -1482,10 +1577,22 @@ const coachName = c => `Coach ${c.name}`;
 function coachChip(d) {
   const c = coachForDrill(d); if (!c) return '';
   return `<button class="br-coach" data-act="c-open" data-id="${esc(c.id)}" aria-label="Meet ${esc(coachName(c))}">
-    ${c.avatar ? `<img src="${esc(c.avatar)}" alt="">` : ''}<span><b>${esc(coachName(c))}</b><small>${esc(c.role || '')}</small></span>${NEXT}</button>`;
+    ${face(c)}<span class="bc-txt"><b>${esc(coachName(c))}</b><small>${esc(c.role || '')}</small></span>${NEXT}</button>`;
+}
+function headCoachRow() {
+  const c = headCoach(); if (!c) return '';
+  return `<section class="section pad"><div class="shead"><h3>Your head coach</h3></div>
+    <button class="br-coach" data-act="c-open" data-id="${esc(c.id)}">${face(c)}<span class="bc-txt"><b>${esc(coachName(c))}</b><small>Your levels and your coaching staff</small></span>${NEXT}</button></section>`;
+}
+/* head coach page: the coaches, the practices each one leads and where the athlete stands in them */
+function staffSection() {
+  return `<div class="cp-sec"><h3>Your coaching staff</h3>${COACHES.filter(c => !c.head).map(c => `<div class="staff">
+      <button class="br-coach" data-act="c-open" data-id="${esc(c.id)}">${face(c)}<span class="bc-txt"><b>${esc(coachName(c))}</b><small>${esc(c.role || '')}</small></span>${NEXT}</button>
+      ${READY.filter(sk => c.goals.includes(sk)).map(sk => { const lv = S.skillLv?.[sk];
+        return `<button class="staff-pr" data-act="pick" data-sk="${sk}"><span>${esc(practice(sk).name)}</span><b>${lv ? esc(tierName(lv.tier, sk)) : 'Not tested yet'}</b></button>`; }).join('')}</div>`).join('')}</div>`;
 }
 function openCoach(id, then) { U.coach = id; U.coachThen = then; S.coachMet = { ...(S.coachMet || {}), [id]: new Date().toISOString() }; save(); U.view = 'coach'; render(); scrollTo(0, 0); }
-/* first burst session: meet the coach before the briefing */
+/* first session of a practice: meet the coach before the briefing */
 const coachToMeet = () => { if (U.mode === 'gameday') return null; const c = coachForSkill(curSk()); return c && !S.coachMet?.[c.id] ? c : null; };
 
 function renderCoach() {
@@ -1493,30 +1600,36 @@ function renderCoach() {
   const first = U.coachThen === 'brief' && !U.coachSeen, drills = coachDrills(c), all = U.coachAll || drills.length <= 6;
   const still = c.poster || c.image; /* intro-poster.jpg may not exist yet: the img falls back to still.jpg */
   const media = c.video
-    ? `${c.image ? `<img src="${esc(c.image)}" alt="">` : ''}<video id="c-vid" src="${esc(c.video)}" poster="${esc(c.poster || c.image || '')}" autoplay muted playsinline preload="auto" aria-label="${esc(coachName(c))} introduces himself"
+    ? `${c.image ? `<img src="${esc(c.image)}" alt="">` : ''}<video id="c-vid" src="${esc(c.video)}" poster="${esc(c.poster || c.image || '')}" autoplay muted playsinline preload="auto" aria-label="${esc(coachName(c))} intro"
         onerror="this.parentNode.classList.add('no-vid');this.remove()" onended="this.parentNode.classList.add('ended')"></video>
        <button class="cp-snd" data-act="c-snd" aria-pressed="false" aria-label="Turn on sound to hear ${esc(c.name)}">${SOUND(false)}<span>Tap for sound</span></button>
        <button class="br-replay cp-replay" data-act="c-replay" aria-label="Play intro again">${REPLAY}</button>`
-    : still ? `<img src="${esc(still)}" alt="${esc(coachName(c))}"${c.poster && c.image ? ` onerror="this.onerror=null;this.src='${esc(c.image)}'"` : ''}>` : '';
+    : still ? `<img src="${esc(still)}" alt="${esc(coachName(c))}"${c.poster && c.image ? ` onerror="this.onerror=null;this.src='${esc(c.image)}'"` : ''}>` : `<span class="cp-initials" aria-hidden="true">${esc(initials(c.name))}</span>`;
+  const [they, , their] = c.pronouns || ['they', 'them', 'their'];
   $('#app').innerHTML = `<section class="coachp">
     <div class="cp-hero${c.video ? ' has-vid' : ''}">${media}
       <div class="cp-top pad"><button class="iconbtn round" data-act="c-close" aria-label="Close">${CLOSE}</button>
         <span class="cp-tag${c.video ? ' vid' : ''}">${c.video ? `Intro${c.secs ? ` · ${c.secs} s` : ''}` : 'Intro clip coming soon'}</span><span style="width:44px"></span></div>
-      <div class="cp-name pad"><span class="kick">${first ? 'MEET YOUR COACH' : 'YOUR COACH'}</span><h1>${esc(coachName(c))}</h1><p>${esc(c.role || '')}</p></div>
+      <div class="cp-name pad"><span class="kick">${c.head ? 'YOUR HEAD COACH' : first ? 'MEET YOUR COACH' : 'YOUR COACH'}</span><h1>${esc(coachName(c))}</h1><p>${esc(c.role || '')}</p></div>
     </div>
     <div class="pad cp-body">
       ${c.motto ? `<blockquote class="cp-motto">“${esc(c.motto.replace(/^"|"$/g, ''))}”</blockquote>` : ''}
-      ${c.story?.length ? `<div class="cp-sec"><h3>His story</h3>${c.story.map(s => `<p>${esc(s)}</p>`).join('')}</div>` : ''}
+      ${c.story?.length ? `<div class="cp-sec"><h3>${their[0].toUpperCase() + their.slice(1)} story</h3>${c.story.map(s => `<p>${esc(s)}</p>`).join('')}</div>` : ''}
       ${c.expertise?.length ? `<div class="cp-chips">${c.expertise.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
-      ${drills.length ? `<div class="cp-sec"><h3>Drills he leads <small>${drills.length}</small></h3>
+      ${c.head ? staffSection() : ''}
+      ${drills.length ? `<div class="cp-sec"><h3>Drills ${they} ${they === 'they' ? 'lead' : 'leads'} <small>${drills.length}</small></h3>
         <ul class="cp-drills">${(all ? drills : drills.slice(0, 6)).map(d => `<li><span class="dicon">${drillArt(d.id)}</span>${esc(d.name)}</li>`).join('')}</ul>
         ${all ? '' : `<button class="linkbtn" data-act="c-all">Show all ${drills.length}</button>`}</div>` : ''}
+      <p class="muted small">${esc(coachName(c))} is an AI coach, not a real person or a medical professional.</p>
     </div>
     <div class="dock pad"><button class="btn" data-act="c-close">${U.coachThen === 'brief' ? `${PLAY}${first ? 'Let\'s train' : 'Back to briefing'}` : 'Done'}</button></div>
   </section>`;
 }
 function coachAction(act, a) {
-  if (act === 'c-open') { U.coachAll = false; U.coachSeen = true; openCoach(a.dataset.id, U.view || null); }
+  if (act === 'c-open') { /* from the head coach's page, closing goes back to that page */
+    U.coachFrom = U.view === 'coach' ? { id: U.coach, then: U.coachThen } : null;
+    U.coachAll = false; U.coachSeen = true; openCoach(a.dataset.id, U.view === 'coach' ? U.coachThen : U.view || null); }
+  else if (act === 'c-close' && U.coachFrom) { const f = U.coachFrom; U.coachFrom = null; U.coachAll = false; openCoach(f.id, f.then); }
   else if (act === 'c-close') { const then = U.coachThen; U.coach = null; U.coachAll = false; U.coachSeen = false; U.view = then || null; render(); scrollTo(0, 0); }
   else if (act === 'c-all') { U.coachAll = true; render(); }
   else if (act === 'c-replay') { const v = $('#c-vid'); if (v) { v.parentNode.classList.remove('ended'); v.currentTime = 0; v.play().catch(() => {}); } }
@@ -1528,6 +1641,16 @@ function coachAction(act, a) {
     a.setAttribute('aria-pressed', on); a.classList.toggle('on', on);
     a.setAttribute('aria-label', on ? 'Sound on' : `Turn on sound to hear ${coachById(U.coach)?.name || 'the coach'}`); a.innerHTML = SOUND(on);
   }
+}
+
+/* tags from drills.json that help the athlete decide: how hard, what it works, who and what to watch */
+function drillTags(d) {
+  const t = d.tags; if (!t) return '';
+  const chips = [DIFF_NAME[t.difficulty], WITH_NAME[t.with], ...(t.body || []).slice(0, 3).map(b => b === 'fullbody' ? 'Full body' : b[0].toUpperCase() + b.slice(1))].filter(Boolean);
+  const care = t.careIf?.length ? `Go easy or skip it if you have pain here: ${t.careIf.join(', ')}.` : '';
+  return `<div class="br-tags">${chips.map(c => `<span>${esc(c)}</span>`).join('')}</div>
+    ${t.supervise ? `<p class="br-care strong">${ICONS.shield}<span>Only with a coach who knows this lift next to you.</span></p>` : ''}
+    ${care ? `<p class="br-care">${ICONS.shield}<span>${esc(care)}</span></p>` : ''}`;
 }
 
 /* 2 · coach briefing, one page per drill */
@@ -1545,6 +1668,7 @@ function renderBrief() {
       <div class="br-title"><span class="br-kick">${esc(drillKick(p, d))}</span><h1>${esc(d.name)}</h1>
         <p>${esc(L.label)}${L.note ? ' · ' + esc(L.note) : ''}</p></div>
       <div class="br-stats"><div><span>Sets</span><b>${L.sets}</b></div><div><span>Work</span><b>${L.work}<small> s</small></b></div><div><span>Rest</span><b>${L.rest}<small> s</small></b></div></div>
+      ${drillTags(d)}
       <ol class="br-how">${d.how.map((h, k) => `<li><b>${k + 1}</b>${esc(h)}</li>`).join('')}</ol>
     </div>
     <div class="dock pad br-dock">
@@ -1656,7 +1780,7 @@ function renderPlay() {
       <div class="p-center"><span class="p-phase accent">GET READY</span>${ring('ready', Math.max(0, P.left))}
         <p class="muted">${S.mute ? 'Sound is off. Watch the count.' : 'Beeps on 3, 2, 1.'} Prop the phone where you can see it.</p></div>
       <div class="upcard"><span class="ucart lime">${drillArt(d.id)}</span><span class="utxt">
-        <span class="ukick">${P.i ? 'UP NEXT' : 'FIRST UP'} · ${esc((p.aspect ? aspectOf(p.aspect).name : CAT_NAME[d.cat]).toUpperCase())}</span>
+        <span class="ukick">${P.i ? 'UP NEXT' : 'FIRST UP'} · ${esc((p.aspect ? aspectOf(p.aspect).name : catName(d)).toUpperCase())}</span>
         <b>${esc(d.name)}</b><span>${setsLine(L)} · ${esc(L.label)}</span></span></div>`;
     ctrl = `${pause}<button class="btn" data-act="t-skip">Start now</button>`;
   } else if (ph === 'work') {
@@ -1807,7 +1931,8 @@ $('#app').addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a || a.disabled) return;
   const act = a.dataset.act;
   if (a.dataset.sk && READY.includes(a.dataset.sk)) { if (U.sk !== a.dataset.sk) U.sel = null; U.sk = a.dataset.sk; }
-  if (act === 'r-sk' || act === 'pick') { render(); return; }
+  if (act === 'r-sk') { render(); return; }
+  if (act === 'pick') { U.view = null; U.tab = 'training'; U.coach = U.coachFrom = null; render(); scrollTo(0, 0); return; }
   if (act === 'measure') go('measure');
   else if (act === 'back') go(null);
   else if (act === 'sel') { U.sel = +a.dataset.i; render(); }
@@ -1829,7 +1954,16 @@ addEventListener('keydown', e => {
 const hot = self.claude?.hot;
 hot?.snapshot(() => U);
 const start = d => { if (d && typeof d === 'object' && 'step' in d) U = { ...U, ...d }; render(); };
-hot?.ready ? hot.ready(start) : start(hot?.data);
+/* the practice library loads first; without it there is nothing to show */
+async function boot() {
+  try { await loadPlaybooks(); } catch (e) {
+    $('#app').innerHTML = `<section class="booterr pad"><h2>Could not load your practices</h2><p class="muted">Check your connection and try again. Your results are safe on this phone.</p><button class="btn" id="b-retry">Try again</button></section>`;
+    $('#b-retry').addEventListener('click', boot); return;
+  }
+  setupPractices();
+  hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+boot();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});

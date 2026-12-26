@@ -1,0 +1,101 @@
+{
+  "id": "speed",
+  "name": "Speed and agility",
+  "tab": "Speed",
+  "desc": "Run faster, stop shorter, cut harder",
+  "icon": "cut",
+  "coach": "dani-ross",
+  "goal": "Get up to top speed, stop in fewer steps and cut both ways.",
+  "cats": {
+    "warmup": "Warm-up",
+    "sprint": "Sprints",
+    "brake": "Stopping",
+    "cut": "Cuts",
+    "react": "Reaction",
+    "shuttle": "Shuttles",
+    "feet": "Quick feet"
+  },
+  "dose": {
+    "perWeek": "1 time in season, 2 in the off-season",
+    "minutes": 20,
+    "hardOn": "legs",
+    "notes": "Do it fresh and count it as a hard leg day."
+  },
+  "safety": "Learn to stop before you learn to cut. Dry floor, good shoes.",
+  "measure": {
+    "kind": "entry",
+    "name": "Three-quarter court sprint",
+    "unit": "sec",
+    "better": "lower",
+    "dp": 2,
+    "min": 2.5,
+    "max": 8,
+    "attempts": 2,
+    "retest": "Every 4 sessions",
+    "title": "Speed and agility",
+    "kick": "Three-quarter court sprint",
+    "blurb": "Run faster, stop shorter and cut harder.",
+    "best": "Your best sprint",
+    "none": "No time yet",
+    "what": "sprint",
+    "ask": "Time in seconds",
+    "placeholder": "e.g. 3.60",
+    "method": "stopwatch",
+    "steps": [
+      [
+        "Mark the run",
+        "Start on the baseline. The finish is the far free-throw line, 75 ft (22.9 m) away."
+      ],
+      [
+        "Get a timer",
+        "Someone stands at the finish line with a stopwatch."
+      ],
+      [
+        "Go when you are ready",
+        "Start with one foot on the line. The clock starts on your first movement."
+      ],
+      [
+        "Run through the line",
+        "Do not slow down early. Rest 3 minutes and do a second run."
+      ]
+    ],
+    "bench": [
+      [
+        "NBA drafted guards",
+        3.2
+      ],
+      [
+        "NBA Combine, undrafted guards",
+        3.3
+      ],
+      [
+        "NCAA D1 guards",
+        3.35
+      ],
+      [
+        "High school varsity guards",
+        3.5
+      ]
+    ],
+    "bars": [
+      4.8,
+      4.2,
+      3.8,
+      3.5,
+      3.35,
+      3.3,
+      3.2
+    ],
+    "benchNote": "NBA numbers are Draft Combine averages for guards. College and varsity are the slower end of published ranges. Middle school and JV are our estimates. A hand stopwatch usually reads a little faster than electronic timing.",
+    "evidence": "mixed",
+    "sources": [
+      "combine",
+      "te34"
+    ]
+  },
+  "alsoTrack": [
+    "5-10-5 shuttle, starting each way",
+    "T drill time",
+    "How many steps you need to stop"
+  ]
+}

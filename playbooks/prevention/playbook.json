@@ -1,0 +1,130 @@
+{
+  "id": "prevention",
+  "name": "Injury prevention",
+  "tab": "Balance",
+  "desc": "Balance, land and stay on the court",
+  "icon": "shield",
+  "coach": "lena-ortiz",
+  "goal": "Strong ankles, knees, hamstrings and groin, and safe landings.",
+  "cats": {
+    "warmup": "Warm-up",
+    "balance": "Balance",
+    "land": "Landing",
+    "hamgroin": "Hamstring and groin",
+    "knee": "Knees",
+    "ankle": "Ankles",
+    "trunk": "Core and hips"
+  },
+  "dose": {
+    "perWeek": "2 to 3 times, all season",
+    "minutes": 15,
+    "hardOn": "little",
+    "notes": "Works well as the warm-up before practice. Keep the hamstring and groin drills away from game day."
+  },
+  "safety": "This helps prevent injuries. It does not treat them. If something hurts, see your athletic trainer or doctor.",
+  "session": {
+    "minutes": 15,
+    "finish": [
+      "trunk"
+    ]
+  },
+  "tiers": [
+    "Needs work",
+    "Building",
+    "On track",
+    "Team average",
+    "Rock solid"
+  ],
+  "measure": {
+    "kind": "entry",
+    "name": "Y balance score",
+    "unit": "%",
+    "better": "higher",
+    "dp": 0,
+    "min": 40,
+    "max": 150,
+    "attempts": 1,
+    "retest": "Every 6 weeks",
+    "title": "Injury prevention",
+    "kick": "Y balance",
+    "blurb": "Balance, land well and stay on the court.",
+    "best": "Your best score",
+    "none": "No test yet",
+    "what": "balance",
+    "method": "manual",
+    "formula": "ybalance",
+    "fields": [
+      [
+        "leg",
+        "Leg length (hip bone to ankle bone), cm",
+        "e.g. 92"
+      ],
+      [
+        "front",
+        "Reach forward, cm",
+        "e.g. 65"
+      ],
+      [
+        "backout",
+        "Reach back and out, cm",
+        "e.g. 105"
+      ],
+      [
+        "backin",
+        "Reach back and across, cm",
+        "e.g. 100"
+      ]
+    ],
+    "steps": [
+      [
+        "Tape a Y on the floor",
+        "One line forward and two going back at an angle."
+      ],
+      [
+        "Stand on your weaker leg",
+        "Foot in the middle, hands on hips, no shoes."
+      ],
+      [
+        "Reach with the other foot",
+        "Touch lightly as far as you can on each line and come back without falling. Best of 3 for each."
+      ],
+      [
+        "Do the other leg too",
+        "Enter the lower side. If your forward reach differs by 4 cm or more, tell your athletic trainer."
+      ]
+    ],
+    "bench": [
+      [
+        "High school boys, basketball",
+        103
+      ],
+      [
+        "College men, basketball",
+        98
+      ],
+      [
+        "Lower-risk mark",
+        94
+      ]
+    ],
+    "bars": [
+      80,
+      89,
+      94,
+      103,
+      111
+    ],
+    "benchNote": "The score is your reach compared with your leg length. In a study of 235 high school players, those at 94% or below got hurt more often, most clearly the girls. Rock solid is one standard deviation above the high school boys' average. A score cannot promise you will not get hurt.",
+    "evidence": "published",
+    "sources": [
+      "plisky",
+      "ybt"
+    ],
+    "retestDays": 42
+  },
+  "alsoTrack": [
+    "Forward reach, left against right (under 4 cm apart)",
+    "Drop landing: quiet, knees apart",
+    "Days missed because of pain"
+  ]
+}

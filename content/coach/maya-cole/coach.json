@@ -1,0 +1,40 @@
+{
+  "id": "maya-cole",
+  "name": "Maya Cole",
+  "role": "Jump and strength coach",
+  "pronouns": [
+    "she",
+    "her",
+    "her"
+  ],
+  "goals": [
+    "vertical",
+    "strength"
+  ],
+  "expertise": [
+    "Vertical jump",
+    "Landing",
+    "Strength",
+    "Core"
+  ],
+  "motto": "Strong legs first. Then we fly.",
+  "story": [
+    "Former college high jumper who learned to dunk at 5'10\".",
+    "She got there slowly: three years of patient strength work after her first coach rushed her into a knee injury.",
+    "Now she builds players from the floor up, one clean rep at a time."
+  ],
+  "avatar": null,
+  "image": null,
+  "intro": {
+    "status": "none",
+    "video": "intro.mp4",
+    "poster": null,
+    "durationSeconds": 10,
+    "aspectRatio": "9:16",
+    "width": 720,
+    "height": 1280
+  },
+  "profile": "../maya-cole.md",
+  "prompt": "prompt.md",
+  "reference": null
+}

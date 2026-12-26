@@ -1,0 +1,66 @@
+{
+  "id": "first-step",
+  "name": "First step",
+  "tab": "Burst",
+  "desc": "Explode past your defender",
+  "icon": "burst",
+  "coach": "dani-ross",
+  "goal": "Win the first two steps from a standstill, in both directions.",
+  "cats": {
+    "warmup": "Warm-up",
+    "accel": "Acceleration",
+    "power": "Power",
+    "strength": "Strength",
+    "reaction": "Reaction",
+    "footwork": "Footwork",
+    "resisted": "Resisted"
+  },
+  "dose": {
+    "perWeek": "1 to 2 times in season, 2 to 3 in the off-season",
+    "minutes": 20,
+    "hardOn": "legs",
+    "notes": "Do it fresh, before practice. Full rest between hard reps."
+  },
+  "safety": "Stop if anything hurts.",
+  "measure": {
+    "kind": "video",
+    "name": "5 m burst",
+    "unit": "s",
+    "better": "lower",
+    "retest": "Every 4 sessions",
+    "bench": [
+      [
+        "NBA",
+        1.05
+      ],
+      [
+        "G League",
+        1.1
+      ],
+      [
+        "NCAA D1",
+        1.15
+      ],
+      [
+        "High school varsity",
+        1.3
+      ]
+    ],
+    "bars": [
+      1.8,
+      1.55,
+      1.42,
+      1.3,
+      1.15,
+      1.1,
+      1.05
+    ],
+    "benchNote": "Estimates for a 5 m burst timed from first movement, based on published sprint tests of pro, semi-pro and college players.",
+    "evidence": "estimate",
+    "sources": []
+  },
+  "alsoTrack": [
+    "Left foot against right foot, first step each way",
+    "Reaction starts: how fast you leave on the beep"
+  ]
+}

@@ -1,0 +1,2970 @@
+{
+  "practice": "strength",
+  "drills": [
+    {
+      "id": "st-inch",
+      "name": "Inchworms",
+      "cat": "warmup",
+      "goals": [
+        "strength",
+        "mobility"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "Fold forward and put your hands on the floor.",
+        "Walk your hands out to a push-up position.",
+        "Walk your feet up to your hands. Legs as straight as you can."
+      ],
+      "levels": [
+        {
+          "label": "Small steps",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        },
+        {
+          "label": "Full walk-out",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "Add one push-up each time",
+          "sets": 2,
+          "work": 40,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hamstrings",
+          "shoulders",
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/254/inchworms/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "toetouch",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-airsquat",
+      "name": "Bodyweight squat",
+      "cat": "warmup",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "Feet shoulder width, toes slightly out.",
+        "Sit down between your heels, chest up.",
+        "Stand tall and squeeze your glutes."
+      ],
+      "levels": [
+        {
+          "label": "Slow, 8 reps",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        },
+        {
+          "label": "3 s down, 8 reps",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "Pause 2 s at the bottom",
+          "sets": 2,
+          "work": 40,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "squat",
+        "props": [
+          "ground",
+          "arrowDown"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-hiphinge",
+      "name": "Hip hinge",
+      "cat": "warmup",
+      "goals": [
+        "strength",
+        "mobility"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "Stand tall, soft knees.",
+        "Push your hips straight back like closing a door.",
+        "Back stays flat. Feel your hamstrings, then stand."
+      ],
+      "levels": [
+        {
+          "label": "Hands on hips",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        },
+        {
+          "label": "Touch a wall behind you",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        },
+        {
+          "label": "One foot lightly back",
+          "sets": 2,
+          "work": 40,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hamstrings",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/33/hip-hinge/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "hinge",
+        "props": [
+          "ground",
+          "wallL"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-bridge",
+      "name": "Glute bridge",
+      "cat": "warmup",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "On your back, knees bent, feet flat.",
+        "Drive through your heels and lift your hips.",
+        "Squeeze for 2 seconds, lower slowly."
+      ],
+      "levels": [
+        {
+          "label": "10 reps",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        },
+        {
+          "label": "3 s hold at the top",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        },
+        {
+          "label": "March one foot at a time",
+          "sets": 2,
+          "work": 40,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "glutes",
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "bridge2",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-goblet",
+      "name": "Goblet squat",
+      "cat": "squat",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "weights"
+      ],
+      "how": [
+        "Hold one weight tight against your chest.",
+        "Sit down between your knees, chest tall.",
+        "Drive the floor away. Stop with 2 or 3 good reps left."
+      ],
+      "levels": [
+        {
+          "label": "Light, 10 reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        },
+        {
+          "label": "Medium, 8 reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 75
+        },
+        {
+          "label": "3 s down, 8 reps",
+          "sets": 4,
+          "work": 45,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes",
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/362/goblet-squat/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "squat",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "kb"
+        ]
+      }
+    },
+    {
+      "id": "st-boxsquat",
+      "name": "Box squat",
+      "cat": "squat",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Stand in front of a bench.",
+        "Sit back until you lightly touch it.",
+        "Stand up fast without rocking."
+      ],
+      "levels": [
+        {
+          "label": "Bodyweight, 10 reps",
+          "sets": 2,
+          "work": 35,
+          "rest": 45
+        },
+        {
+          "label": "Hold a light weight",
+          "sets": 3,
+          "work": 35,
+          "rest": 60
+        },
+        {
+          "label": "One leg down, two up",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "squat",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": [
+          "box:3,30,11,11"
+        ]
+      }
+    },
+    {
+      "id": "st-front",
+      "name": "Front squat",
+      "cat": "squat",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "barbell"
+      ],
+      "how": [
+        "A coach has to watch this one.",
+        "Bar on the front of your shoulders, elbows high.",
+        "Sit down, chest up, drive up. Never go to your max."
+      ],
+      "levels": [
+        {
+          "label": "Empty bar, 8 reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 75
+        },
+        {
+          "label": "Light, 6 reps",
+          "sets": 3,
+          "work": 35,
+          "rest": 90
+        },
+        {
+          "label": "Medium, 6 reps, 3 left in the tank",
+          "sets": 4,
+          "work": 35,
+          "rest": 120
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes",
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 14,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ],
+        "supervise": true
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/22/front-squat/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "squatf",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "bb"
+        ]
+      }
+    },
+    {
+      "id": "st-back",
+      "name": "Back squat",
+      "cat": "squat",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "barbell"
+      ],
+      "how": [
+        "A coach and safety bars, every time.",
+        "Bar on your upper back, brace, sit down and back.",
+        "Drive up. Leave 3 good reps in the tank."
+      ],
+      "levels": [
+        {
+          "label": "Empty bar, 8 reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 75
+        },
+        {
+          "label": "Light, 8 reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 90
+        },
+        {
+          "label": "Medium, 6 reps",
+          "sets": 4,
+          "work": 35,
+          "rest": 120
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 14,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "back"
+        ],
+        "supervise": true
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/11/back-squat/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "squatf",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": [
+          "bb"
+        ]
+      }
+    },
+    {
+      "id": "st-rdl",
+      "name": "Dumbbell Romanian deadlift",
+      "cat": "hinge",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "weights"
+      ],
+      "how": [
+        "Weights in front of your thighs.",
+        "Push your hips back, slide the weights down your legs.",
+        "Stop when your hamstrings are tight, then stand tall."
+      ],
+      "levels": [
+        {
+          "label": "Light, 10 reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        },
+        {
+          "label": "Medium, 8 reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 75
+        },
+        {
+          "label": "3 s down, 8 reps",
+          "sets": 4,
+          "work": 45,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "hamstrings",
+          "glutes",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "hamstring",
+          "back"
+        ]
+      },
+      "source": {
+        "ref": "acerdl",
+        "title": "American Council on Exercise: ACE Technique Series: Romanian Deadlift",
+        "url": "https://www.acefitness.org/continuing-education/prosource/january-2016/5767/ace-technique-series-romanian-deadlift/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "hinge",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "db"
+        ]
+      }
+    },
+    {
+      "id": "st-trapbar",
+      "name": "Trap bar deadlift",
+      "cat": "hinge",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "barbell"
+      ],
+      "how": [
+        "A coach has to watch this one.",
+        "Stand in the middle, hips down, chest up, arms long.",
+        "Push the floor away. Lower it with control."
+      ],
+      "levels": [
+        {
+          "label": "Light, 8 reps",
+          "sets": 3,
+          "work": 35,
+          "rest": 75
+        },
+        {
+          "label": "Medium, 6 reps",
+          "sets": 3,
+          "work": 35,
+          "rest": 90
+        },
+        {
+          "label": "5 reps, 3 left in the tank",
+          "sets": 4,
+          "work": 30,
+          "rest": 120
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "none",
+        "body": [
+          "glutes",
+          "hamstrings",
+          "quads",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 14,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "hamstring",
+          "knee",
+          "back"
+        ],
+        "supervise": true
+      },
+      "source": {
+        "ref": "d1",
+        "title": "NSCA Coach 3.1: Methods for Screening and Preventing Common Injuries in Division I Basketball Players",
+        "url": "https://nsca.com/contentassets/9dab08fc28274f3ba1d76af31bbbe40b/coach3.1-screening_and_preventing_common_injuries_in_division_i_basketball_players.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "hinge",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": [
+          "bb"
+        ]
+      }
+    },
+    {
+      "id": "st-slrdl",
+      "name": "Single-leg Romanian deadlift",
+      "cat": "hinge",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "Stand on one leg, knee soft.",
+        "Tip forward as the other leg reaches back.",
+        "Hips stay level. Stand tall and squeeze."
+      ],
+      "levels": [
+        {
+          "label": "Bodyweight, touch a wall",
+          "sets": 2,
+          "work": 40,
+          "rest": 30,
+          "note": "20 s each leg"
+        },
+        {
+          "label": "Bodyweight, no wall",
+          "sets": 3,
+          "work": 40,
+          "rest": 40,
+          "note": "20 s each leg"
+        },
+        {
+          "label": "Hold a weight",
+          "sets": 3,
+          "work": 50,
+          "rest": 60,
+          "note": "25 s each leg"
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "hamstrings",
+          "glutes",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "hamstring",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/329/single-leg-romanian-deadlift/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "airplane",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-thrust",
+      "name": "Hip thrust",
+      "cat": "hinge",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Upper back on a bench, feet flat.",
+        "Drive your hips up until your body is level.",
+        "Chin tucked, squeeze 2 seconds."
+      ],
+      "levels": [
+        {
+          "label": "Bodyweight, 10 reps",
+          "sets": 3,
+          "work": 35,
+          "rest": 45
+        },
+        {
+          "label": "3 s hold at the top",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        },
+        {
+          "label": "One leg, or add a weight",
+          "sets": 4,
+          "work": 40,
+          "rest": 75
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "glutes",
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "hamstring"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/367/elevated-glute-bridge/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "thrust",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "box:3,30,11,11"
+        ]
+      }
+    },
+    {
+      "id": "st-slider",
+      "name": "Hamstring slides",
+      "cat": "hinge",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "On your back in socks, heels on a smooth floor.",
+        "Lift your hips and slide your heels away slowly.",
+        "Pull them back in, hips stay up."
+      ],
+      "levels": [
+        {
+          "label": "Slide out only, 6 reps",
+          "sets": 2,
+          "work": 30,
+          "rest": 45
+        },
+        {
+          "label": "Out and back, 6 reps",
+          "sets": 3,
+          "work": 35,
+          "rest": 60
+        },
+        {
+          "label": "One leg out at a time",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "hamstrings",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "hamstring"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "bridge2",
+        "props": [
+          "ground",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-revlunge",
+      "name": "Reverse lunge",
+      "cat": "single",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "Stand tall and step one foot straight back.",
+        "Lower until both knees are bent about 90°.",
+        "Push through the front heel to stand. Switch legs."
+      ],
+      "levels": [
+        {
+          "label": "Bodyweight",
+          "sets": 2,
+          "work": 40,
+          "rest": 40
+        },
+        {
+          "label": "Hold weights",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        },
+        {
+          "label": "Weights and a knee drive",
+          "sets": 3,
+          "work": 45,
+          "rest": 75
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/348/anti-rotation-reverse-lunge/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "lunge",
+        "props": [
+          "ground",
+          "arrowDown"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-walklunge",
+      "name": "Walking lunges",
+      "cat": "single",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Step forward into a long lunge.",
+        "Back knee stops just above the floor.",
+        "Drive up and through into the next step."
+      ],
+      "levels": [
+        {
+          "label": "Bodyweight",
+          "sets": 2,
+          "work": 30,
+          "rest": 40
+        },
+        {
+          "label": "Hold weights at your sides",
+          "sets": 3,
+          "work": 30,
+          "rest": 60
+        },
+        {
+          "label": "Weights, 1 s pause at the bottom",
+          "sets": 3,
+          "work": 40,
+          "rest": 75
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "lunge",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-sidelunge",
+      "name": "Side lunge",
+      "cat": "single",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "Take a big step to the side.",
+        "Sit your hips back over that foot, other leg straight.",
+        "Push back to the middle."
+      ],
+      "levels": [
+        {
+          "label": "Small steps",
+          "sets": 2,
+          "work": 40,
+          "rest": 30
+        },
+        {
+          "label": "Deeper",
+          "sets": 3,
+          "work": 40,
+          "rest": 40
+        },
+        {
+          "label": "Hold a weight",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "groin",
+          "glutes",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "groin",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/50/side-lunge/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sidelunge",
+        "props": [
+          "ground",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-dbsplit",
+      "name": "Loaded split squat",
+      "cat": "single",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "weights"
+      ],
+      "how": [
+        "Long stance, a weight in each hand.",
+        "Drop straight down, front heel heavy.",
+        "Drive up. Do one side, then the other."
+      ],
+      "levels": [
+        {
+          "label": "Light, 8 each side",
+          "sets": 3,
+          "work": 50,
+          "rest": 60
+        },
+        {
+          "label": "Medium, 8 each side",
+          "sets": 3,
+          "work": 50,
+          "rest": 75
+        },
+        {
+          "label": "Back foot on a bench",
+          "sets": 3,
+          "work": 50,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/366/bulgarian-split-squat/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "lunge",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "db"
+        ]
+      }
+    },
+    {
+      "id": "st-stepup",
+      "name": "Weighted step-up",
+      "cat": "single",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "box",
+        "weights"
+      ],
+      "how": [
+        "Whole foot on the box, a weight in each hand.",
+        "Stand up without pushing off the floor foot.",
+        "Lower for 3 seconds."
+      ],
+      "levels": [
+        {
+          "label": "Low box, light",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        },
+        {
+          "label": "Knee-high box",
+          "sets": 3,
+          "work": 40,
+          "rest": 75
+        },
+        {
+          "label": "Heavier, same slow lower",
+          "sets": 4,
+          "work": 40,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "boxstep",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "db",
+          "box:20,30,14,11"
+        ]
+      }
+    },
+    {
+      "id": "st-pushup",
+      "name": "Push-ups",
+      "cat": "push",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "Hands under your shoulders, body in one line.",
+        "Lower until your elbows are at 90°.",
+        "Push the floor away. Hips never sag."
+      ],
+      "levels": [
+        {
+          "label": "Hands on a bench",
+          "sets": 3,
+          "work": 25,
+          "rest": 40
+        },
+        {
+          "label": "On the floor",
+          "sets": 3,
+          "work": 30,
+          "rest": 50
+        },
+        {
+          "label": "3 s down",
+          "sets": 4,
+          "work": 30,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "chest",
+          "arms",
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "pushup",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-pushleg",
+      "name": "Push-up with leg raise",
+      "cat": "push",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "Start in a push-up position.",
+        "Lift one foot off the floor.",
+        "Do your push-up without twisting. Switch feet."
+      ],
+      "levels": [
+        {
+          "label": "Hold the top, lift a foot",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Push-ups, switch each rep",
+          "sets": 3,
+          "work": 25,
+          "rest": 45
+        },
+        {
+          "label": "5 each side",
+          "sets": 4,
+          "work": 35,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "chest",
+          "core",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/42/push-up-with-single-leg-raise/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "pushleg",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-bench",
+      "name": "Dumbbell chest press",
+      "cat": "push",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "weights",
+        "box"
+      ],
+      "how": [
+        "Lie on a bench, feet flat, weights over your chest.",
+        "Lower until your elbows are just below the bench.",
+        "Press up. Keep 2 or 3 reps in the tank."
+      ],
+      "levels": [
+        {
+          "label": "Light, 10 reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        },
+        {
+          "label": "Medium, 8 reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 75
+        },
+        {
+          "label": "One arm at a time",
+          "sets": 3,
+          "work": 45,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "chest",
+          "arms",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "shoulder"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/19/chest-press/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "benchp",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": [
+          "db",
+          "box:8,34,20,3"
+        ]
+      }
+    },
+    {
+      "id": "st-incline",
+      "name": "Incline chest press",
+      "cat": "push",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "weights",
+        "box"
+      ],
+      "how": [
+        "Set the bench at a slant, back flat against it.",
+        "Press the weights up over your eyes.",
+        "Lower with control."
+      ],
+      "levels": [
+        {
+          "label": "Light, 10 reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        },
+        {
+          "label": "Medium, 8 reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 75
+        },
+        {
+          "label": "3 s down",
+          "sets": 3,
+          "work": 45,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "chest",
+          "shoulders",
+          "arms"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "shoulder"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/25/incline-chest-press/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "inclinep",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "db",
+          "box:18,37,8,4"
+        ]
+      }
+    },
+    {
+      "id": "st-press",
+      "name": "Half-kneeling press",
+      "cat": "push",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "weights"
+      ],
+      "how": [
+        "One knee down, weight at your shoulder.",
+        "Squeeze your glutes and press straight up.",
+        "Do not lean back. Switch sides."
+      ],
+      "levels": [
+        {
+          "label": "Light, 8 each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 45
+        },
+        {
+          "label": "Medium",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        },
+        {
+          "label": "Slow lower",
+          "sets": 3,
+          "work": 50,
+          "rest": 75
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "shoulders",
+          "core",
+          "arms"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "shoulder"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "kneelpress",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-chin",
+      "name": "Chin-ups",
+      "cat": "pull",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "pullbar"
+      ],
+      "how": [
+        "Hang with palms facing you.",
+        "Pull until your chin is over the bar.",
+        "Lower all the way. No swinging."
+      ],
+      "levels": [
+        {
+          "label": "Hold the top 5 s, lower slow",
+          "sets": 3,
+          "work": 20,
+          "rest": 75
+        },
+        {
+          "label": "Sets of 3 to 5",
+          "sets": 3,
+          "work": 25,
+          "rest": 90
+        },
+        {
+          "label": "Sets of 6 to 8",
+          "sets": 4,
+          "work": 30,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "none",
+        "body": [
+          "back",
+          "arms"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "back"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/190/chin-ups/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "hang",
+        "props": [
+          "hbar",
+          "arrowUp"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-negchin",
+      "name": "Slow lowers",
+      "cat": "pull",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "pullbar"
+      ],
+      "how": [
+        "Step or jump to the top of the bar.",
+        "Lower for 5 full seconds.",
+        "Step back up and repeat."
+      ],
+      "levels": [
+        {
+          "label": "3 reps, 3 s down",
+          "sets": 3,
+          "work": 20,
+          "rest": 60
+        },
+        {
+          "label": "4 reps, 5 s down",
+          "sets": 3,
+          "work": 30,
+          "rest": 75
+        },
+        {
+          "label": "5 reps, 6 s down",
+          "sets": 4,
+          "work": 40,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "back",
+          "arms"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "back"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/190/chin-ups/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "hang",
+        "props": [
+          "hbar",
+          "arrowDown"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-hang",
+      "name": "Dead hang",
+      "cat": "pull",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "pullbar"
+      ],
+      "how": [
+        "Grip the bar and hang long.",
+        "Pull your shoulders down away from your ears.",
+        "Breathe. Stop if your shoulder hurts."
+      ],
+      "levels": [
+        {
+          "label": "15 s holds",
+          "sets": 2,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "30 s holds",
+          "sets": 3,
+          "work": 30,
+          "rest": 45
+        },
+        {
+          "label": "Pull shoulders down and up",
+          "sets": 3,
+          "work": 25,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "shoulders",
+          "arms",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "hang",
+        "props": [
+          "hbar",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-dbrow",
+      "name": "Single-arm row",
+      "cat": "pull",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "weights",
+        "box"
+      ],
+      "how": [
+        "One hand and knee on a bench, back flat.",
+        "Pull the weight to your hip.",
+        "Lower slowly. Switch sides."
+      ],
+      "levels": [
+        {
+          "label": "Light, 10 each side",
+          "sets": 2,
+          "work": 50,
+          "rest": 45
+        },
+        {
+          "label": "Medium, 8 each side",
+          "sets": 3,
+          "work": 50,
+          "rest": 60
+        },
+        {
+          "label": "Pause 2 s at the top",
+          "sets": 3,
+          "work": 50,
+          "rest": 75
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "back",
+          "arms"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "back"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/126/single-arm-row/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "row",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": [
+          "dbone"
+        ]
+      }
+    },
+    {
+      "id": "st-bentrow",
+      "name": "Bent-over row",
+      "cat": "pull",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "weights"
+      ],
+      "how": [
+        "Hinge at the hips, back flat, weights hanging.",
+        "Pull both elbows past your ribs.",
+        "Lower with control. Back never rounds."
+      ],
+      "levels": [
+        {
+          "label": "Light, 10 reps",
+          "sets": 3,
+          "work": 35,
+          "rest": 60
+        },
+        {
+          "label": "Medium, 8 reps",
+          "sets": 3,
+          "work": 35,
+          "rest": 75
+        },
+        {
+          "label": "Pause at the top",
+          "sets": 4,
+          "work": 40,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "back",
+          "arms",
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "back",
+          "hamstring"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "row",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "db"
+        ]
+      }
+    },
+    {
+      "id": "st-bandrow",
+      "name": "Band row",
+      "cat": "pull",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "band"
+      ],
+      "how": [
+        "Hold the band with long arms, stand tall.",
+        "Pull your elbows back and squeeze your shoulder blades.",
+        "Let it go slowly."
+      ],
+      "levels": [
+        {
+          "label": "Light band",
+          "sets": 2,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "2 s squeeze",
+          "sets": 3,
+          "work": 30,
+          "rest": 40
+        },
+        {
+          "label": "One arm, no twisting",
+          "sets": 3,
+          "work": 40,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "back",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/267/partner-standing-row-with-resistance-tubing/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "stancerow",
+        "props": [
+          "ground",
+          "bandR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-plank",
+      "name": "Front plank",
+      "cat": "core",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "Forearms down, elbows under shoulders.",
+        "Squeeze your glutes, ribs down.",
+        "Breathe. Hips level."
+      ],
+      "levels": [
+        {
+          "label": "Hold 20 s",
+          "sets": 3,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Hold 30 s",
+          "sets": 3,
+          "work": 30,
+          "rest": 25
+        },
+        {
+          "label": "Lift one foot, switch",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "core",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "shoulder"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "plank",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-sideplank",
+      "name": "Side plank",
+      "cat": "core",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "On your side, elbow under your shoulder.",
+        "Lift your hips into one straight line.",
+        "Hold. Switch sides halfway."
+      ],
+      "levels": [
+        {
+          "label": "Knees down",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "Legs straight",
+          "sets": 3,
+          "work": 40,
+          "rest": 25
+        },
+        {
+          "label": "Top leg up",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "core",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/100/side-plank-modified/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "sideplank",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-birddog",
+      "name": "Bird dog",
+      "cat": "core",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "On hands and knees, back flat.",
+        "Reach one arm and the opposite leg long.",
+        "Hold 3 seconds. Do not let your hips tip."
+      ],
+      "levels": [
+        {
+          "label": "Leg only",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "Arm and leg",
+          "sets": 2,
+          "work": 40,
+          "rest": 20
+        },
+        {
+          "label": "Touch elbow to knee between reps",
+          "sets": 3,
+          "work": 40,
+          "rest": 25
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "core",
+          "back",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "birddog",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-deadbug",
+      "name": "Dead bug",
+      "cat": "core",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "On your back, arms up, knees over hips.",
+        "Press your low back into the floor.",
+        "Lower one leg slowly. Switch."
+      ],
+      "levels": [
+        {
+          "label": "Heel taps",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "Straight leg",
+          "sets": 3,
+          "work": 30,
+          "rest": 25
+        },
+        {
+          "label": "Opposite arm and leg",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/238/supine-reverse-marches/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "deadbug",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-chop",
+      "name": "Standing wood chop",
+      "cat": "core",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "medball"
+      ],
+      "how": [
+        "Feet wide, hold a light ball or weight.",
+        "Bring it from high on one side to low on the other.",
+        "Turn your hips and shoulders together."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 2,
+          "work": 30,
+          "rest": 25
+        },
+        {
+          "label": "Quicker, both sides",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        },
+        {
+          "label": "From a half-kneel",
+          "sets": 3,
+          "work": 40,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "core",
+          "shoulders",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "shoulder"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/108/standing-wood-chop/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "chop",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": [
+          "medhigh"
+        ]
+      }
+    },
+    {
+      "id": "st-hay",
+      "name": "Half-kneeling hay baler",
+      "cat": "core",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "medball"
+      ],
+      "how": [
+        "One knee down, ball by your back hip.",
+        "Lift it across and up past the other shoulder.",
+        "Hips stay square. Switch sides."
+      ],
+      "levels": [
+        {
+          "label": "Light and slow",
+          "sets": 2,
+          "work": 30,
+          "rest": 25
+        },
+        {
+          "label": "Smooth and strong",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        },
+        {
+          "label": "Fast up, slow down",
+          "sets": 3,
+          "work": 40,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "core",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/97/half-kneeling-hay-baler/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "kneelpress",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-bear",
+      "name": "Bear crawl",
+      "cat": "core",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [],
+      "how": [
+        "Hands and feet down, knees just off the floor.",
+        "Crawl with opposite hand and foot.",
+        "Back flat, small steps."
+      ],
+      "levels": [
+        {
+          "label": "Hold it still",
+          "sets": 3,
+          "work": 15,
+          "rest": 25
+        },
+        {
+          "label": "Forward and back",
+          "sets": 3,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Forward, back and sideways",
+          "sets": 3,
+          "work": 30,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "core",
+          "shoulders",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "shoulder",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/150/bear-crawl/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "bear",
+        "props": [
+          "ground",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "st-carry",
+      "name": "Farmer's carry",
+      "cat": "carry",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "weights",
+        "space"
+      ],
+      "how": [
+        "A weight in each hand.",
+        "Walk tall with short steps.",
+        "Shoulders down, no leaning."
+      ],
+      "levels": [
+        {
+          "label": "Light",
+          "sets": 2,
+          "work": 30,
+          "rest": 40
+        },
+        {
+          "label": "Medium",
+          "sets": 3,
+          "work": 30,
+          "rest": 50
+        },
+        {
+          "label": "Heavy but tall",
+          "sets": 4,
+          "work": 30,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "core",
+          "arms",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "back"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/359/farmer-s-carry/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "stand",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": [
+          "db"
+        ]
+      }
+    },
+    {
+      "id": "st-suitcase",
+      "name": "Suitcase carry",
+      "cat": "carry",
+      "goals": [
+        "strength"
+      ],
+      "trains": [
+        "strength"
+      ],
+      "equip": [
+        "weights",
+        "space"
+      ],
+      "how": [
+        "One weight, one hand.",
+        "Walk without leaning to either side.",
+        "Switch hands halfway."
+      ],
+      "levels": [
+        {
+          "label": "Light",
+          "sets": 2,
+          "work": 40,
+          "rest": 40
+        },
+        {
+          "label": "Medium",
+          "sets": 3,
+          "work": 40,
+          "rest": 50
+        },
+        {
+          "label": "Slow steps, knee high",
+          "sets": 3,
+          "work": 40,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "core",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/359/farmer-s-carry/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "knee",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": [
+          "dbone"
+        ]
+      }
+    }
+  ]
+}

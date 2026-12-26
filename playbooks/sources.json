@@ -1,0 +1,390 @@
+{
+  "ace": {
+    "title": "ACE Exercise Library",
+    "publisher": "American Council on Exercise",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "kind": "exercise library"
+  },
+  "acerdl": {
+    "title": "ACE Technique Series: Romanian Deadlift",
+    "publisher": "American Council on Exercise",
+    "url": "https://www.acefitness.org/continuing-education/prosource/january-2016/5767/ace-technique-series-romanian-deadlift/",
+    "kind": "article"
+  },
+  "shred": {
+    "title": "SHRed Injuries Basketball: neuromuscular training warm-up",
+    "publisher": "University of Calgary",
+    "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+    "kind": "program"
+  },
+  "fifa": {
+    "title": "FIFA 11+ injury prevention booklet",
+    "publisher": "FIFA, hosted by Washington University Orthopedics",
+    "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+    "kind": "program"
+  },
+  "hk": {
+    "title": "High Knee Drills (Developing Speed)",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/high-knee-drills/",
+    "kind": "book excerpt"
+  },
+  "ns5": {
+    "title": "5 Reaction Drills to Build Quickness (Developing Agility and Quickness)",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/5-reaction-drills-to-build-quickness/",
+    "kind": "book excerpt"
+  },
+  "ns7": {
+    "title": "7 Line Drills to Improve Agility (Developing Agility and Quickness)",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/7-line-drills-to-improve-agility/",
+    "kind": "book excerpt"
+  },
+  "ns12": {
+    "title": "Twelve-Station Agility Circuit (basketball)",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/twelve-station-agility-circuit/",
+    "kind": "book excerpt"
+  },
+  "soccer": {
+    "title": "Soccer-Specific Speed Drills (Developing Speed)",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/soccer-specific-speed-drills/",
+    "kind": "book excerpt"
+  },
+  "runcut": {
+    "title": "Run and Cut",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/run-and-cut/",
+    "kind": "book excerpt"
+  },
+  "daylight": {
+    "title": "Run to Daylight",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/run-to-daylight/",
+    "kind": "book excerpt"
+  },
+  "getpast": {
+    "title": "Get Past",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/get-past/",
+    "kind": "book excerpt"
+  },
+  "cod": {
+    "title": "Assessing Agility Using the T Test, 5-10-5 Shuttle, and Illinois Test",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/assessing-agility-using-the-t-test-5-10-5-shuttle-and-illinois-test/",
+    "kind": "book excerpt"
+  },
+  "cod2": {
+    "title": "Change of Direction Speed Drill Adaptation",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/change-of-direction-speed-drill-adaptation/",
+    "kind": "book excerpt"
+  },
+  "plyo1": {
+    "title": "Plyometric Training",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/plyometric-training/",
+    "kind": "book excerpt"
+  },
+  "plyo2": {
+    "title": "Plyometric Exercises",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/plyometric-exercises/",
+    "kind": "book excerpt"
+  },
+  "d1": {
+    "title": "Methods for Screening and Preventing Common Injuries in Division I Basketball Players",
+    "publisher": "NSCA Coach 3.1",
+    "url": "https://nsca.com/contentassets/9dab08fc28274f3ba1d76af31bbbe40b/coach3.1-screening_and_preventing_common_injuries_in_division_i_basketball_players.pdf",
+    "kind": "article"
+  },
+  "speedbook": {
+    "title": "Developing Speed (ed. I. Jeffreys)",
+    "publisher": "NSCA",
+    "kind": "book, page not checked"
+  },
+  "agilbook": {
+    "title": "Developing Agility and Quickness, 2nd ed. (ed. J. Dawes)",
+    "publisher": "NSCA",
+    "kind": "book, page not checked"
+  },
+  "te34": {
+    "title": "Three-quarter court sprint test",
+    "publisher": "Topend Sports",
+    "url": "https://www.topendsports.com/testing/tests/sprint-basketball-court.htm",
+    "kind": "test protocol"
+  },
+  "lat": {
+    "title": "Lane agility test",
+    "publisher": "Topend Sports",
+    "url": "https://www.topendsports.com/testing/tests/agility-lane.htm",
+    "kind": "test protocol"
+  },
+  "suns": {
+    "title": "Basketball Conditioning, NBSCA 2019 (Brady Howe, Phoenix Suns)",
+    "publisher": "NSCA",
+    "url": "https://www.nsca.com/globalassets/events/pdf/brady-howe-nbsca-2019-basketball-conditioning-nsca.pdf",
+    "kind": "conference slides"
+  },
+  "hiit": {
+    "title": "Small-Sided Games vs High-Intensity Interval Training in Young Basketball Players (2022)",
+    "publisher": "Int. J. Environ. Res. Public Health",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8910324/",
+    "kind": "study, average age 14.5"
+  },
+  "sit": {
+    "title": "Sprint interval training with and without the ball in basketball players",
+    "publisher": "Study (PMC10690500)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690500/",
+    "kind": "study"
+  },
+  "bbfit": {
+    "title": "Basketball Conditioning Drills for the Individual Athlete",
+    "publisher": "Breakthrough Basketball",
+    "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+    "kind": "coaching site"
+  },
+  "bbreact": {
+    "title": "Basketball Defensive Reaction Drill",
+    "publisher": "Breakthrough Basketball",
+    "url": "https://www.breakthroughbasketball.com/drills/DefensiveReaction",
+    "kind": "coaching site"
+  },
+  "bb123": {
+    "title": "Basketball Defense Drill: 1-2-3 Progression",
+    "publisher": "Breakthrough Basketball",
+    "url": "https://www.breakthroughbasketball.com/drills/123progression",
+    "kind": "coaching site"
+  },
+  "bb11": {
+    "title": "11 Defense Drills (Jim Huber), Man in the Hole, p. 6",
+    "publisher": "Breakthrough Basketball",
+    "url": "https://www.breakthroughbasketball.com/pdfs/11defensedrills.pdf",
+    "kind": "coaching book"
+  },
+  "lehigh": {
+    "title": "5 Closeout Drills: Lehigh Closeout",
+    "publisher": "Breakthrough Basketball",
+    "url": "https://www.breakthroughbasketball.com/drills/five-closeout-drills",
+    "kind": "coaching site"
+  },
+  "clip": {
+    "title": "Closeout to Zig Zag",
+    "publisher": "Coach's Clipboard",
+    "url": "https://www.coachesclipboard.net/basketballdefenseinddrills.html",
+    "kind": "coaching site"
+  },
+  "laneslide": {
+    "title": "Lane Slides",
+    "publisher": "Youth coaching handout",
+    "url": "https://irp.cdn-website.com/be8a9f06/files/uploaded/w5.pdf",
+    "kind": "coaching handout"
+  },
+  "hss": {
+    "title": "Foam Roller Exercises",
+    "publisher": "Hospital for Special Surgery",
+    "url": "https://www.hss.edu/health-library/move-better/foam-roller-exercises",
+    "kind": "hospital guide"
+  },
+  "aaosknee": {
+    "title": "Knee Conditioning Program",
+    "publisher": "American Academy of Orthopaedic Surgeons",
+    "url": "https://www.orthoinfo.org/bodypart/kneelower-leg/knee-conditioning-program",
+    "kind": "medical program"
+  },
+  "aaosfoot": {
+    "title": "Foot and Ankle Conditioning Program",
+    "publisher": "American Academy of Orthopaedic Surgeons",
+    "url": "https://www.orthoinfo.org/bodypart/foot-ankle/foot-and-ankle-conditioning-program",
+    "kind": "medical program"
+  },
+  "aaoship": {
+    "title": "Hip Conditioning Program",
+    "publisher": "American Academy of Orthopaedic Surgeons",
+    "url": "https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program",
+    "kind": "medical program"
+  },
+  "aaosspine": {
+    "title": "Spine Conditioning Program",
+    "publisher": "American Academy of Orthopaedic Surgeons",
+    "url": "https://www.orthoinfo.org/bodypart/back/spine-conditioning-program",
+    "kind": "medical program"
+  },
+  "adductor": {
+    "title": "The Adductor Strengthening Programme (Copenhagen exercise), randomised trial",
+    "publisher": "British Journal of Sports Medicine",
+    "url": "https://researchprofiles.ku.dk/da/publications/the-adductor-strengthening-programme-prevents-groin-problems-amon/",
+    "kind": "study"
+  },
+  "iso": {
+    "title": "Short- and long-duration isometric contractions in patellar tendinopathy",
+    "publisher": "Study (PubMed 30095504)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30095504/",
+    "kind": "study"
+  },
+  "plisky": {
+    "title": "Star Excursion Balance Test as a predictor of injury in high school basketball players",
+    "publisher": "J. Orthop. Sports Phys. Ther., 2006",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17193868/",
+    "kind": "study"
+  },
+  "yyo": {
+    "title": "The Yo-Yo intermittent recovery test in junior basketball players",
+    "publisher": "Study",
+    "url": "https://read.qxmd.com/read/22076093/the-yo-yo-intermittent-recovery-test-in-junior-basketball-players-according-to-performance-level-and-age-group",
+    "kind": "study"
+  },
+  "ankle": {
+    "title": "Ankle dorsiflexion reference values in youth basketball players (693 players)",
+    "publisher": "Int. J. Environ. Res. Public Health, 2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9517286/",
+    "kind": "study"
+  },
+  "combine": {
+    "title": "NBA Draft Combine results, drafted vs undrafted players",
+    "publisher": "Frontiers in Psychology, 2019",
+    "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.02359/full",
+    "kind": "study"
+  },
+  "pres": {
+    "title": "Presidential and National Physical Fitness Award standards",
+    "publisher": "President's Challenge (school copy)",
+    "url": "https://www.murrieta.k12.ca.us/cms/lib/CA01000508/Centricity/Domain/1245/Presidential_Fitness_Award_Qualifications.pdf",
+    "kind": "national standard"
+  },
+  "ybt": {
+    "title": "Lower Quarter Y-Balance Test norms",
+    "publisher": "Shirley Ryan AbilityLab",
+    "url": "https://www.sralab.org/rehabilitation-measures/lower-quarter-y-balance-test",
+    "kind": "test norms"
+  },
+  "youth": {
+    "title": "Youth Basketball Guidelines",
+    "publisher": "NBA and USA Basketball",
+    "url": "https://youthguidelines.nba.com",
+    "kind": "guideline"
+  },
+  "kids": {
+    "title": "Strength Training",
+    "publisher": "American Academy of Pediatrics, HealthyChildren.org",
+    "url": "https://www.healthychildren.org/English/healthy-living/sports/Pages/strength-training.aspx",
+    "kind": "guideline"
+  },
+  "ncaa": {
+    "title": "Sleep and Wellness for Collegiate Athletes",
+    "publisher": "NCAA Sport Science Institute",
+    "url": "https://ncaaorg.s3.amazonaws.com/ssi/performance/SSI_SleepWellnessFactSheet.pdf",
+    "kind": "guideline"
+  },
+  "casey": {
+    "title": "Dwane Casey Teaches the Defensive Stance",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/dwane-casey-teaches-the-defensive-stance/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "push1": {
+    "title": "Side/Lateral Push Breakdown Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/side-lateral-push-breakdown-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "push2": {
+    "title": "Side/Lateral Push Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/side-lateral-push-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "zig": {
+    "title": "The Zig Zag Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/the-zig-zag-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "chop": {
+    "title": "The Closeout Breakdown Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/the-closeout-breakdown-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "csb": {
+    "title": "Closeout, Slide and Backpedal Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/closeout-slide-backpedal-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "trace": {
+    "title": "Tracing the Ball Breakdown Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/tracing-the-ball-breakdown-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "twoclose": {
+    "title": "2-Person Closeout Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/2-person-closeout-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "threet": {
+    "title": "3-Touch Defensive Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/3-touch-defensive-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "mirror": {
+    "title": "The Defensive Mirror Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/the-defensive-mirror-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "leader": {
+    "title": "Follow the Leader Slides Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/follow-the-leader-slides-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "says": {
+    "title": "Coach Says Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/coach-says-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "jumpb": {
+    "title": "The Jump to the Ball Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/the-jump-to-the-ball-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "c1v1": {
+    "title": "Closeout 1 on 1 Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/closeout-1-on-1-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "back1": {
+    "title": "Back 1 on 1 Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/back-1-on-1-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "deny": {
+    "title": "3-Second Deny Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/3-second-deny-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "wallbox": {
+    "title": "The Wall Box Out Drill",
+    "publisher": "Jr. NBA",
+    "url": "https://jr.nba.com/video/the-wall-box-out-drill/",
+    "kind": "coaching video, page read, video not watched"
+  },
+  "hexagon": {
+    "title": "Hexagon Agility Test",
+    "publisher": "Topend Sports",
+    "url": "https://www.topendsports.com/testing/tests/hexagon.htm",
+    "kind": "test protocol"
+  }
+}

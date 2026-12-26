@@ -1,0 +1,2738 @@
+{
+  "practice": "defense",
+  "drills": [
+    {
+      "id": "de-stance",
+      "name": "Stance hold",
+      "cat": "stance",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [],
+      "how": [
+        "Feet wider than your shoulders, hips down, chest up.",
+        "Weight on the inside of your feet, hands out.",
+        "Hold it. Your head stays at the same height."
+      ],
+      "levels": [
+        {
+          "label": "20 s",
+          "sets": 3,
+          "work": 20,
+          "rest": 25
+        },
+        {
+          "label": "30 s",
+          "sets": 3,
+          "work": 30,
+          "rest": 25
+        },
+        {
+          "label": "40 s, move your hands",
+          "sets": 4,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "casey",
+        "title": "Jr. NBA: Dwane Casey Teaches the Defensive Stance",
+        "url": "https://jr.nba.com/video/dwane-casey-teaches-the-defensive-stance/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-pushbreak",
+      "name": "Lateral push, one step",
+      "cat": "stance",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [],
+      "how": [
+        "Get in your stance.",
+        "Push off the back foot and land balanced.",
+        "Freeze. Your feet never touch."
+      ],
+      "levels": [
+        {
+          "label": "One push, freeze",
+          "sets": 3,
+          "work": 20,
+          "rest": 25
+        },
+        {
+          "label": "Two pushes, freeze",
+          "sets": 3,
+          "work": 20,
+          "rest": 25
+        },
+        {
+          "label": "Bigger pushes",
+          "sets": 4,
+          "work": 20,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "glutes",
+          "hips",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "push1",
+        "title": "Jr. NBA: Side/Lateral Push Breakdown Drill",
+        "url": "https://jr.nba.com/video/side-lateral-push-breakdown-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-walltap",
+      "name": "Stance wall taps",
+      "cat": "stance",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Stance facing a wall, an arm's length away.",
+        "Tap the wall left and right with quick hands.",
+        "Do not stand up."
+      ],
+      "levels": [
+        {
+          "label": "15 s",
+          "sets": 3,
+          "work": 15,
+          "rest": 20
+        },
+        {
+          "label": "25 s",
+          "sets": 3,
+          "work": 25,
+          "rest": 25
+        },
+        {
+          "label": "Move sideways as you tap",
+          "sets": 4,
+          "work": 25,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "quads",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "shoulder"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "closeout",
+        "props": [
+          "ground",
+          "wallR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-feet",
+      "name": "Stance and chop",
+      "cat": "stance",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [],
+      "how": [
+        "Drop into your stance.",
+        "Chop your feet fast for 3 seconds, then freeze.",
+        "Heels light, hips low."
+      ],
+      "levels": [
+        {
+          "label": "On the spot",
+          "sets": 3,
+          "work": 15,
+          "rest": 25
+        },
+        {
+          "label": "Turn a quarter each time",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Freeze on one foot",
+          "sets": 4,
+          "work": 20,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "calves",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "feetTicks",
+          "pause"
+        ],
+        "gear": [
+          "hands"
+        ]
+      }
+    },
+    {
+      "id": "de-push",
+      "name": "Lateral push slides",
+      "cat": "slide",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Big push from the back foot, cover ground.",
+        "Land in your stance and push again.",
+        "Head level. Come back the other way."
+      ],
+      "levels": [
+        {
+          "label": "3 pushes each way",
+          "sets": 3,
+          "work": 15,
+          "rest": 30
+        },
+        {
+          "label": "5 pushes each way",
+          "sets": 4,
+          "work": 15,
+          "rest": 35
+        },
+        {
+          "label": "Fewer, longer pushes",
+          "sets": 4,
+          "work": 20,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "glutes",
+          "hips",
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "push2",
+        "title": "Jr. NBA: Side/Lateral Push Drill",
+        "url": "https://jr.nba.com/video/side-lateral-push-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "speed"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-lane",
+      "name": "Lane slides",
+      "cat": "slide",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [],
+      "how": [
+        "Start with your outside foot on the lane line.",
+        "Slide across, touch the other line with your foot and go back.",
+        "Count your touches. Do not cross your feet."
+      ],
+      "levels": [
+        {
+          "label": "20 s",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "25 s",
+          "sets": 4,
+          "work": 25,
+          "rest": 45
+        },
+        {
+          "label": "30 s, beat your count",
+          "sets": 4,
+          "work": 30,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "laneslide",
+        "title": "Youth coaching handout: Lane Slides",
+        "url": "https://irp.cdn-website.com/be8a9f06/files/uploaded/w5.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "steps4"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-paint",
+      "name": "Paint pick-up slides",
+      "cat": "slide",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "cones"
+      ],
+      "how": [
+        "Put 3 small objects on one lane line.",
+        "Slide across 3 times, pick one up, slide it back over.",
+        "Keep going until all 3 have moved."
+      ],
+      "levels": [
+        {
+          "label": "One object",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Two objects",
+          "sets": 3,
+          "work": 30,
+          "rest": 45
+        },
+        {
+          "label": "Three objects",
+          "sets": 4,
+          "work": 35,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin",
+          "back"
+        ]
+      },
+      "source": {
+        "ref": "ns12",
+        "title": "NSCA: Twelve-Station Agility Circuit (basketball)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/twelve-station-agility-circuit/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "spots"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-zigzag",
+      "name": "Zig-zag slides",
+      "cat": "slide",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Slide on a diagonal, 3 pushes.",
+        "Drop step, open your hips and slide the other way.",
+        "Go the length of the court and jog back."
+      ],
+      "levels": [
+        {
+          "label": "Half speed",
+          "sets": 2,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Fast",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Full speed",
+          "sets": 4,
+          "work": 20,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "zig",
+        "title": "Jr. NBA: The Zig Zag Drill",
+        "url": "https://jr.nba.com/video/the-zig-zag-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "zig"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-zigball",
+      "name": "Zig-zag with a dribbler",
+      "cat": "slide",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "ball",
+        "court",
+        "partner"
+      ],
+      "how": [
+        "Your partner dribbles in a zig-zag.",
+        "Stay an arm's length away, chest in front of the ball.",
+        "Turn them as many times as you can. Swap."
+      ],
+      "levels": [
+        {
+          "label": "Dribbler at half speed",
+          "sets": 2,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Three-quarter speed",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Live",
+          "sets": 4,
+          "work": 20,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "hips"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "bb123",
+        "title": "Breakthrough Basketball: Basketball Defense Drill: 1-2-3 Progression",
+        "url": "https://www.breakthroughbasketball.com/drills/123progression",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "zig"
+        ],
+        "gear": [
+          "ballin"
+        ]
+      }
+    },
+    {
+      "id": "de-bandslide",
+      "name": "Band-resisted slides",
+      "cat": "slide",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "band"
+      ],
+      "how": [
+        "Band around your waist, anchored to your side.",
+        "Slide away from the anchor, 3 pushes.",
+        "Come back slowly and in control."
+      ],
+      "levels": [
+        {
+          "label": "Light band",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Stronger band",
+          "sets": 4,
+          "work": 20,
+          "rest": 45
+        },
+        {
+          "label": "Slide, then drop the band and slide free",
+          "sets": 4,
+          "work": 20,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "low",
+        "body": [
+          "glutes",
+          "hips",
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "groin"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "band"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-wallpass",
+      "name": "Slide and wall pass",
+      "cat": "slide",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "ball",
+        "wall",
+        "cones"
+      ],
+      "how": [
+        "Two cones 3 m apart along a wall.",
+        "Slide between them while you pass off the wall.",
+        "Stay low. Catch, pass, slide."
+      ],
+      "levels": [
+        {
+          "label": "Chest passes",
+          "sets": 3,
+          "work": 25,
+          "rest": 30
+        },
+        {
+          "label": "Bounce passes",
+          "sets": 3,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "Mix passes, faster",
+          "sets": 4,
+          "work": 30,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "quads",
+          "hips",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "shoulder"
+        ]
+      },
+      "source": {
+        "ref": "ns12",
+        "title": "NSCA: Twelve-Station Agility Circuit (basketball)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/twelve-station-agility-circuit/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "wallR"
+        ],
+        "gear": [
+          "ballin"
+        ]
+      }
+    },
+    {
+      "id": "de-star",
+      "name": "Star slides",
+      "cat": "slide",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "cones"
+      ],
+      "how": [
+        "Five cones in a half circle, you in the middle.",
+        "Slide out to touch one and slide back.",
+        "Go to every cone, facing the same way."
+      ],
+      "levels": [
+        {
+          "label": "Three cones",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Five cones",
+          "sets": 3,
+          "work": 25,
+          "rest": 45
+        },
+        {
+          "label": "Five cones, timed",
+          "sets": 4,
+          "work": 25,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ns12",
+        "title": "NSCA: Twelve-Station Agility Circuit (basketball)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/twelve-station-agility-circuit/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "cones",
+          "arrow4"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-chop",
+      "name": "Closeout and chop",
+      "cat": "closeout",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Sprint 3 or 4 steps at an imaginary shooter.",
+        "Chop your feet to slow down, one hand high.",
+        "Finish balanced, hips low."
+      ],
+      "levels": [
+        {
+          "label": "Walk through",
+          "sets": 3,
+          "work": 15,
+          "rest": 25
+        },
+        {
+          "label": "Three-quarter speed",
+          "sets": 3,
+          "work": 15,
+          "rest": 30
+        },
+        {
+          "label": "Full speed",
+          "sets": 4,
+          "work": 15,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "chop",
+        "title": "Jr. NBA: The Closeout Breakdown Drill",
+        "url": "https://jr.nba.com/video/the-closeout-breakdown-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "closeout",
+        "props": [
+          "ground",
+          "feetTicks"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-csb",
+      "name": "Closeout, slide, backpedal",
+      "cat": "closeout",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Sprint out and close out.",
+        "Slide 3 pushes to one side.",
+        "Backpedal home and go the other way."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 3,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Fast",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Full speed, no pause",
+          "sets": 4,
+          "work": 25,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "csb",
+        "title": "Jr. NBA: Closeout, Slide and Backpedal Drill",
+        "url": "https://jr.nba.com/video/closeout-slide-backpedal-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "closeout",
+        "props": [
+          "ground",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-czz",
+      "name": "Closeout to zig-zag",
+      "cat": "closeout",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Start at the elbow and close out on a shooter.",
+        "Then slide in a zig-zag to half court.",
+        "Jog back and go again."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 2,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Fast",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Full speed",
+          "sets": 4,
+          "work": 20,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "clip",
+        "title": "Coach's Clipboard: Closeout to Zig Zag",
+        "url": "https://www.coachesclipboard.net/basketballdefenseinddrills.html",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "closeout",
+        "props": [
+          "ground",
+          "zig"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-trace",
+      "name": "Trace the ball",
+      "cat": "closeout",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "ball",
+        "partner"
+      ],
+      "how": [
+        "Close out to your partner.",
+        "They move the ball around. Your hand follows it.",
+        "Stay down. No reaching, no fouls."
+      ],
+      "levels": [
+        {
+          "label": "Slow ball",
+          "sets": 3,
+          "work": 15,
+          "rest": 20
+        },
+        {
+          "label": "Faster ball",
+          "sets": 3,
+          "work": 20,
+          "rest": 25
+        },
+        {
+          "label": "They can take one dribble",
+          "sets": 4,
+          "work": 20,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "shoulders",
+          "quads"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "shoulder",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "trace",
+        "title": "Jr. NBA: Tracing the Ball Breakdown Drill",
+        "url": "https://jr.nba.com/video/tracing-the-ball-breakdown-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "closeout",
+        "props": [
+          "ground",
+          "person"
+        ],
+        "gear": [
+          "ballfar"
+        ]
+      }
+    },
+    {
+      "id": "de-twoclose",
+      "name": "Two-person closeout",
+      "cat": "closeout",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "ball",
+        "partner",
+        "hoop"
+      ],
+      "how": [
+        "Pass to your partner and sprint to close out.",
+        "They shoot, or pass back and move.",
+        "On the pass, jump toward the ball. Swap."
+      ],
+      "levels": [
+        {
+          "label": "No shot",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Contest the shot",
+          "sets": 3,
+          "work": 25,
+          "rest": 35
+        },
+        {
+          "label": "Live after the pass",
+          "sets": 4,
+          "work": 25,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "calves"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "twoclose",
+        "title": "Jr. NBA: 2-Person Closeout Drill",
+        "url": "https://jr.nba.com/video/2-person-closeout-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "closeout",
+        "props": [
+          "ground",
+          "hoopR"
+        ],
+        "gear": [
+          "ballfar"
+        ]
+      }
+    },
+    {
+      "id": "de-contest",
+      "name": "Closeout and contest",
+      "cat": "closeout",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "hoop"
+      ],
+      "how": [
+        "Start under the rim.",
+        "Close out to the wing, jump straight up with your hand high.",
+        "Land on two feet, turn and box out."
+      ],
+      "levels": [
+        {
+          "label": "Hand up, no jump",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Small jump",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Full contest and box out",
+          "sets": 4,
+          "work": 25,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "reach",
+        "props": [
+          "ground",
+          "speed"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-lehigh",
+      "name": "Pass, sprint, close out",
+      "cat": "closeout",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "ball",
+        "hoop",
+        "partner"
+      ],
+      "how": [
+        "Start under the rim and run to the block.",
+        "Catch and return a pass.",
+        "When the ball goes to the far wing, sprint across and close out. Play one on one."
+      ],
+      "levels": [
+        {
+          "label": "No live play",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "One dribble allowed",
+          "sets": 4,
+          "work": 20,
+          "rest": 45
+        },
+        {
+          "label": "Live",
+          "sets": 5,
+          "work": 20,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "fullbody"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "lehigh",
+        "title": "Breakthrough Basketball: 5 Closeout Drills: Lehigh Closeout",
+        "url": "https://www.breakthroughbasketball.com/drills/five-closeout-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "hoopL",
+          "person"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-hipturn",
+      "name": "Hip turns",
+      "cat": "recover",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [],
+      "how": [
+        "Start in your stance.",
+        "Open one hip and drop that foot straight back.",
+        "Snap back to your stance. Alternate sides."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 3,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Quick",
+          "sets": 3,
+          "work": 20,
+          "rest": 25
+        },
+        {
+          "label": "Turn and take 2 sprint steps",
+          "sets": 4,
+          "work": 20,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "hips",
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "agilbook",
+        "title": "NSCA: Developing Agility and Quickness, 2nd ed. (ed. J. Dawes)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-crossrun",
+      "name": "Beaten: turn and run",
+      "cat": "recover",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Slide 2 pushes, then act like you got beaten.",
+        "Turn your hips and sprint 4 steps.",
+        "Get back in front and drop into your stance."
+      ],
+      "levels": [
+        {
+          "label": "Slow",
+          "sets": 3,
+          "work": 15,
+          "rest": 30
+        },
+        {
+          "label": "Fast",
+          "sets": 4,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Both sides, full speed",
+          "sets": 5,
+          "work": 15,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "hips",
+          "quads",
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "hamstring"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "cross",
+        "props": [
+          "ground",
+          "speed"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-sprintback",
+      "name": "Sprint back and find",
+      "cat": "recover",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Start under one rim.",
+        "Sprint back to the other paint, looking over your shoulder.",
+        "Drop into your stance and point to the ball."
+      ],
+      "levels": [
+        {
+          "label": "80% speed",
+          "sets": 3,
+          "work": 10,
+          "rest": 40
+        },
+        {
+          "label": "Full speed",
+          "sets": 4,
+          "work": 10,
+          "rest": 45
+        },
+        {
+          "label": "Finish with a closeout",
+          "sets": 5,
+          "work": 12,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "hamstrings",
+          "quads",
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "hamstring",
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "backpedal",
+        "props": [
+          "ground",
+          "hoopL"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-3touch",
+      "name": "3-touch defense",
+      "cat": "recover",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Pick 3 spots around the paint.",
+        "Sprint or slide to touch each one.",
+        "Change your movement at each spot."
+      ],
+      "levels": [
+        {
+          "label": "15 s",
+          "sets": 3,
+          "work": 15,
+          "rest": 35
+        },
+        {
+          "label": "20 s",
+          "sets": 4,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "25 s",
+          "sets": 4,
+          "work": 25,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "threet",
+        "title": "Jr. NBA: 3-Touch Defensive Drill",
+        "url": "https://jr.nba.com/video/3-touch-defensive-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "crouch",
+        "props": [
+          "ground",
+          "spots",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-mirror",
+      "name": "Mirror drill",
+      "cat": "react",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "partner"
+      ],
+      "how": [
+        "Face your partner in your stance.",
+        "They slide left and right. You copy.",
+        "Watch their hips, not their feet. Swap."
+      ],
+      "levels": [
+        {
+          "label": "Slow leader",
+          "sets": 3,
+          "work": 15,
+          "rest": 25
+        },
+        {
+          "label": "Normal",
+          "sets": 4,
+          "work": 15,
+          "rest": 30
+        },
+        {
+          "label": "Leader tries to lose you",
+          "sets": 5,
+          "work": 15,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "ankles"
+        ],
+        "with": "partner",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "mirror",
+        "title": "Jr. NBA: The Defensive Mirror Drill",
+        "url": "https://jr.nba.com/video/the-defensive-mirror-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "person",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-leader",
+      "name": "Follow the leader slides",
+      "cat": "react",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "partner",
+        "space"
+      ],
+      "how": [
+        "Your partner points left, right, forward or back.",
+        "Move that way straight away.",
+        "Stay low until they say stop."
+      ],
+      "levels": [
+        {
+          "label": "Slow points",
+          "sets": 3,
+          "work": 15,
+          "rest": 25
+        },
+        {
+          "label": "Faster",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Fakes included",
+          "sets": 4,
+          "work": 25,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin"
+        ],
+        "with": "partner",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "leader",
+        "title": "Jr. NBA: Follow the Leader Slides Drill",
+        "url": "https://jr.nba.com/video/follow-the-leader-slides-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "waves"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-says",
+      "name": "Coach says",
+      "cat": "react",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "partner"
+      ],
+      "how": [
+        "Your partner calls a move: stance, slide, close out, drop step.",
+        "Only do it if they say \"coach says\".",
+        "Get caught, do 3 squats."
+      ],
+      "levels": [
+        {
+          "label": "3 moves",
+          "sets": 3,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "5 moves",
+          "sets": 3,
+          "work": 30,
+          "rest": 25
+        },
+        {
+          "label": "Fast calls",
+          "sets": 4,
+          "work": 30,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "quads",
+          "fullbody"
+        ],
+        "with": "partner",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "says",
+        "title": "Jr. NBA: Coach Says Drill",
+        "url": "https://jr.nba.com/video/coach-says-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "ready",
+        "props": [
+          "ground",
+          "waves",
+          "person"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-arrows",
+      "name": "Arrow slides",
+      "cat": "react",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [],
+      "how": [
+        "Stance, facing the phone.",
+        "Slide 2 pushes the way the arrow points.",
+        "Get back to the middle before the next one."
+      ],
+      "levels": [
+        {
+          "label": "Left and right",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Quicker arrows",
+          "sets": 4,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Fastest arrows",
+          "sets": 4,
+          "work": 25,
+          "rest": 40
+        }
+      ],
+      "cue": "arrow",
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "cod2",
+        "title": "NSCA: Change of Direction Speed Drill Adaptation",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/change-of-direction-speed-drill-adaptation/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "bang"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-jumpball",
+      "name": "Jump to the ball",
+      "cat": "react",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "ball",
+        "partner"
+      ],
+      "how": [
+        "Guard your partner. They pass to a wall or another player.",
+        "While the ball is in the air, jump toward it.",
+        "See the ball and your player."
+      ],
+      "levels": [
+        {
+          "label": "Walk through",
+          "sets": 3,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Normal passes",
+          "sets": 3,
+          "work": 25,
+          "rest": 25
+        },
+        {
+          "label": "They cut after the pass",
+          "sets": 4,
+          "work": 25,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "calves",
+          "quads"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "jumpb",
+        "title": "Jr. NBA: The Jump to the Ball Drill",
+        "url": "https://jr.nba.com/video/the-jump-to-the-ball-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "person"
+        ],
+        "gear": [
+          "ballhigh"
+        ]
+      }
+    },
+    {
+      "id": "de-1v1close",
+      "name": "Closeout one on one",
+      "cat": "onball",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "ball",
+        "hoop",
+        "partner"
+      ],
+      "how": [
+        "Roll or pass the ball to your partner on the wing.",
+        "Close out under control.",
+        "Play to a stop. Keep them out of the paint."
+      ],
+      "levels": [
+        {
+          "label": "One dribble",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Two dribbles",
+          "sets": 4,
+          "work": 15,
+          "rest": 45
+        },
+        {
+          "label": "Live",
+          "sets": 5,
+          "work": 20,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "fullbody"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "c1v1",
+        "title": "Jr. NBA: Closeout 1 on 1 Drill",
+        "url": "https://jr.nba.com/video/closeout-1-on-1-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "closeout",
+        "props": [
+          "ground",
+          "person",
+          "hoopL"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-back1v1",
+      "name": "Back one on one",
+      "cat": "onball",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "ball",
+        "hoop",
+        "partner"
+      ],
+      "how": [
+        "Your partner starts with their back to the basket.",
+        "They turn and attack.",
+        "Keep your chest in front and make them shoot over you."
+      ],
+      "levels": [
+        {
+          "label": "Half speed",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Two dribbles",
+          "sets": 4,
+          "work": 15,
+          "rest": 45
+        },
+        {
+          "label": "Live",
+          "sets": 5,
+          "work": 20,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "hips",
+          "fullbody"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "back1",
+        "title": "Jr. NBA: Back 1 on 1 Drill",
+        "url": "https://jr.nba.com/video/back-1-on-1-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "hoopL"
+        ],
+        "gear": [
+          "ballfar"
+        ]
+      }
+    },
+    {
+      "id": "de-manhole",
+      "name": "Man in the hole",
+      "cat": "onball",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "ball",
+        "court",
+        "partner"
+      ],
+      "how": [
+        "Guard your partner the length of the court.",
+        "Slide, turn and sprint to get back in front.",
+        "Swap and come back."
+      ],
+      "levels": [
+        {
+          "label": "Three-quarter speed",
+          "sets": 2,
+          "work": 20,
+          "rest": 50
+        },
+        {
+          "label": "Full speed",
+          "sets": 3,
+          "work": 20,
+          "rest": 60
+        },
+        {
+          "label": "Full speed, finish at the rim",
+          "sets": 4,
+          "work": 25,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody",
+          "quads",
+          "groin"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "bb11",
+        "title": "Breakthrough Basketball: 11 Defense Drills (Jim Huber), Man in the Hole, p. 6",
+        "url": "https://www.breakthroughbasketball.com/pdfs/11defensedrills.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "arrowR",
+          "person"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-deny",
+      "name": "3-second deny",
+      "cat": "onball",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "ball",
+        "partner"
+      ],
+      "how": [
+        "Your partner tries to get open on the wing.",
+        "Hand in the passing lane, back foot low.",
+        "Stop the catch for 3 seconds."
+      ],
+      "levels": [
+        {
+          "label": "No fakes",
+          "sets": 3,
+          "work": 15,
+          "rest": 25
+        },
+        {
+          "label": "One cut",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Live cuts",
+          "sets": 4,
+          "work": 20,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "shoulders"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "shoulder"
+        ]
+      },
+      "source": {
+        "ref": "deny",
+        "title": "Jr. NBA: 3-Second Deny Drill",
+        "url": "https://jr.nba.com/video/3-second-deny-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "closeout",
+        "props": [
+          "ground",
+          "person",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "de-wallbox",
+      "name": "Wall box-out",
+      "cat": "onball",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "wall",
+        "ball"
+      ],
+      "how": [
+        "Toss the ball off the wall.",
+        "Turn, sit low, arms wide, back against an imaginary player.",
+        "Hold a second, then go get it."
+      ],
+      "levels": [
+        {
+          "label": "Turn and hold",
+          "sets": 3,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Get the ball off one bounce",
+          "sets": 3,
+          "work": 25,
+          "rest": 25
+        },
+        {
+          "label": "Get it in the air",
+          "sets": 4,
+          "work": 25,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "glutes",
+          "quads",
+          "core"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "wallbox",
+        "title": "Jr. NBA: The Wall Box Out Drill",
+        "url": "https://jr.nba.com/video/the-wall-box-out-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "crouch",
+        "props": [
+          "ground",
+          "wallR"
+        ],
+        "gear": [
+          "ballhigh"
+        ]
+      }
+    },
+    {
+      "id": "de-laneagility",
+      "name": "Lane agility run",
+      "cat": "test",
+      "goals": [
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [
+        "cones"
+      ],
+      "how": [
+        "Start at the left elbow. Sprint to the baseline.",
+        "Slide right across the lane, backpedal up, slide left.",
+        "Touch the start and do it all in reverse."
+      ],
+      "levels": [
+        {
+          "label": "Learn the path",
+          "sets": 2,
+          "work": 18,
+          "rest": 60
+        },
+        {
+          "label": "Fast",
+          "sets": 3,
+          "work": 15,
+          "rest": 75
+        },
+        {
+          "label": "Full speed, timed",
+          "sets": 3,
+          "work": 14,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "lat",
+        "title": "Topend Sports: Lane agility test",
+        "url": "https://www.topendsports.com/testing/tests/agility-lane.htm",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "square"
+        ],
+        "gear": []
+      }
+    }
+  ]
+}

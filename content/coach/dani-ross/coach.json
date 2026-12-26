@@ -3,13 +3,14 @@
   "name": "Dani Ross",
   "role": "Burst and speed coach",
   "goals": [
-    "first-step"
+    "first-step",
+    "speed"
   ],
   "expertise": [
     "Burst",
     "Acceleration",
-    "First step",
-    "Speed"
+    "Speed",
+    "Stopping and cutting"
   ],
   "motto": "The game is won in the first two steps.",
   "story": [
@@ -30,5 +31,11 @@
     "audio": "Coach speaks his pitch to camera; plays muted with a sound toggle"
   },
   "profile": "../dani-ross.md",
-  "reference": "../reference.webp"
+  "reference": "../reference.webp",
+  "pronouns": [
+    "he",
+    "him",
+    "his"
+  ],
+  "prompt": "prompt.md"
 }

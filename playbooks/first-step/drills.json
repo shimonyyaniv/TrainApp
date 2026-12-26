@@ -1,0 +1,2771 @@
+{
+  "practice": "first-step",
+  "drills": [
+    {
+      "id": "pogo",
+      "name": "Pogo hops",
+      "cat": "warmup",
+      "goals": [
+        "first-step",
+        "vertical"
+      ],
+      "trains": [
+        "jump",
+        "first-step"
+      ],
+      "equip": [],
+      "how": [
+        "Stand tall, arms relaxed.",
+        "Bounce off the balls of your feet, knees almost straight.",
+        "Short, quick contacts, like the floor is hot."
+      ],
+      "levels": [
+        {
+          "label": "Two feet in place",
+          "sets": 2,
+          "work": 15,
+          "rest": 20
+        },
+        {
+          "label": "Two feet, forward and back",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "One foot at a time",
+          "sets": 2,
+          "work": 20,
+          "rest": 20,
+          "note": "10 s each foot"
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "medium",
+        "body": [
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analysis, youth basketball (Frontiers in Physiology, 2024)",
+        "match": "supports"
+      },
+      "icon": {
+        "pose": "hop",
+        "props": [
+          "ground",
+          "hopTicks"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "askip",
+      "name": "A-skips",
+      "cat": "warmup",
+      "goals": [
+        "first-step",
+        "vertical",
+        "speed"
+      ],
+      "trains": [
+        "acceleration",
+        "speed"
+      ],
+      "equip": [],
+      "how": [
+        "Drive one knee up to hip height, toes pulled up.",
+        "Punch the foot down under your hip.",
+        "Opposite arm drives with the knee."
+      ],
+      "levels": [
+        {
+          "label": "A-march",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "A-skip",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Power skip for height",
+          "sets": 2,
+          "work": 20,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "low",
+        "body": [
+          "hips",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Standard dynamic warm-up (NSCA)",
+        "match": "none",
+        "also": {
+          "title": "High Knee Drills, Developing Speed: A-march and A-skip",
+          "url": "https://www.nsca.com/education/articles/kinetic-select/high-knee-drills/"
+        }
+      },
+      "icon": {
+        "pose": "knee",
+        "props": [
+          "ground",
+          "speed"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "opener",
+      "name": "Lunge with rotation",
+      "cat": "warmup",
+      "goals": [
+        "first-step",
+        "defense",
+        "vertical",
+        "speed",
+        "mobility"
+      ],
+      "trains": [
+        "first-step"
+      ],
+      "equip": [],
+      "how": [
+        "Step into a long lunge.",
+        "Put the same-side elbow down to the inside of the front foot.",
+        "Rotate and reach that arm to the sky, then step through."
+      ],
+      "levels": [
+        {
+          "label": "Slow and controlled",
+          "sets": 1,
+          "work": 45,
+          "rest": 15
+        },
+        {
+          "label": "Add a hamstring reach",
+          "sets": 1,
+          "work": 50,
+          "rest": 15
+        },
+        {
+          "label": "Flowing, both sides",
+          "sets": 2,
+          "work": 30,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "groin",
+          "back"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Standard dynamic warm-up (NSCA)",
+        "match": "none"
+      },
+      "icon": {
+        "pose": "twist",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "slidewarm",
+      "name": "Defensive slides",
+      "cat": "warmup",
+      "goals": [
+        "first-step",
+        "defense"
+      ],
+      "trains": [
+        "lateral"
+      ],
+      "equip": [],
+      "how": [
+        "Low stance, feet wide, chest up.",
+        "Push off the trail foot, never click your heels.",
+        "Change direction every few steps."
+      ],
+      "levels": [
+        {
+          "label": "Easy pace",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Quick, stay low",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Explosive pushes",
+          "sets": 3,
+          "work": 15,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "low",
+        "body": [
+          "quads",
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Standard dynamic warm-up (NSCA)",
+        "match": "none"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "wall",
+      "name": "Wall drill",
+      "cat": "accel",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "acceleration",
+        "first-step"
+      ],
+      "equip": [
+        "wall"
+      ],
+      "how": [
+        "Hands on the wall, body leaning about 45°, straight line from head to heel.",
+        "Drive one knee up, toes pulled up.",
+        "Punch it back down and switch legs fast."
+      ],
+      "levels": [
+        {
+          "label": "One switch, hold",
+          "sets": 3,
+          "work": 15,
+          "rest": 30,
+          "note": "Slow and perfect"
+        },
+        {
+          "label": "Three fast switches",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Fast switches for 5 seconds",
+          "sets": 4,
+          "work": 10,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "hips",
+          "quads",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Speed (ed. I. Jeffreys)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "lean",
+        "props": [
+          "ground",
+          "wallR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "fall",
+      "name": "Falling starts",
+      "cat": "accel",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "acceleration",
+        "first-step"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Stand tall, then lean forward from the ankles.",
+        "When you are about to fall, sprint out 5 m.",
+        "First steps short and powerful, push the ground back."
+      ],
+      "levels": [
+        {
+          "label": "From standing tall",
+          "sets": 4,
+          "work": 10,
+          "rest": 45
+        },
+        {
+          "label": "From your basketball stance",
+          "sets": 5,
+          "work": 10,
+          "rest": 45
+        },
+        {
+          "label": "From triple threat, sprint 10 m",
+          "sets": 5,
+          "work": 12,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "glutes",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Speed (ed. I. Jeffreys)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "fall",
+        "props": [
+          "ground",
+          "speed"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "fourstep",
+      "name": "Four step drill",
+      "cat": "accel",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "acceleration",
+        "first-step"
+      ],
+      "equip": [
+        "cones",
+        "space"
+      ],
+      "how": [
+        "Lay 5 markers: gaps of about 75, 100, 125 and 150 cm.",
+        "Run through, one step in each gap.",
+        "Big arm drive, lean forward."
+      ],
+      "levels": [
+        {
+          "label": "Quarter speed",
+          "sets": 3,
+          "work": 10,
+          "rest": 30
+        },
+        {
+          "label": "Half speed",
+          "sets": 4,
+          "work": 10,
+          "rest": 40
+        },
+        {
+          "label": "Full speed, then sprint 5 m more",
+          "sets": 5,
+          "work": 10,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Four Step, Developing Speed. Same drill and marker gaps",
+        "match": "same",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/four-step"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "steps4"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "incline",
+      "name": "Hill sprints",
+      "cat": "accel",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "acceleration",
+        "first-step"
+      ],
+      "equip": [
+        "hill"
+      ],
+      "how": [
+        "Pick a gentle slope.",
+        "Sprint up 10 m, driving the knees.",
+        "Walk back down slowly. That is your rest."
+      ],
+      "levels": [
+        {
+          "label": "10 m, 3 reps",
+          "sets": 3,
+          "work": 10,
+          "rest": 60
+        },
+        {
+          "label": "15 m, 4 reps",
+          "sets": 4,
+          "work": 12,
+          "rest": 60
+        },
+        {
+          "label": "20 m, 5 reps",
+          "sets": 5,
+          "work": 15,
+          "rest": 75
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "low",
+        "body": [
+          "glutes",
+          "calves",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Speed (ed. I. Jeffreys)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "hill"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "kneelstart",
+      "name": "Half-kneeling starts",
+      "cat": "accel",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "acceleration",
+        "first-step"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Kneel on one knee, front foot flat.",
+        "Explode up and forward, sprint 5 m.",
+        "Switch the front leg every rep."
+      ],
+      "levels": [
+        {
+          "label": "Sprint 5 m",
+          "sets": 4,
+          "work": 10,
+          "rest": 45
+        },
+        {
+          "label": "Sprint 5 m, alternate legs",
+          "sets": 6,
+          "work": 10,
+          "rest": 45
+        },
+        {
+          "label": "From push-up position, sprint 10 m",
+          "sets": 5,
+          "work": 12,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Speed (ed. I. Jeffreys)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "kneel",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "climber",
+      "name": "Mountain climbers",
+      "cat": "accel",
+      "goals": [
+        "first-step",
+        "conditioning"
+      ],
+      "trains": [
+        "acceleration"
+      ],
+      "equip": [],
+      "how": [
+        "Push-up position, hands under shoulders.",
+        "Drive one knee to the chest, then switch.",
+        "Keep hips low and back flat."
+      ],
+      "levels": [
+        {
+          "label": "Controlled",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Fast",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Fast, sprint posture",
+          "sets": 4,
+          "work": 20,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "core",
+          "shoulders",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "shoulder"
+        ]
+      },
+      "source": {
+        "title": "Football-Specific Speed Drills, Developing Speed",
+        "match": "same",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/football-specific-speed-drills"
+      },
+      "icon": {
+        "pose": "climber",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "bandstart",
+      "name": "Band-resisted starts",
+      "cat": "resisted",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "acceleration",
+        "first-step"
+      ],
+      "equip": [
+        "band",
+        "space"
+      ],
+      "how": [
+        "Band around your waist, anchored or held by a partner behind you.",
+        "Lean into the band.",
+        "Drive forward with short, powerful steps."
+      ],
+      "levels": [
+        {
+          "label": "Resisted march",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Resisted sprint 5 m",
+          "sets": 4,
+          "work": 10,
+          "rest": 60
+        },
+        {
+          "label": "Resisted 5 m, then free sprint 5 m",
+          "sets": 5,
+          "work": 12,
+          "rest": 75
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "low",
+        "body": [
+          "glutes",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Resisted sprint training meta-analyses (Sports Medicine Open 2024; Frontiers in Physiology 2025)",
+        "match": "supports"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "band"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "broad",
+      "name": "Broad jumps",
+      "cat": "power",
+      "goals": [
+        "first-step",
+        "vertical"
+      ],
+      "trains": [
+        "jump",
+        "first-step"
+      ],
+      "equip": [],
+      "how": [
+        "Swing the arms back and sit the hips back.",
+        "Jump as far forward as you can.",
+        "Land soft on both feet and hold."
+      ],
+      "levels": [
+        {
+          "label": "Single jump, stick it",
+          "sets": 3,
+          "work": 15,
+          "rest": 45,
+          "note": "3 jumps per set"
+        },
+        {
+          "label": "3 jumps in a row",
+          "sets": 3,
+          "work": 15,
+          "rest": 60
+        },
+        {
+          "label": "Broad jump into a 5 m sprint",
+          "sets": 4,
+          "work": 15,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analysis, youth basketball (Frontiers in Physiology, 2024)",
+        "match": "supports"
+      },
+      "icon": {
+        "pose": "broad",
+        "props": [
+          "ground",
+          "trail"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "skater",
+      "name": "Skater bounds",
+      "cat": "power",
+      "goals": [
+        "first-step",
+        "defense"
+      ],
+      "trains": [
+        "jump",
+        "lateral",
+        "first-step"
+      ],
+      "equip": [],
+      "how": [
+        "Stand on one leg.",
+        "Push sideways to land on the other leg.",
+        "Land soft, knee over toes."
+      ],
+      "levels": [
+        {
+          "label": "Stick each landing 2 s",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Continuous bounds",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Bound, then first step and sprint 5 m",
+          "sets": 4,
+          "work": 15,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "glutes",
+          "quads",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analysis, youth basketball (Frontiers in Physiology, 2024)",
+        "match": "supports"
+      },
+      "icon": {
+        "pose": "skater",
+        "props": [
+          "ground",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "splitjump",
+      "name": "Split-squat jumps",
+      "cat": "power",
+      "goals": [
+        "first-step",
+        "vertical"
+      ],
+      "trains": [
+        "jump"
+      ],
+      "equip": [],
+      "how": [
+        "Lunge position, front knee over the ankle.",
+        "Jump up and switch legs in the air.",
+        "Land back in a lunge."
+      ],
+      "levels": [
+        {
+          "label": "Hold the lunge low",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Jump and switch, pause each landing",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Continuous fast switches",
+          "sets": 3,
+          "work": 20,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "glutes",
+          "knees"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analysis, youth basketball (Frontiers in Physiology, 2024)",
+        "match": "supports",
+        "also": {
+          "title": "Figueira et al., PLoS One 2025: split squat jump",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12036856/"
+        }
+      },
+      "icon": {
+        "pose": "splitair",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "boxexplode",
+      "name": "Single-leg box explosion",
+      "cat": "power",
+      "goals": [
+        "first-step",
+        "vertical"
+      ],
+      "trains": [
+        "jump",
+        "first-step",
+        "acceleration"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "One foot on the box, the other on the floor.",
+        "Drive through the box foot and explode up.",
+        "Land with the same foot on the box."
+      ],
+      "levels": [
+        {
+          "label": "Step-up and knee drive",
+          "sets": 3,
+          "work": 20,
+          "rest": 40,
+          "note": "10 s each leg"
+        },
+        {
+          "label": "Explode up, switch legs each set",
+          "sets": 4,
+          "work": 20,
+          "rest": 45
+        },
+        {
+          "label": "Explode, land, sprint 5 m",
+          "sets": 4,
+          "work": 20,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Football-Specific Speed Drills, Developing Speed",
+        "match": "same",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/football-specific-speed-drills"
+      },
+      "icon": {
+        "pose": "boxstep",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": [
+          "box:20,30,14,11"
+        ]
+      }
+    },
+    {
+      "id": "beepstart",
+      "name": "Beep starts",
+      "cat": "reaction",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "reaction",
+        "first-step"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Get in your stance and wait.",
+        "The phone beeps GO at a random moment.",
+        "Explode out 5 m."
+      ],
+      "levels": [
+        {
+          "label": "From your stance",
+          "sets": 4,
+          "work": 10,
+          "rest": 40
+        },
+        {
+          "label": "From triple threat",
+          "sets": 5,
+          "work": 10,
+          "rest": 40
+        },
+        {
+          "label": "From triple threat with a ball",
+          "sets": 5,
+          "work": 10,
+          "rest": 40
+        }
+      ],
+      "cue": "beep",
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Agility and Quickness, 2nd ed. (ed. J. Dawes)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "ready",
+        "props": [
+          "ground",
+          "waves"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "arrowstart",
+      "name": "Arrow starts",
+      "cat": "reaction",
+      "goals": [
+        "first-step",
+        "defense"
+      ],
+      "trains": [
+        "reaction",
+        "first-step",
+        "lateral"
+      ],
+      "equip": [],
+      "how": [
+        "Stance facing the phone.",
+        "An arrow flashes left or right.",
+        "First step that way, 3 fast steps, back to the start."
+      ],
+      "levels": [
+        {
+          "label": "Left or right",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Faster arrows",
+          "sets": 4,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Arrows, then sprint 5 m",
+          "sets": 4,
+          "work": 20,
+          "rest": 60
+        }
+      ],
+      "cue": "arrow",
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Agility and Quickness, 2nd ed. (ed. J. Dawes)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "jabgo",
+      "name": "Jab step & go",
+      "cat": "footwork",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "first-step"
+      ],
+      "equip": [
+        "ball"
+      ],
+      "how": [
+        "Triple threat.",
+        "Short jab with the lead foot, then push off it the same way.",
+        "Low, long first step, ball out in front."
+      ],
+      "levels": [
+        {
+          "label": "Walk-through, perfect form",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Full speed, 2 dribbles",
+          "sets": 4,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Full speed to a layup",
+          "sets": 5,
+          "work": 15,
+          "rest": 45,
+          "note": "Use a hoop if you have one"
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "quads",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "Initial step patterns for multidirectional acceleration (Journal of Human Kinetics)",
+        "match": "supports",
+        "also": {
+          "title": "Fundamentals of the Jab Step, Jr. NBA",
+          "url": "https://jr.nba.com/video/fundamentals-of-the-jab-step/"
+        }
+      },
+      "icon": {
+        "pose": "jab",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": [
+          "ball:26,26"
+        ]
+      }
+    },
+    {
+      "id": "rip",
+      "name": "Rip-through first step",
+      "cat": "footwork",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "first-step"
+      ],
+      "equip": [
+        "ball"
+      ],
+      "how": [
+        "Triple threat, ball on your hip.",
+        "Rip the ball low across your knees.",
+        "Cross-step past the defender, ball stays low."
+      ],
+      "levels": [
+        {
+          "label": "Walk-through both sides",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Full speed, 2 dribbles",
+          "sets": 4,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Full speed to a layup",
+          "sets": 5,
+          "work": 15,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "quads",
+          "shoulders"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "shoulder"
+        ]
+      },
+      "source": {
+        "title": "None (was: Initial step patterns, Journal of Human Kinetics)",
+        "match": "none"
+      },
+      "icon": {
+        "pose": "holdball",
+        "props": [
+          "ground",
+          "crossArc"
+        ],
+        "gear": [
+          "ball:28,27"
+        ]
+      }
+    },
+    {
+      "id": "crossstep",
+      "name": "Crossover step starts",
+      "cat": "footwork",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "first-step",
+        "lateral"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Stance, feet shoulder width.",
+        "Turn your hips and cross the far leg over.",
+        "Sprint 5 m diagonally."
+      ],
+      "levels": [
+        {
+          "label": "Both sides, controlled",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Full speed, alternate sides",
+          "sets": 4,
+          "work": 12,
+          "rest": 45
+        },
+        {
+          "label": "From triple threat with a ball",
+          "sets": 5,
+          "work": 12,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "hips",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "None (was: Initial step patterns, Journal of Human Kinetics)",
+        "match": "none"
+      },
+      "icon": {
+        "pose": "cross",
+        "props": [
+          "ground",
+          "crossArc"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "slidesprint",
+      "name": "Slide to sprint",
+      "cat": "footwork",
+      "goals": [
+        "first-step",
+        "defense",
+        "speed"
+      ],
+      "trains": [
+        "first-step",
+        "lateral",
+        "acceleration"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Defensive stance.",
+        "Two quick slides.",
+        "Open the hips and sprint 5 m."
+      ],
+      "levels": [
+        {
+          "label": "Slide 2, sprint 5 m",
+          "sets": 4,
+          "work": 12,
+          "rest": 40
+        },
+        {
+          "label": "Slide 3, sprint 5 m, both sides",
+          "sets": 5,
+          "work": 12,
+          "rest": 45
+        },
+        {
+          "label": "Slide 4, sprint 10 m",
+          "sets": 5,
+          "work": 15,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Agility and Quickness, 2nd ed. (ed. J. Dawes)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "leanstep",
+      "name": "Lean & 2-step burst",
+      "cat": "accel",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "acceleration",
+        "first-step"
+      ],
+      "equip": [],
+      "how": [
+        "Stand tall, then lean forward from the ankles.",
+        "Catch the fall with 2 short, explosive steps.",
+        "Walk back and repeat. Fits in a small room."
+      ],
+      "levels": [
+        {
+          "label": "From standing",
+          "sets": 3,
+          "work": 20,
+          "rest": 30,
+          "note": "4–5 reps per set"
+        },
+        {
+          "label": "From your basketball stance",
+          "sets": 4,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "From triple threat, 3 steps",
+          "sets": 4,
+          "work": 20,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "calves",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Speed (ed. I. Jeffreys)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "fall",
+        "props": [
+          "ground",
+          "steps2"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "squatjump",
+      "name": "Squat jumps",
+      "cat": "power",
+      "goals": [
+        "first-step",
+        "vertical"
+      ],
+      "trains": [
+        "jump",
+        "first-step"
+      ],
+      "equip": [],
+      "how": [
+        "Feet shoulder width, sit into a half squat.",
+        "Explode straight up, arms swing high.",
+        "Land soft, reset, and go again."
+      ],
+      "levels": [
+        {
+          "label": "Pause 2 s at the bottom",
+          "sets": 3,
+          "work": 20,
+          "rest": 40,
+          "note": "5 jumps per set"
+        },
+        {
+          "label": "Jump, land, jump again",
+          "sets": 3,
+          "work": 20,
+          "rest": 45
+        },
+        {
+          "label": "Fast, minimal ground time",
+          "sets": 4,
+          "work": 15,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analysis, youth basketball (Frontiers in Physiology, 2024)",
+        "match": "supports"
+      },
+      "icon": {
+        "pose": "jump",
+        "props": [
+          "ground",
+          "hopTicks"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "linehops",
+      "name": "Line hops",
+      "cat": "power",
+      "goals": [
+        "first-step",
+        "defense"
+      ],
+      "trains": [
+        "jump",
+        "lateral",
+        "first-step"
+      ],
+      "equip": [],
+      "how": [
+        "Pick a line on the floor, or imagine one.",
+        "Hop side to side over it, feet together.",
+        "Tiny, quick hops on the balls of your feet."
+      ],
+      "levels": [
+        {
+          "label": "Two feet, side to side",
+          "sets": 3,
+          "work": 15,
+          "rest": 30
+        },
+        {
+          "label": "Two feet, side to side and front to back",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "One foot, side to side",
+          "sets": 4,
+          "work": 15,
+          "rest": 30,
+          "note": "Switch feet each set"
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analysis, youth basketball (Frontiers in Physiology, 2024)",
+        "match": "supports",
+        "also": {
+          "title": "7 Line Drills, Developing Agility and Quickness",
+          "url": "https://www.nsca.com/education/articles/kinetic-select/7-line-drills-to-improve-agility/"
+        }
+      },
+      "icon": {
+        "pose": "hop",
+        "props": [
+          "ground",
+          "line",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "singlehop",
+      "name": "Single-leg hops",
+      "cat": "power",
+      "goals": [
+        "first-step",
+        "vertical",
+        "prevention"
+      ],
+      "trains": [
+        "jump",
+        "first-step"
+      ],
+      "equip": [],
+      "how": [
+        "Stand on one leg.",
+        "Hop forward, land on the same leg and hold 2 s.",
+        "Knee stays over the toes on every landing."
+      ],
+      "levels": [
+        {
+          "label": "Small hops, stick each one",
+          "sets": 3,
+          "work": 20,
+          "rest": 40,
+          "note": "10 s each leg"
+        },
+        {
+          "label": "Longer hops, stick each one",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "3 hops in a row, then hold",
+          "sets": 4,
+          "work": 20,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "ankles",
+          "knees",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Plyometric training meta-analysis, youth basketball (Frontiers in Physiology, 2024)",
+        "match": "supports"
+      },
+      "icon": {
+        "pose": "oneleg",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "glutebridge",
+      "name": "Single-leg glute bridge",
+      "cat": "strength",
+      "goals": [
+        "first-step",
+        "vertical",
+        "strength",
+        "prevention"
+      ],
+      "trains": [
+        "first-step",
+        "acceleration",
+        "jump"
+      ],
+      "equip": [],
+      "how": [
+        "Lie on your back, one foot flat, the other leg up.",
+        "Drive through the heel and lift your hips high.",
+        "Squeeze at the top, lower slowly."
+      ],
+      "levels": [
+        {
+          "label": "Two feet, 2 s squeeze",
+          "sets": 2,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "One leg, switch each set",
+          "sets": 4,
+          "work": 25,
+          "rest": 25
+        },
+        {
+          "label": "One leg, 5 s hold at the top",
+          "sets": 4,
+          "work": 30,
+          "rest": 25
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "glutes",
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "hamstring"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Essentials of Strength Training and Conditioning (single-leg and isometric work)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "bridge",
+        "props": [
+          "ground"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "isosplit",
+      "name": "Split squat hold",
+      "cat": "strength",
+      "goals": [
+        "first-step",
+        "vertical",
+        "strength"
+      ],
+      "trains": [
+        "first-step",
+        "acceleration",
+        "jump"
+      ],
+      "equip": [],
+      "how": [
+        "Long lunge, back knee just off the floor.",
+        "Chest up, front shin vertical.",
+        "Hold it. Push the floor away hard."
+      ],
+      "levels": [
+        {
+          "label": "Hold 20 s each side",
+          "sets": 2,
+          "work": 40,
+          "rest": 30
+        },
+        {
+          "label": "Hold 30 s each side, lower",
+          "sets": 2,
+          "work": 60,
+          "rest": 30
+        },
+        {
+          "label": "Slow split squats, 3 s down",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Essentials of Strength Training and Conditioning (single-leg and isometric work)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "lunge",
+        "props": [
+          "ground",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "calfraise",
+      "name": "Single-leg calf raises",
+      "cat": "strength",
+      "goals": [
+        "first-step",
+        "vertical",
+        "strength",
+        "prevention"
+      ],
+      "trains": [
+        "first-step",
+        "jump"
+      ],
+      "equip": [],
+      "how": [
+        "Stand on one leg, lightly touching a wall or door for balance.",
+        "Rise as high as you can on the ball of the foot.",
+        "Lower slowly."
+      ],
+      "levels": [
+        {
+          "label": "Two feet, slow",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "One leg, switch each set",
+          "sets": 4,
+          "work": 25,
+          "rest": 20
+        },
+        {
+          "label": "One leg, fast up, 3 s down",
+          "sets": 4,
+          "work": 30,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "medium",
+        "impact": "none",
+        "body": [
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Essentials of Strength Training and Conditioning (single-leg and isometric work)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "toes",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "reactstep",
+      "name": "Reaction first step",
+      "cat": "reaction",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "reaction",
+        "first-step"
+      ],
+      "equip": [],
+      "how": [
+        "Get in your stance and stay ready.",
+        "Every time the phone beeps, explode 2 steps forward.",
+        "Back to your spot, wait for the next beep."
+      ],
+      "levels": [
+        {
+          "label": "From your stance",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "From triple threat",
+          "sets": 4,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Faster beeps",
+          "sets": 4,
+          "work": 25,
+          "rest": 40
+        }
+      ],
+      "cue": "beeps",
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "low",
+        "body": [
+          "quads",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Agility and Quickness, 2nd ed. (ed. J. Dawes)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "ready",
+        "props": [
+          "ground",
+          "bang"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "fourway",
+      "name": "Four-way reaction",
+      "cat": "reaction",
+      "goals": [
+        "first-step",
+        "defense",
+        "speed"
+      ],
+      "trains": [
+        "reaction",
+        "first-step",
+        "lateral"
+      ],
+      "equip": [],
+      "how": [
+        "Stance facing the phone.",
+        "An arrow shows forward, back, left or right.",
+        "Explode 2 steps that way, then back to the middle."
+      ],
+      "levels": [
+        {
+          "label": "Forward, left, right",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "All four directions",
+          "sets": 4,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "All four, faster arrows",
+          "sets": 4,
+          "work": 25,
+          "rest": 40
+        }
+      ],
+      "cue": "arrow4",
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Agility and Quickness, 2nd ed. (ed. J. Dawes)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "arrow4"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "shadowjab",
+      "name": "Shadow jab & go",
+      "cat": "footwork",
+      "goals": [
+        "first-step"
+      ],
+      "trains": [
+        "first-step"
+      ],
+      "equip": [],
+      "how": [
+        "Triple threat, hands where the ball would be.",
+        "Jab, then push off into a long, low first step.",
+        "Two steps, reset. Alternate sides."
+      ],
+      "levels": [
+        {
+          "label": "Slow, perfect form",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Full speed jab & go",
+          "sets": 4,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Jab, cross-over step, go",
+          "sets": 4,
+          "work": 20,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "quads",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "Initial step patterns for multidirectional acceleration (Journal of Human Kinetics)",
+        "match": "supports"
+      },
+      "icon": {
+        "pose": "jab",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "fastfeet",
+      "name": "Fast feet to first step",
+      "cat": "footwork",
+      "goals": [
+        "first-step",
+        "defense"
+      ],
+      "trains": [
+        "first-step",
+        "reaction"
+      ],
+      "equip": [],
+      "how": [
+        "Stance, chop your feet as fast as you can.",
+        "On the beep, explode one big first step.",
+        "Back to fast feet straight away."
+      ],
+      "levels": [
+        {
+          "label": "Fast feet, step forward",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Step forward or sideways, you choose",
+          "sets": 3,
+          "work": 25,
+          "rest": 40
+        },
+        {
+          "label": "Faster beeps",
+          "sets": 4,
+          "work": 25,
+          "rest": 40
+        }
+      ],
+      "cue": "beeps",
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "low",
+        "body": [
+          "calves",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Agility and Quickness, 2nd ed. (ed. J. Dawes)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "feetTicks"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "dropstep",
+      "name": "Drop step & recover",
+      "cat": "footwork",
+      "goals": [
+        "first-step",
+        "defense"
+      ],
+      "trains": [
+        "lateral",
+        "first-step"
+      ],
+      "equip": [],
+      "how": [
+        "Defensive stance.",
+        "Swing one foot back and open the hips (drop step).",
+        "Two quick slides, then back to the middle. Alternate sides."
+      ],
+      "levels": [
+        {
+          "label": "Controlled",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Quick, stay low",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Drop step into a 2-step sprint",
+          "sets": 4,
+          "work": 20,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "hips",
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "groin"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Developing Agility and Quickness, 2nd ed. (ed. J. Dawes)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "legswing",
+      "name": "Leg swings",
+      "cat": "warmup",
+      "goals": [
+        "vertical",
+        "first-step",
+        "speed",
+        "mobility"
+      ],
+      "trains": [
+        "jump",
+        "speed"
+      ],
+      "equip": [],
+      "how": [
+        "Hold a wall or door frame for balance.",
+        "Swing one leg forward and back, getting higher each time.",
+        "Then side to side across your body."
+      ],
+      "levels": [
+        {
+          "label": "Forward and back",
+          "sets": 2,
+          "work": 30,
+          "rest": 10,
+          "note": "15 s each leg"
+        },
+        {
+          "label": "Forward/back and side to side",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        },
+        {
+          "label": "Big, fast swings",
+          "sets": 2,
+          "work": 40,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Standard dynamic warm-up (NSCA)",
+        "match": "none"
+      },
+      "icon": {
+        "pose": "swing",
+        "props": [
+          "ground",
+          "wallL"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "bulgarian",
+      "name": "Bulgarian split squats",
+      "cat": "strength",
+      "goals": [
+        "vertical",
+        "first-step",
+        "strength"
+      ],
+      "trains": [
+        "jump",
+        "first-step"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Back foot up on a bench or box behind you.",
+        "Lower until the front thigh is about level.",
+        "Drive up through the front heel."
+      ],
+      "levels": [
+        {
+          "label": "Slow, 3 s down",
+          "sets": 2,
+          "work": 40,
+          "rest": 30,
+          "note": "20 s each leg"
+        },
+        {
+          "label": "Deeper, 3 s down",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        },
+        {
+          "label": "Explode up each rep",
+          "sets": 3,
+          "work": 40,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "none",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "NSCA, Essentials of Strength Training and Conditioning (single-leg and isometric work)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "bulgar",
+        "props": [
+          "ground"
+        ],
+        "gear": [
+          "box:2,31,9,10"
+        ]
+      }
+    }
+  ]
+}

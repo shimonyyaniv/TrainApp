@@ -1,0 +1,108 @@
+{
+  "id": "defense",
+  "name": "Defensive slides",
+  "tab": "Defense",
+  "desc": "Stay in front of anyone",
+  "icon": "slide",
+  "coach": "nia-brooks",
+  "goal": "Hold a low stance, slide without crossing your feet and close out under control.",
+  "cats": {
+    "warmup": "Warm-up",
+    "stance": "Stance",
+    "slide": "Slides",
+    "closeout": "Closeouts",
+    "recover": "Recover",
+    "react": "Reaction",
+    "onball": "One on one",
+    "test": "Test run",
+    "accel": "Acceleration",
+    "power": "Power",
+    "reaction": "Reaction",
+    "footwork": "Footwork",
+    "brake": "Stopping",
+    "shuttle": "Shuttles"
+  },
+  "dose": {
+    "perWeek": "1 to 2 times",
+    "minutes": 20,
+    "hardOn": "legs and groin",
+    "notes": "Count it as a hard leg day. A few minutes of stance work fits on any day."
+  },
+  "safety": "Build up slides slowly if your groin feels tight.",
+  "measure": {
+    "kind": "entry",
+    "name": "Lane agility",
+    "unit": "sec",
+    "better": "lower",
+    "dp": 2,
+    "min": 8,
+    "max": 25,
+    "attempts": 2,
+    "retest": "Every 4 sessions",
+    "title": "Defensive slides",
+    "kick": "Lane agility",
+    "blurb": "Stay in front of anyone.",
+    "best": "Your best lane run",
+    "none": "No time yet",
+    "what": "lane agility",
+    "ask": "Time in seconds",
+    "placeholder": "e.g. 12.40",
+    "method": "stopwatch",
+    "steps": [
+      [
+        "Put a cone on each corner of the lane",
+        "Two at the baseline, two at the free-throw line."
+      ],
+      [
+        "Sprint, slide, backpedal, slide",
+        "From the left elbow: sprint to the baseline, slide right, backpedal up, slide left."
+      ],
+      [
+        "Touch and go back the other way",
+        "Touch the floor at the start and do the whole lap in reverse."
+      ],
+      [
+        "Face forward all the time",
+        "No crossed feet, no cut corners. Someone times you from your first movement. Rest 3 minutes and go again."
+      ]
+    ],
+    "bench": [
+      [
+        "NBA drafted guards",
+        11.15
+      ],
+      [
+        "NBA Combine, undrafted guards",
+        11.45
+      ],
+      [
+        "NCAA D1",
+        11.6
+      ],
+      [
+        "High school varsity",
+        12.3
+      ]
+    ],
+    "bars": [
+      16,
+      14,
+      13,
+      12.3,
+      11.6,
+      11.45,
+      11.15
+    ],
+    "benchNote": "NBA numbers are Draft Combine averages for guards. College, varsity and the levels below are our estimates, because we found no published lane agility averages for them.",
+    "evidence": "mixed",
+    "sources": [
+      "combine",
+      "lat"
+    ]
+  },
+  "alsoTrack": [
+    "Lane slides: touches in 30 seconds",
+    "Stops out of 5, one on one",
+    "How long you hold a low stance"
+  ]
+}

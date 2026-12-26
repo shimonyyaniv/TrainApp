@@ -1,0 +1,2514 @@
+{
+  "practice": "conditioning",
+  "drills": [
+    {
+      "id": "co-loco",
+      "name": "Movement warm-up",
+      "cat": "warmup",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Keep moving up and down the court at an easy pace.",
+        "Change every 18 seconds: jog, backpedal, skip, shuffle, hop.",
+        "No stopping. Finish warm, not tired."
+      ],
+      "levels": [
+        {
+          "label": "Easy, 3 blocks",
+          "sets": 3,
+          "work": 54,
+          "rest": 10
+        },
+        {
+          "label": "4 blocks",
+          "sets": 4,
+          "work": 54,
+          "rest": 10
+        },
+        {
+          "label": "5 blocks",
+          "sets": 5,
+          "work": 54,
+          "rest": 10
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "low",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "suns",
+        "title": "NSCA: Basketball Conditioning, NBSCA 2019 (Brady Howe, Phoenix Suns)",
+        "url": "https://www.nsca.com/globalassets/events/pdf/brady-howe-nbsca-2019-basketball-conditioning-nsca.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "zig"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-rope",
+      "name": "Jump rope",
+      "cat": "warmup",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "rope"
+      ],
+      "how": [
+        "Small jumps, just clear the rope.",
+        "Turn it with your wrists.",
+        "Land soft on the balls of your feet."
+      ],
+      "levels": [
+        {
+          "label": "Two feet",
+          "sets": 2,
+          "work": 30,
+          "rest": 20
+        },
+        {
+          "label": "Alternate feet",
+          "sets": 3,
+          "work": 40,
+          "rest": 20
+        },
+        {
+          "label": "Side to side and one foot",
+          "sets": 3,
+          "work": 45,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "medium",
+        "body": [
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "hop",
+        "props": [
+          "ground",
+          "rope"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-shadowrope",
+      "name": "Shadow rope",
+      "cat": "warmup",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [],
+      "how": [
+        "No rope needed. Turn your wrists as if you had one.",
+        "Small, quick jumps.",
+        "Stay tall and relaxed."
+      ],
+      "levels": [
+        {
+          "label": "Two feet",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        },
+        {
+          "label": "Alternate feet",
+          "sets": 3,
+          "work": 35,
+          "rest": 15
+        },
+        {
+          "label": "Side to side",
+          "sets": 3,
+          "work": 40,
+          "rest": 15
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "low",
+        "body": [
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "hop",
+        "props": [
+          "ground",
+          "waves"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-1515",
+      "name": "15 on, 15 off",
+      "cat": "interval",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Run hard for 15 seconds, about 9 out of 10.",
+        "Stand or walk for 15 seconds.",
+        "Every run should cover the same distance."
+      ],
+      "levels": [
+        {
+          "label": "8 runs",
+          "sets": 8,
+          "work": 15,
+          "rest": 15
+        },
+        {
+          "label": "12 runs",
+          "sets": 12,
+          "work": 15,
+          "rest": 15
+        },
+        {
+          "label": "16 runs",
+          "sets": 16,
+          "work": 15,
+          "rest": 15
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 6,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "hiit",
+        "title": "Int. J. Environ. Res. Public Health: Small-Sided Games vs High-Intensity Interval Training in Young Basketball Players (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8910324/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "clock"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-1717",
+      "name": "17 on, 17 off",
+      "cat": "interval",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Run fast for 17 seconds, up and down the court.",
+        "Mix sprints and side shuffles.",
+        "Rest 17 seconds and go again."
+      ],
+      "levels": [
+        {
+          "label": "4 runs",
+          "sets": 4,
+          "work": 17,
+          "rest": 17
+        },
+        {
+          "label": "6 runs",
+          "sets": 6,
+          "work": 17,
+          "rest": 17
+        },
+        {
+          "label": "8 runs",
+          "sets": 8,
+          "work": 17,
+          "rest": 17
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "suns",
+        "title": "NSCA: Basketball Conditioning, NBSCA 2019 (Brady Howe, Phoenix Suns)",
+        "url": "https://www.nsca.com/globalassets/events/pdf/brady-howe-nbsca-2019-basketball-conditioning-nsca.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "clock"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-918",
+      "name": "9 on, 18 off",
+      "cat": "interval",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Sprint nearly flat out for 9 seconds.",
+        "Walk for 18 seconds.",
+        "Stop the set if you slow down a lot."
+      ],
+      "levels": [
+        {
+          "label": "4 sprints",
+          "sets": 4,
+          "work": 9,
+          "rest": 20
+        },
+        {
+          "label": "5 sprints",
+          "sets": 5,
+          "work": 9,
+          "rest": 18
+        },
+        {
+          "label": "8 sprints",
+          "sets": 8,
+          "work": 9,
+          "rest": 18
+        }
+      ],
+      "tags": {
+        "difficulty": 5,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody",
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "hamstring",
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "suns",
+        "title": "NSCA: Basketball Conditioning, NBSCA 2019 (Brady Howe, Phoenix Suns)",
+        "url": "https://www.nsca.com/globalassets/events/pdf/brady-howe-nbsca-2019-basketball-conditioning-nsca.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "speed",
+          "clock"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-3030",
+      "name": "30 on, 30 off",
+      "cat": "interval",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Run at a strong, steady pace for 30 seconds.",
+        "Walk for 30 seconds.",
+        "You should be able to say a few words."
+      ],
+      "levels": [
+        {
+          "label": "5 rounds",
+          "sets": 5,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "7 rounds",
+          "sets": 7,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "9 rounds",
+          "sets": 9,
+          "work": 30,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 7,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "heart"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-sprint15",
+      "name": "All-out 15s",
+      "cat": "interval",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Sprint as hard as you can for 15 seconds.",
+        "Rest 15 seconds.",
+        "This one is very hard. Once a week at most."
+      ],
+      "levels": [
+        {
+          "label": "5 sprints",
+          "sets": 5,
+          "work": 15,
+          "rest": 20
+        },
+        {
+          "label": "7 sprints",
+          "sets": 7,
+          "work": 15,
+          "rest": 15
+        },
+        {
+          "label": "9 sprints",
+          "sets": 9,
+          "work": 15,
+          "rest": 15
+        }
+      ],
+      "tags": {
+        "difficulty": 5,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "fullbody",
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "hamstring",
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "sit",
+        "title": "Study (PMC10690500): Sprint interval training with and without the ball in basketball players",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690500/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "bang"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-ballsprint",
+      "name": "Ball sprints",
+      "cat": "interval",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "ball",
+        "court"
+      ],
+      "how": [
+        "Push the ball up the court at full speed for 15 seconds.",
+        "Rest 15 seconds, holding the ball.",
+        "Switch hands every run."
+      ],
+      "levels": [
+        {
+          "label": "5 runs",
+          "sets": 5,
+          "work": 15,
+          "rest": 20
+        },
+        {
+          "label": "7 runs",
+          "sets": 7,
+          "work": 15,
+          "rest": 15
+        },
+        {
+          "label": "9 runs, add a move at half court",
+          "sets": 9,
+          "work": 15,
+          "rest": 15
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "sit",
+        "title": "Study (PMC10690500): Sprint interval training with and without the ball in basketball players",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690500/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "dribble",
+        "props": [
+          "ground",
+          "speed",
+          "clock"
+        ],
+        "gear": [
+          "ballfloor"
+        ]
+      }
+    },
+    {
+      "id": "co-17s",
+      "name": "17s",
+      "cat": "shuttle",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Run sideline to sideline for one minute.",
+        "Count every crossing. The target is 17.",
+        "Touch the line with your foot and turn low."
+      ],
+      "levels": [
+        {
+          "label": "1 round, 12 or more",
+          "sets": 1,
+          "work": 60,
+          "rest": 0
+        },
+        {
+          "label": "2 rounds, 14 or more",
+          "sets": 2,
+          "work": 60,
+          "rest": 120
+        },
+        {
+          "label": "2 rounds, 17",
+          "sets": 2,
+          "work": 60,
+          "rest": 120
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-lines",
+      "name": "Line drill",
+      "cat": "shuttle",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "From the baseline: free-throw line and back.",
+        "Half court and back, far free-throw line and back.",
+        "Far baseline and home. Touch every line."
+      ],
+      "levels": [
+        {
+          "label": "1 run",
+          "sets": 1,
+          "work": 35,
+          "rest": 0
+        },
+        {
+          "label": "2 runs",
+          "sets": 2,
+          "work": 35,
+          "rest": 90
+        },
+        {
+          "label": "3 runs",
+          "sets": 3,
+          "work": 35,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "crouch",
+        "props": [
+          "ground",
+          "steps4"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-partner",
+      "name": "Partner relays",
+      "cat": "shuttle",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "court",
+        "partner"
+      ],
+      "how": [
+        "Your partner sprints the court and back.",
+        "You go the moment they finish.",
+        "Push each other. Nobody jogs."
+      ],
+      "levels": [
+        {
+          "label": "4 each",
+          "sets": 4,
+          "work": 12,
+          "rest": 15
+        },
+        {
+          "label": "6 each",
+          "sets": 6,
+          "work": 12,
+          "rest": 15
+        },
+        {
+          "label": "8 each",
+          "sets": 8,
+          "work": 12,
+          "rest": 15
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "person"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-shuttleladder",
+      "name": "Shuttle ladder",
+      "cat": "shuttle",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Mark lines at 5 m and 10 m.",
+        "Run to 5 and back, then 10 and back.",
+        "Keep going until the time is up."
+      ],
+      "levels": [
+        {
+          "label": "3 rounds of 20 s",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "4 rounds of 25 s",
+          "sets": 4,
+          "work": 25,
+          "rest": 40
+        },
+        {
+          "label": "5 rounds of 30 s",
+          "sets": 5,
+          "work": 30,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "steps2",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-half",
+      "name": "Half-court returns",
+      "cat": "shuttle",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Sprint to half court.",
+        "Backpedal home under control.",
+        "Go again on the beep."
+      ],
+      "levels": [
+        {
+          "label": "4 trips",
+          "sets": 4,
+          "work": 12,
+          "rest": 20
+        },
+        {
+          "label": "6 trips",
+          "sets": 6,
+          "work": 12,
+          "rest": 18
+        },
+        {
+          "label": "8 trips",
+          "sets": 8,
+          "work": 12,
+          "rest": 15
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "backpedal",
+        "props": [
+          "ground",
+          "line"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-tempo",
+      "name": "Tempo runs",
+      "cat": "easy",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Run the court at a relaxed 70% pace.",
+        "Walk the baseline to recover.",
+        "Every run looks the same."
+      ],
+      "levels": [
+        {
+          "label": "6 runs",
+          "sets": 6,
+          "work": 12,
+          "rest": 25
+        },
+        {
+          "label": "8 runs",
+          "sets": 8,
+          "work": 12,
+          "rest": 20
+        },
+        {
+          "label": "10 runs",
+          "sets": 10,
+          "work": 12,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "fifa",
+        "title": "FIFA, hosted by Washington University Orthopedics: FIFA 11+ injury prevention booklet",
+        "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "heart",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-bikeeasy",
+      "name": "Easy bike",
+      "cat": "easy",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "bike"
+      ],
+      "how": [
+        "Pedal at a pace where you can talk.",
+        "Sit tall, relaxed shoulders.",
+        "Good for tired legs the day after a game."
+      ],
+      "levels": [
+        {
+          "label": "8 minutes",
+          "sets": 1,
+          "work": 480,
+          "rest": 0
+        },
+        {
+          "label": "12 minutes",
+          "sets": 1,
+          "work": 720,
+          "rest": 0
+        },
+        {
+          "label": "15 minutes",
+          "sets": 1,
+          "work": 900,
+          "rest": 0
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 12,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "suns",
+        "title": "NSCA: Basketball Conditioning, NBSCA 2019 (Brady Howe, Phoenix Suns)",
+        "url": "https://www.nsca.com/globalassets/events/pdf/brady-howe-nbsca-2019-basketball-conditioning-nsca.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "bike",
+        "props": [
+          "wheels",
+          "heart"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-bikeint",
+      "name": "Bike intervals",
+      "cat": "interval",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "bike"
+      ],
+      "how": [
+        "Pedal hard for 20 seconds.",
+        "Spin easy for 40 seconds.",
+        "All the work, none of the pounding."
+      ],
+      "levels": [
+        {
+          "label": "5 rounds",
+          "sets": 5,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "7 rounds",
+          "sets": 7,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "9 rounds",
+          "sets": 9,
+          "work": 20,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "none",
+        "body": [
+          "quads",
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 7,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "bike",
+        "props": [
+          "wheels",
+          "speed"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-bikethresh",
+      "name": "Bike threshold",
+      "cat": "tempo",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "bike"
+      ],
+      "how": [
+        "Ride at a strong pace you can just hold.",
+        "Rest as long as you worked.",
+        "Even effort from start to finish."
+      ],
+      "levels": [
+        {
+          "label": "2 rounds of 2 min",
+          "sets": 2,
+          "work": 120,
+          "rest": 120
+        },
+        {
+          "label": "3 rounds of 2 min",
+          "sets": 3,
+          "work": 120,
+          "rest": 120
+        },
+        {
+          "label": "3 rounds of 3 min",
+          "sets": 3,
+          "work": 180,
+          "rest": 180
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "none",
+        "body": [
+          "quads",
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 10,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "suns",
+        "title": "NSCA: Basketball Conditioning, NBSCA 2019 (Brady Howe, Phoenix Suns)",
+        "url": "https://www.nsca.com/globalassets/events/pdf/brady-howe-nbsca-2019-basketball-conditioning-nsca.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "bike",
+        "props": [
+          "wheels",
+          "clock"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-hill",
+      "name": "Hill repeats",
+      "cat": "interval",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "hill"
+      ],
+      "how": [
+        "Run up hard for 10 seconds.",
+        "Walk down slowly.",
+        "Uphill is easier on your legs than flat sprints."
+      ],
+      "levels": [
+        {
+          "label": "5 climbs",
+          "sets": 5,
+          "work": 10,
+          "rest": 50
+        },
+        {
+          "label": "7 climbs",
+          "sets": 7,
+          "work": 10,
+          "rest": 50
+        },
+        {
+          "label": "10 climbs",
+          "sets": 10,
+          "work": 10,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "low",
+        "body": [
+          "quads",
+          "glutes",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "gym"
+        ],
+        "minutes": 7,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "suns",
+        "title": "NSCA: Basketball Conditioning, NBSCA 2019 (Brady Howe, Phoenix Suns)",
+        "url": "https://www.nsca.com/globalassets/events/pdf/brady-howe-nbsca-2019-basketball-conditioning-nsca.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "knee",
+        "props": [
+          "hill",
+          "speed"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-burpee",
+      "name": "Burpees",
+      "cat": "circuit",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [],
+      "how": [
+        "Hands down, jump your feet back to a plank.",
+        "Jump your feet in and stand.",
+        "Small jump at the top. Smooth, not sloppy."
+      ],
+      "levels": [
+        {
+          "label": "Step back, no jump",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Full burpee",
+          "sets": 3,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Full burpee, faster",
+          "sets": 4,
+          "work": 25,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/306/burpee/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "highplank",
+        "props": [
+          "ground",
+          "arrowUp"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-skater",
+      "name": "Speed skaters",
+      "cat": "circuit",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [],
+      "how": [
+        "Step wide to one side.",
+        "Sweep the other leg behind you.",
+        "Low hips, quick rhythm."
+      ],
+      "levels": [
+        {
+          "label": "Step it",
+          "sets": 3,
+          "work": 30,
+          "rest": 25
+        },
+        {
+          "label": "Light hop",
+          "sets": 3,
+          "work": 35,
+          "rest": 25
+        },
+        {
+          "label": "Fast",
+          "sets": 4,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "skater",
+        "props": [
+          "ground",
+          "clock"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-lunges",
+      "name": "Lunge walk intervals",
+      "cat": "circuit",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Lunge across the floor for the whole set.",
+        "Chest tall, soft knee touch.",
+        "Keep the pace even."
+      ],
+      "levels": [
+        {
+          "label": "20 s",
+          "sets": 3,
+          "work": 20,
+          "rest": 25
+        },
+        {
+          "label": "30 s",
+          "sets": 3,
+          "work": 30,
+          "rest": 25
+        },
+        {
+          "label": "40 s",
+          "sets": 4,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "lunge",
+        "props": [
+          "ground",
+          "clock"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-steps",
+      "name": "Fast step-ups",
+      "cat": "circuit",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "box"
+      ],
+      "how": [
+        "Step up, up, down, down.",
+        "Whole foot on the box.",
+        "Switch the leading leg halfway."
+      ],
+      "levels": [
+        {
+          "label": "Low box",
+          "sets": 3,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "Quicker",
+          "sets": 3,
+          "work": 40,
+          "rest": 30
+        },
+        {
+          "label": "Knee-high box",
+          "sets": 4,
+          "work": 40,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "boxstep",
+        "props": [
+          "ground",
+          "clock"
+        ],
+        "gear": [
+          "box:20,30,14,11"
+        ]
+      }
+    },
+    {
+      "id": "co-shadowgame",
+      "name": "Shadow game",
+      "cat": "circuit",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [],
+      "how": [
+        "Play a full possession with no ball.",
+        "Slide, close out, sprint, jump, crash the boards.",
+        "Keep moving until the beep."
+      ],
+      "levels": [
+        {
+          "label": "3 plays of 20 s",
+          "sets": 3,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "4 plays of 24 s",
+          "sets": 4,
+          "work": 24,
+          "rest": 25
+        },
+        {
+          "label": "6 plays of 24 s",
+          "sets": 6,
+          "work": 24,
+          "rest": 20
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "fullbody",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "closeout",
+        "props": [
+          "ground",
+          "clock"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-layups",
+      "name": "Full-court layups",
+      "cat": "game",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "ball",
+        "hoop",
+        "court"
+      ],
+      "how": [
+        "Dribble the full court and finish.",
+        "Get your rebound and go the other way.",
+        "Right hand one way, left hand the other."
+      ],
+      "levels": [
+        {
+          "label": "3 rounds",
+          "sets": 3,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "4 rounds",
+          "sets": 4,
+          "work": 40,
+          "rest": 35
+        },
+        {
+          "label": "5 rounds, count makes",
+          "sets": 5,
+          "work": 40,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 5,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "layup",
+        "props": [
+          "ground",
+          "hoopR",
+          "speed"
+        ],
+        "gear": [
+          "ballup"
+        ]
+      }
+    },
+    {
+      "id": "co-weave",
+      "name": "Cone weave",
+      "cat": "game",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "ball",
+        "cones"
+      ],
+      "how": [
+        "Set 5 cones in a zig-zag.",
+        "Cross over at every cone, up and back.",
+        "Eyes up. Speed only if it stays clean."
+      ],
+      "levels": [
+        {
+          "label": "Controlled",
+          "sets": 3,
+          "work": 25,
+          "rest": 25
+        },
+        {
+          "label": "Fast",
+          "sets": 4,
+          "work": 25,
+          "rest": 30
+        },
+        {
+          "label": "Change the move each lap",
+          "sets": 4,
+          "work": 30,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "fullbody",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "dribble",
+        "props": [
+          "ground",
+          "cones",
+          "zig"
+        ],
+        "gear": [
+          "ballfloor"
+        ]
+      }
+    },
+    {
+      "id": "co-conegrab",
+      "name": "Cone grab layups",
+      "cat": "game",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "ball",
+        "cones",
+        "hoop"
+      ],
+      "how": [
+        "Dribble around a cone at the top of the key.",
+        "Pick up a second cone by the elbow with your free hand.",
+        "Finish with the ball hand. Put the cone back and repeat."
+      ],
+      "levels": [
+        {
+          "label": "One side",
+          "sets": 3,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "Both sides",
+          "sets": 4,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "Full speed",
+          "sets": 4,
+          "work": 40,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "dribble",
+        "props": [
+          "ground",
+          "cone",
+          "hoopR"
+        ],
+        "gear": [
+          "ballfloor"
+        ]
+      }
+    },
+    {
+      "id": "co-arc",
+      "name": "Arc layups",
+      "cat": "game",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "ball",
+        "cones",
+        "hoop"
+      ],
+      "how": [
+        "Five cones around the three-point line.",
+        "Go around one, finish, sprint back out to the next.",
+        "Keep going until time is up."
+      ],
+      "levels": [
+        {
+          "label": "30 s",
+          "sets": 3,
+          "work": 30,
+          "rest": 35
+        },
+        {
+          "label": "40 s",
+          "sets": 3,
+          "work": 40,
+          "rest": 40
+        },
+        {
+          "label": "45 s, count makes",
+          "sets": 4,
+          "work": 45,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "layup",
+        "props": [
+          "ground",
+          "hoopR",
+          "cone"
+        ],
+        "gear": [
+          "ballup"
+        ]
+      }
+    },
+    {
+      "id": "co-sideshot",
+      "name": "Sideline sprint shots",
+      "cat": "game",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "ball",
+        "hoop",
+        "box"
+      ],
+      "how": [
+        "Put the ball on a chair or box inside the arc.",
+        "Sprint from the sideline, pick it up and shoot.",
+        "Rebound, put it back, sprint out."
+      ],
+      "levels": [
+        {
+          "label": "25 s",
+          "sets": 3,
+          "work": 25,
+          "rest": 35
+        },
+        {
+          "label": "35 s",
+          "sets": 3,
+          "work": 35,
+          "rest": 40
+        },
+        {
+          "label": "45 s, count makes",
+          "sets": 4,
+          "work": 45,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "bbfit",
+        "title": "Breakthrough Basketball: Basketball Conditioning Drills for the Individual Athlete",
+        "url": "https://www.breakthroughbasketball.com/fitness/conditioning-drills",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "shoot",
+        "props": [
+          "ground",
+          "hoopR",
+          "steps2"
+        ],
+        "gear": [
+          "ballup"
+        ]
+      }
+    },
+    {
+      "id": "co-2v2",
+      "name": "Full-court 2 on 2",
+      "cat": "game",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "ball",
+        "hoop",
+        "court",
+        "partner"
+      ],
+      "how": [
+        "Two against two, full court.",
+        "Play without stopping until the beep.",
+        "Sprint back every time."
+      ],
+      "levels": [
+        {
+          "label": "2 games of 2 min",
+          "sets": 2,
+          "work": 120,
+          "rest": 90
+        },
+        {
+          "label": "3 games of 2 min",
+          "sets": 3,
+          "work": 120,
+          "rest": 90
+        },
+        {
+          "label": "4 games of 2.5 min",
+          "sets": 4,
+          "work": 150,
+          "rest": 120
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 9,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "hiit",
+        "title": "Int. J. Environ. Res. Public Health: Small-Sided Games vs High-Intensity Interval Training in Young Basketball Players (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8910324/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "dribble",
+        "props": [
+          "ground",
+          "person",
+          "arrowR"
+        ],
+        "gear": [
+          "ballfloor"
+        ]
+      }
+    },
+    {
+      "id": "co-reaction",
+      "name": "Sprint, stutter, slide",
+      "cat": "game",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [
+        "court",
+        "partner"
+      ],
+      "how": [
+        "Sprint to half court and chop your feet.",
+        "Your partner points: slide that way, then the other.",
+        "Sprint to the end line and touch it."
+      ],
+      "levels": [
+        {
+          "label": "2 direction changes",
+          "sets": 3,
+          "work": 20,
+          "rest": 45
+        },
+        {
+          "label": "4 changes",
+          "sets": 4,
+          "work": 25,
+          "rest": 45
+        },
+        {
+          "label": "6 changes",
+          "sets": 4,
+          "work": 35,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "fullbody",
+          "quads"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "bbreact",
+        "title": "Breakthrough Basketball: Basketball Defensive Reaction Drill",
+        "url": "https://www.breakthroughbasketball.com/drills/DefensiveReaction",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "feetTicks",
+          "clock"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "co-walk",
+      "name": "Recovery walk",
+      "cat": "easy",
+      "goals": [
+        "conditioning"
+      ],
+      "trains": [
+        "conditioning"
+      ],
+      "equip": [],
+      "how": [
+        "Walk slowly after your last hard set.",
+        "In through the nose, long breath out.",
+        "Keep going until your breathing is calm."
+      ],
+      "levels": [
+        {
+          "label": "2 minutes",
+          "sets": 1,
+          "work": 120,
+          "rest": 0
+        },
+        {
+          "label": "3 minutes",
+          "sets": 1,
+          "work": 180,
+          "rest": 0
+        },
+        {
+          "label": "4 minutes",
+          "sets": 1,
+          "work": 240,
+          "rest": 0
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "stand",
+        "props": [
+          "ground",
+          "heart"
+        ],
+        "gear": []
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Coach clip prompts
 
-One prompt per drill in `drills.js`, named `<drill-id>.md`. Work through them **in the order below**, one drill at a time. Wall drill is done and is the template.
+One prompt for each of the first 53 drills, named `<drill-id>.md`. Work through them **in the order below**, one drill at a time. Wall drill is done and is the template.
 
 ## For Muse: how to make and deliver a clip
 
@@ -45,7 +45,7 @@ Use the folder layout above, not `videos/` or `content/exercises/`.
 
 ## Priority order
 
-In-place drills with no equipment first (easiest to loop, used most), then short travelling drills, then drills with a prop, then ball, then ball and hoop. Within each group, the order follows `drills.js`.
+In-place drills with no equipment first (easiest to loop, used most), then short travelling drills, then drills with a prop, then ball, then ball and hoop. Within each group, the order is the one drills were added in.
 
 | # | Drill | id | Group | Coach | Clip |
 |---|---|---|---|---|---|

@@ -1,0 +1,2708 @@
+{
+  "practice": "speed",
+  "drills": [
+    {
+      "id": "sp-gate",
+      "name": "Standing gate openers",
+      "cat": "warmup",
+      "goals": [
+        "speed",
+        "defense",
+        "mobility"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [],
+      "how": [
+        "Stand tall, hands out for balance.",
+        "Lift one knee to hip height, then swing it out to the side like opening a gate.",
+        "Set it down and switch legs."
+      ],
+      "levels": [
+        {
+          "label": "Slow, holding a wall",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        },
+        {
+          "label": "Walking forward",
+          "sets": 2,
+          "work": 30,
+          "rest": 15
+        },
+        {
+          "label": "Walking, opening then closing the gate",
+          "sets": 2,
+          "work": 40,
+          "rest": 15
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "none",
+        "body": [
+          "hips",
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/201/standing-gate-openers-frankensteins/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "knee",
+        "props": [
+          "ground",
+          "rotate"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-carioca",
+      "name": "Carioca",
+      "cat": "warmup",
+      "goals": [
+        "speed",
+        "defense"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Move sideways, hips low, chest facing the same way.",
+        "Cross the back foot in front, step, then cross it behind.",
+        "Let the hips turn while the shoulders stay quiet."
+      ],
+      "levels": [
+        {
+          "label": "Walk through it",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Smooth jog",
+          "sets": 2,
+          "work": 20,
+          "rest": 20
+        },
+        {
+          "label": "Quick feet, big knee over",
+          "sets": 3,
+          "work": 15,
+          "rest": 25
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "low",
+        "impact": "low",
+        "body": [
+          "hips",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "cross",
+        "props": [
+          "ground",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-skips",
+      "name": "Skips, forward and sideways",
+      "cat": "warmup",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Skip with a tall chest and relaxed shoulders.",
+        "Push the floor away on every skip.",
+        "Go forward, back, then sideways."
+      ],
+      "levels": [
+        {
+          "label": "Easy forward and back",
+          "sets": 2,
+          "work": 20,
+          "rest": 15
+        },
+        {
+          "label": "Add sideways",
+          "sets": 2,
+          "work": 25,
+          "rest": 15
+        },
+        {
+          "label": "Skip for height",
+          "sets": 2,
+          "work": 20,
+          "rest": 25
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "low",
+        "body": [
+          "calves",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 1,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "shred",
+        "title": "University of Calgary: SHRed Injuries Basketball: neuromuscular training warm-up",
+        "url": "https://live-ucalgary.ucalgary.ca/sites/default/files/teams/576/23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "knee",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-stride",
+      "name": "Three-quarter strides",
+      "cat": "warmup",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Run the length of the court at about 75% speed.",
+        "Tall chest, relaxed hands, feet landing under you.",
+        "Walk back. That is your rest."
+      ],
+      "levels": [
+        {
+          "label": "2 smooth runs",
+          "sets": 2,
+          "work": 10,
+          "rest": 40
+        },
+        {
+          "label": "3 runs, a little faster",
+          "sets": 3,
+          "work": 10,
+          "rest": 40
+        },
+        {
+          "label": "4 runs, build to 80%",
+          "sets": 4,
+          "work": 10,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "hamstrings",
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "hamstring",
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "fifa",
+        "title": "FIFA, hosted by Washington University Orthopedics: FIFA 11+ injury prevention booklet",
+        "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "steps2"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-highknee",
+      "name": "High-knee run",
+      "cat": "sprint",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [],
+      "how": [
+        "Run on the spot or slowly forward.",
+        "Knees to hip height, toes pulled up.",
+        "Punch the foot down under your hip."
+      ],
+      "levels": [
+        {
+          "label": "Marching, perfect posture",
+          "sets": 3,
+          "work": 15,
+          "rest": 25
+        },
+        {
+          "label": "Running on the spot",
+          "sets": 3,
+          "work": 15,
+          "rest": 30
+        },
+        {
+          "label": "Moving forward, fastest feet",
+          "sets": 4,
+          "work": 12,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "hips",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "hk",
+        "title": "NSCA: High Knee Drills (Developing Speed)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/high-knee-drills/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "knee",
+        "props": [
+          "ground",
+          "hopTicks"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-fly",
+      "name": "Flying 10s",
+      "cat": "sprint",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Mark a 10 m zone in the middle of the court.",
+        "Build up speed before the first mark.",
+        "Hit the zone at top speed, stay tall, then slow down gently."
+      ],
+      "levels": [
+        {
+          "label": "Build to 85%",
+          "sets": 3,
+          "work": 10,
+          "rest": 75
+        },
+        {
+          "label": "Full speed in the zone",
+          "sets": 4,
+          "work": 10,
+          "rest": 90
+        },
+        {
+          "label": "Full speed, chase your best time",
+          "sets": 5,
+          "work": 10,
+          "rest": 100
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "hamstrings",
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 6,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "hamstring",
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "speedbook",
+        "title": "NSCA: Developing Speed (ed. I. Jeffreys)",
+        "match": "book"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "speed",
+          "cones"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-34court",
+      "name": "Three-quarter court sprint",
+      "cat": "sprint",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Start with one foot on the baseline.",
+        "Sprint through the far free-throw line.",
+        "Run past the line, never slow down before it."
+      ],
+      "levels": [
+        {
+          "label": "2 sprints at 90%",
+          "sets": 2,
+          "work": 10,
+          "rest": 80
+        },
+        {
+          "label": "3 full sprints",
+          "sets": 3,
+          "work": 10,
+          "rest": 90
+        },
+        {
+          "label": "4 full sprints, timed",
+          "sets": 4,
+          "work": 10,
+          "rest": 100
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "hamstrings",
+          "quads",
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "hamstring",
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "te34",
+        "title": "Topend Sports: Three-quarter court sprint test",
+        "url": "https://www.topendsports.com/testing/tests/sprint-basketball-court.htm",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "hoopR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-bound",
+      "name": "Running bounds",
+      "cat": "sprint",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Push off one foot and travel as far as you can.",
+        "Drive the opposite knee up and hang for a moment.",
+        "Land under your body and push again, 6 to 8 bounds."
+      ],
+      "levels": [
+        {
+          "label": "Short bounds, easy rhythm",
+          "sets": 2,
+          "work": 12,
+          "rest": 50
+        },
+        {
+          "label": "Longer bounds",
+          "sets": 3,
+          "work": 12,
+          "rest": 60
+        },
+        {
+          "label": "Max distance, then run out",
+          "sets": 3,
+          "work": 12,
+          "rest": 75
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "high",
+        "body": [
+          "calves",
+          "quads",
+          "hamstrings"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season"
+        ],
+        "careIf": [
+          "ankle",
+          "knee",
+          "hamstring"
+        ]
+      },
+      "source": {
+        "ref": "fifa",
+        "title": "FIFA, hosted by Washington University Orthopedics: FIFA 11+ injury prevention booklet",
+        "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "splitair",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-baseline",
+      "name": "Baseline to half court",
+      "cat": "sprint",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Sprint from the baseline to half court.",
+        "Touch the line, turn and jog back.",
+        "Go again when the timer beeps."
+      ],
+      "levels": [
+        {
+          "label": "80% speed",
+          "sets": 3,
+          "work": 12,
+          "rest": 40
+        },
+        {
+          "label": "Full speed",
+          "sets": 4,
+          "work": 12,
+          "rest": 45
+        },
+        {
+          "label": "Full speed, start from different positions",
+          "sets": 5,
+          "work": 12,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "hamstrings",
+          "quads"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "hamstring",
+          "knee"
+        ]
+      },
+      "source": {
+        "title": "Our own drill, built from common coaching practice",
+        "match": "own"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "line"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-gears",
+      "name": "Reactive gears",
+      "cat": "react",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "court",
+        "partner"
+      ],
+      "how": [
+        "Jog between two marks 20 m apart.",
+        "Your partner calls a gear: jog, three-quarter or full.",
+        "Change speed on the call without breaking form."
+      ],
+      "levels": [
+        {
+          "label": "Two gears",
+          "sets": 3,
+          "work": 25,
+          "rest": 40
+        },
+        {
+          "label": "Three gears",
+          "sets": 3,
+          "work": 30,
+          "rest": 45
+        },
+        {
+          "label": "Three gears, calls come faster",
+          "sets": 4,
+          "work": 30,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "fullbody"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ns5",
+        "title": "NSCA: 5 Reaction Drills to Build Quickness (Developing Agility and Quickness)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/5-reaction-drills-to-build-quickness/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "waves"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-switch",
+      "name": "Sprint and backpedal switch",
+      "cat": "react",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "space",
+        "partner"
+      ],
+      "how": [
+        "Sprint forward between two marks 10 m apart.",
+        "On \"switch\", sink your hips and backpedal.",
+        "Next call, plant and sprint forward again."
+      ],
+      "levels": [
+        {
+          "label": "Slow calls",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Normal calls",
+          "sets": 4,
+          "work": 15,
+          "rest": 45
+        },
+        {
+          "label": "Fast calls",
+          "sets": 4,
+          "work": 20,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "calves"
+        ],
+        "with": "partner",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ns5",
+        "title": "NSCA: 5 Reaction Drills to Build Quickness (Developing Agility and Quickness)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/5-reaction-drills-to-build-quickness/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "backpedal",
+        "props": [
+          "ground",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-wave",
+      "name": "Wave drill",
+      "cat": "react",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "space",
+        "partner"
+      ],
+      "how": [
+        "Chop your feet and watch your partner's arms.",
+        "Arms up: run at them. Arms down: backpedal.",
+        "Arms out: stop, chop your feet and wait."
+      ],
+      "levels": [
+        {
+          "label": "Two signals",
+          "sets": 3,
+          "work": 15,
+          "rest": 35
+        },
+        {
+          "label": "Three signals",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Three signals, faster",
+          "sets": 4,
+          "work": 20,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "calves",
+          "quads"
+        ],
+        "with": "partner",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ns5",
+        "title": "NSCA: 5 Reaction Drills to Build Quickness (Developing Agility and Quickness)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/5-reaction-drills-to-build-quickness/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "person"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-shuffleball",
+      "name": "Shuffle reaction ball",
+      "cat": "react",
+      "goals": [
+        "speed",
+        "defense"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "ball",
+        "cones",
+        "partner"
+      ],
+      "how": [
+        "Stand between two cones 5 m apart.",
+        "Your partner rolls or tosses the ball at one of them.",
+        "Shuffle over, catch it, toss it back and return to the middle."
+      ],
+      "levels": [
+        {
+          "label": "Slow tosses",
+          "sets": 3,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Faster tosses",
+          "sets": 3,
+          "work": 25,
+          "rest": 40
+        },
+        {
+          "label": "Partner fakes first",
+          "sets": 4,
+          "work": 25,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "quads",
+          "hips"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ns5",
+        "title": "NSCA: 5 Reaction Drills to Build Quickness (Developing Agility and Quickness)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/5-reaction-drills-to-build-quickness/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "cones"
+        ],
+        "gear": [
+          "ballin"
+        ]
+      }
+    },
+    {
+      "id": "sp-balldrop",
+      "name": "Ball drops",
+      "cat": "react",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "ball",
+        "partner"
+      ],
+      "how": [
+        "Get in your stance 5 m from your partner.",
+        "They drop the ball without warning.",
+        "Sprint and catch it before the second bounce."
+      ],
+      "levels": [
+        {
+          "label": "From 4 m",
+          "sets": 3,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "From 5 m",
+          "sets": 4,
+          "work": 15,
+          "rest": 45
+        },
+        {
+          "label": "From 6 m or more",
+          "sets": 5,
+          "work": 15,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "calves"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ns5",
+        "title": "NSCA: 5 Reaction Drills to Build Quickness (Developing Agility and Quickness)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/5-reaction-drills-to-build-quickness/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "ready",
+        "props": [
+          "ground",
+          "arrowDown"
+        ],
+        "gear": [
+          "balldrop"
+        ]
+      }
+    },
+    {
+      "id": "sp-sidedrop",
+      "name": "Side ball drop",
+      "cat": "react",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "ball",
+        "partner",
+        "space"
+      ],
+      "how": [
+        "Your partner stands 5 m to your side holding the ball at shoulder height.",
+        "Watch it by turning only your head.",
+        "On the drop, open your hips and get there before the second bounce."
+      ],
+      "levels": [
+        {
+          "label": "From 4 m",
+          "sets": 3,
+          "work": 12,
+          "rest": 40
+        },
+        {
+          "label": "From 5 m, both sides",
+          "sets": 4,
+          "work": 12,
+          "rest": 45
+        },
+        {
+          "label": "Add a dribble when you get it",
+          "sets": 5,
+          "work": 12,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "hips",
+          "quads"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "soccer",
+        "title": "NSCA: Soccer-Specific Speed Drills (Developing Speed)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/soccer-specific-speed-drills/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "cross",
+        "props": [
+          "ground",
+          "arrowDown"
+        ],
+        "gear": [
+          "balldrop"
+        ]
+      }
+    },
+    {
+      "id": "sp-runcut",
+      "name": "Run and cut",
+      "cat": "cut",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "cones"
+      ],
+      "how": [
+        "Run at a cone 5 m away.",
+        "Plant the outside foot wide, toes straight ahead, hips low.",
+        "Push off and accelerate away at 45°."
+      ],
+      "levels": [
+        {
+          "label": "Half speed, stick the plant",
+          "sets": 3,
+          "work": 15,
+          "rest": 35
+        },
+        {
+          "label": "Three-quarter speed, both sides",
+          "sets": 4,
+          "work": 15,
+          "rest": 40
+        },
+        {
+          "label": "Full speed",
+          "sets": 5,
+          "work": 15,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "knees",
+          "quads",
+          "groin"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "runcut",
+        "title": "NSCA: Run and Cut",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/run-and-cut/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "cut",
+        "props": [
+          "ground",
+          "cone"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-daylight",
+      "name": "Run to daylight",
+      "cat": "cut",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "cones",
+        "partner"
+      ],
+      "how": [
+        "Run at a cone 7 m away with your partner standing behind it.",
+        "They step to one side late.",
+        "Cut the other way and explode into the open space."
+      ],
+      "levels": [
+        {
+          "label": "Partner steps early",
+          "sets": 3,
+          "work": 12,
+          "rest": 40
+        },
+        {
+          "label": "Partner steps late",
+          "sets": 4,
+          "work": 12,
+          "rest": 45
+        },
+        {
+          "label": "Partner fakes first",
+          "sets": 5,
+          "work": 12,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "knees",
+          "quads",
+          "groin"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "daylight",
+        "title": "NSCA: Run to Daylight",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/run-to-daylight/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "cut",
+        "props": [
+          "ground",
+          "person"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-getpast",
+      "name": "Get past",
+      "cat": "cut",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "cones",
+        "partner",
+        "space"
+      ],
+      "how": [
+        "Mark a zone about 15 m by 15 m.",
+        "Attack your partner and try to reach the far side untouched.",
+        "Change direction hard, then accelerate. Swap roles."
+      ],
+      "levels": [
+        {
+          "label": "Walk the moves",
+          "sets": 3,
+          "work": 12,
+          "rest": 40
+        },
+        {
+          "label": "Three-quarter speed",
+          "sets": 4,
+          "work": 12,
+          "rest": 45
+        },
+        {
+          "label": "Full speed, keep score",
+          "sets": 5,
+          "work": 12,
+          "rest": 50
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "knees",
+          "quads",
+          "hips"
+        ],
+        "with": "partner",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "getpast",
+        "title": "NSCA: Get Past",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/get-past/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "cut",
+        "props": [
+          "ground",
+          "arrowR",
+          "person"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-plantcut",
+      "name": "Plant and cut run",
+      "cat": "cut",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "court"
+      ],
+      "how": [
+        "Jog 4 or 5 steps.",
+        "Plant on the outside leg, knee over the toes, and cut the other way.",
+        "Speed up for 5 steps, then slow down and repeat."
+      ],
+      "levels": [
+        {
+          "label": "Easy pace",
+          "sets": 2,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Sharper cuts",
+          "sets": 3,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Near full speed",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "knees",
+          "groin",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "groin"
+        ]
+      },
+      "source": {
+        "ref": "fifa",
+        "title": "FIFA, hosted by Washington University Orthopedics: FIFA 11+ injury prevention booklet",
+        "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "cut",
+        "props": [
+          "ground",
+          "zig"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-stick",
+      "name": "Sprint and stick",
+      "cat": "brake",
+      "goals": [
+        "speed",
+        "prevention"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Sprint 5 m.",
+        "Drop your hips and stop in 2 or 3 short steps.",
+        "Freeze in your stance for 2 seconds, knees over toes."
+      ],
+      "levels": [
+        {
+          "label": "From a jog",
+          "sets": 3,
+          "work": 12,
+          "rest": 30
+        },
+        {
+          "label": "From three-quarter speed",
+          "sets": 4,
+          "work": 12,
+          "rest": 35
+        },
+        {
+          "label": "From full speed",
+          "sets": 5,
+          "work": 12,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "knees",
+          "quads",
+          "glutes"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "soccer",
+        "title": "NSCA: Soccer-Specific Speed Drills (Developing Speed)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/soccer-specific-speed-drills/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "crouch",
+        "props": [
+          "ground",
+          "speed",
+          "pause"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-stopshot",
+      "name": "Sprint, brake, jump shot",
+      "cat": "brake",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "ball",
+        "hoop"
+      ],
+      "how": [
+        "Toss the ball out to yourself and sprint after it.",
+        "Shorten your steps, sink your hips, land balanced.",
+        "Rise straight up into your shot. Get the rebound and repeat."
+      ],
+      "levels": [
+        {
+          "label": "Form shot after the stop",
+          "sets": 3,
+          "work": 30,
+          "rest": 30
+        },
+        {
+          "label": "Elbow jumper",
+          "sets": 3,
+          "work": 35,
+          "rest": 35
+        },
+        {
+          "label": "Game speed, both elbows",
+          "sets": 4,
+          "work": 35,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "knees"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "soccer",
+        "title": "NSCA: Soccer-Specific Speed Drills (Developing Speed)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/soccer-specific-speed-drills/",
+        "match": "variation"
+      },
+      "icon": {
+        "pose": "shoot",
+        "props": [
+          "ground",
+          "hoopR",
+          "speed"
+        ],
+        "gear": [
+          "ballup"
+        ]
+      }
+    },
+    {
+      "id": "sp-quickfb",
+      "name": "Quick forward and back",
+      "cat": "brake",
+      "goals": [
+        "speed",
+        "defense"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "space"
+      ],
+      "how": [
+        "Run hard for 10 m, then stop with bent knees and hips.",
+        "Backpedal 5 m on the balls of your feet.",
+        "Sprint forward again."
+      ],
+      "levels": [
+        {
+          "label": "Easy speed",
+          "sets": 2,
+          "work": 20,
+          "rest": 30
+        },
+        {
+          "label": "Fast",
+          "sets": 3,
+          "work": 20,
+          "rest": 35
+        },
+        {
+          "label": "Fast, stop in fewer steps",
+          "sets": 4,
+          "work": 20,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "fifa",
+        "title": "FIFA, hosted by Washington University Orthopedics: FIFA 11+ injury prevention booklet",
+        "url": "https://www.ortho.wustl.edu/mm/files/FIFA11plus_InjuryPreventionBooklet_LowRes.pdf",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "backpedal",
+        "props": [
+          "ground",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-5105",
+      "name": "5-10-5 shuttle",
+      "cat": "shuttle",
+      "goals": [
+        "speed",
+        "defense"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "cones"
+      ],
+      "how": [
+        "Three cones in a line, 5 m apart. Start at the middle one.",
+        "Sprint 5 m, touch, turn and sprint 10 m, touch.",
+        "Finish through the middle. Turn low, push off the outside foot."
+      ],
+      "levels": [
+        {
+          "label": "Three-quarter speed",
+          "sets": 3,
+          "work": 10,
+          "rest": 45
+        },
+        {
+          "label": "Full speed",
+          "sets": 4,
+          "work": 10,
+          "rest": 60
+        },
+        {
+          "label": "Full speed, start each way",
+          "sets": 5,
+          "work": 10,
+          "rest": 60
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "groin",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "groin",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "cod",
+        "title": "NSCA: Assessing Agility Using the T Test, 5-10-5 Shuttle, and Illinois Test",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/assessing-agility-using-the-t-test-5-10-5-shuttle-and-illinois-test/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "cones",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-tdrill",
+      "name": "T drill",
+      "cat": "shuttle",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "cones",
+        "space"
+      ],
+      "how": [
+        "Set four cones in a T, 10 m up and 5 m to each side.",
+        "Sprint up, shuffle left, shuffle all the way right, shuffle back.",
+        "Backpedal to the start. Never cross your feet."
+      ],
+      "levels": [
+        {
+          "label": "Half speed, learn the path",
+          "sets": 2,
+          "work": 15,
+          "rest": 50
+        },
+        {
+          "label": "Fast",
+          "sets": 3,
+          "work": 15,
+          "rest": 60
+        },
+        {
+          "label": "Full speed, timed",
+          "sets": 4,
+          "work": 14,
+          "rest": 70
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "hips",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/171/t-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ground",
+          "tee"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-illinois",
+      "name": "Illinois run",
+      "cat": "shuttle",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "cones",
+        "space"
+      ],
+      "how": [
+        "Sprint 10 m, turn and come back to the middle.",
+        "Weave through four cones, up and back.",
+        "Sprint up and home again."
+      ],
+      "levels": [
+        {
+          "label": "Learn the path",
+          "sets": 2,
+          "work": 25,
+          "rest": 60
+        },
+        {
+          "label": "Fast",
+          "sets": 3,
+          "work": 22,
+          "rest": 75
+        },
+        {
+          "label": "Full speed, timed",
+          "sets": 3,
+          "work": 20,
+          "rest": 90
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "high",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "ankles",
+          "fullbody"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 4,
+        "minAge": 12,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "cod",
+        "title": "NSCA: Assessing Agility Using the T Test, 5-10-5 Shuttle, and Illinois Test",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/assessing-agility-using-the-t-test-5-10-5-shuttle-and-illinois-test/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ground",
+          "cones",
+          "zig"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-fivecone",
+      "name": "Five-cone square",
+      "cat": "shuttle",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "cones"
+      ],
+      "how": [
+        "Four cones in a 5 m square, one in the middle.",
+        "Sprint, shuffle, backpedal, shuffle around the square.",
+        "Then go through the middle cone each time. Change direction every set."
+      ],
+      "levels": [
+        {
+          "label": "Around the outside",
+          "sets": 3,
+          "work": 20,
+          "rest": 40
+        },
+        {
+          "label": "Through the middle",
+          "sets": 3,
+          "work": 25,
+          "rest": 45
+        },
+        {
+          "label": "Change moves at every cone",
+          "sets": 4,
+          "work": 25,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "quads",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "knee",
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ns12",
+        "title": "NSCA: Twelve-Station Agility Circuit (basketball)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/twelve-station-agility-circuit/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "stance",
+        "props": [
+          "ground",
+          "square"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-xpaint",
+      "name": "X in the paint",
+      "cat": "shuttle",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "ball"
+      ],
+      "how": [
+        "Start on the elbow with a ball.",
+        "Dribble the diagonal to the far block, then backpedal dribble to the other elbow.",
+        "Dribble the second diagonal. Eyes up."
+      ],
+      "levels": [
+        {
+          "label": "Walk the pattern",
+          "sets": 2,
+          "work": 25,
+          "rest": 30
+        },
+        {
+          "label": "Fast",
+          "sets": 3,
+          "work": 30,
+          "rest": 35
+        },
+        {
+          "label": "Full speed, switch hands",
+          "sets": 4,
+          "work": 30,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "fullbody",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "ns12",
+        "title": "NSCA: Twelve-Station Agility Circuit (basketball)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/twelve-station-agility-circuit/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "dribble",
+        "props": [
+          "ground",
+          "ex"
+        ],
+        "gear": [
+          "ballfloor"
+        ]
+      }
+    },
+    {
+      "id": "sp-scissors",
+      "name": "Line scissors",
+      "cat": "feet",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [],
+      "how": [
+        "One foot on each side of a line.",
+        "Swap feet fast, like scissors.",
+        "Stay light on the balls of your feet."
+      ],
+      "levels": [
+        {
+          "label": "On the spot",
+          "sets": 3,
+          "work": 12,
+          "rest": 20
+        },
+        {
+          "label": "Travel along the line",
+          "sets": 3,
+          "work": 15,
+          "rest": 25
+        },
+        {
+          "label": "Travel both ways, fastest feet",
+          "sets": 4,
+          "work": 15,
+          "rest": 30
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "low",
+        "body": [
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ns7",
+        "title": "NSCA: 7 Line Drills to Improve Agility (Developing Agility and Quickness)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/7-line-drills-to-improve-agility/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "hop",
+        "props": [
+          "ground",
+          "line",
+          "feetTicks"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-linetravel",
+      "name": "Travelling line hops",
+      "cat": "feet",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [],
+      "how": [
+        "Feet together next to a line.",
+        "Hop side to side over it while moving forward.",
+        "Come back the same way, moving backward."
+      ],
+      "levels": [
+        {
+          "label": "Slow and even",
+          "sets": 3,
+          "work": 12,
+          "rest": 25
+        },
+        {
+          "label": "Quick",
+          "sets": 3,
+          "work": 15,
+          "rest": 30
+        },
+        {
+          "label": "One foot, switch each set",
+          "sets": 4,
+          "work": 12,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ns7",
+        "title": "NSCA: 7 Line Drills to Improve Agility (Developing Agility and Quickness)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/7-line-drills-to-improve-agility/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "hop",
+        "props": [
+          "ground",
+          "line",
+          "arrowR"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-180",
+      "name": "Half-turn line hops",
+      "cat": "feet",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [],
+      "how": [
+        "Stand sideways on a line.",
+        "Hop along it, turning halfway round in the air each time.",
+        "Land with both feet on the line."
+      ],
+      "levels": [
+        {
+          "label": "Quarter turns",
+          "sets": 3,
+          "work": 12,
+          "rest": 30
+        },
+        {
+          "label": "Half turns",
+          "sets": 3,
+          "work": 12,
+          "rest": 35
+        },
+        {
+          "label": "Half turns, no pause",
+          "sets": 4,
+          "work": 12,
+          "rest": 40
+        }
+      ],
+      "tags": {
+        "difficulty": 4,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "calves",
+          "ankles",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ns7",
+        "title": "NSCA: 7 Line Drills to Improve Agility (Developing Agility and Quickness)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/7-line-drills-to-improve-agility/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "hop",
+        "props": [
+          "ground",
+          "rotate",
+          "line"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-ladder",
+      "name": "Ladder run",
+      "cat": "feet",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "ladder"
+      ],
+      "how": [
+        "Run through the ladder, one foot in each box.",
+        "Stay on the balls of your feet, arms working.",
+        "Then two feet in each box."
+      ],
+      "levels": [
+        {
+          "label": "One foot per box",
+          "sets": 3,
+          "work": 15,
+          "rest": 20
+        },
+        {
+          "label": "Two feet per box",
+          "sets": 4,
+          "work": 15,
+          "rest": 20
+        },
+        {
+          "label": "Two feet, then sprint 5 m",
+          "sets": 4,
+          "work": 15,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 1,
+        "effort": "low",
+        "impact": "low",
+        "body": [
+          "calves",
+          "ankles"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": []
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/175/forward-linear-ladder-drill/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "sprint",
+        "props": [
+          "ladder"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-ladside",
+      "name": "Ladder side shuffle",
+      "cat": "feet",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "ladder"
+      ],
+      "how": [
+        "Face the side of the ladder in a low stance.",
+        "Step both feet in and both feet out, moving sideways.",
+        "Stay low. Go back the other way."
+      ],
+      "levels": [
+        {
+          "label": "Slow and clean",
+          "sets": 3,
+          "work": 15,
+          "rest": 20
+        },
+        {
+          "label": "Quick",
+          "sets": 4,
+          "work": 15,
+          "rest": 20
+        },
+        {
+          "label": "Quick, eyes up",
+          "sets": 4,
+          "work": 20,
+          "rest": 25
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "calves",
+          "hips"
+        ],
+        "with": "solo",
+        "place": [
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ace",
+        "title": "American Council on Exercise: ACE Exercise Library",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/170/agility-ladder-lateral-shuffle/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "slide",
+        "props": [
+          "ladder"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-hexagon",
+      "name": "Hexagon hops",
+      "cat": "feet",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [],
+      "how": [
+        "Picture a hexagon around you, about 60 cm per side.",
+        "Hop over each side and back to the middle.",
+        "Face the same way the whole time."
+      ],
+      "levels": [
+        {
+          "label": "One lap, soft landings",
+          "sets": 3,
+          "work": 15,
+          "rest": 30
+        },
+        {
+          "label": "Two laps",
+          "sets": 3,
+          "work": 15,
+          "rest": 35
+        },
+        {
+          "label": "Two laps, timed",
+          "sets": 4,
+          "work": 12,
+          "rest": 45
+        }
+      ],
+      "tags": {
+        "difficulty": 3,
+        "effort": "medium",
+        "impact": "medium",
+        "body": [
+          "calves",
+          "ankles",
+          "knees"
+        ],
+        "with": "solo",
+        "place": [
+          "home",
+          "outside",
+          "court",
+          "gym"
+        ],
+        "minutes": 2,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle",
+          "knee"
+        ]
+      },
+      "source": {
+        "ref": "hexagon",
+        "title": "Topend Sports: Hexagon Agility Test",
+        "url": "https://www.topendsports.com/testing/tests/hexagon.htm",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "hop",
+        "props": [
+          "ground",
+          "hex"
+        ],
+        "gear": []
+      }
+    },
+    {
+      "id": "sp-hurdleside",
+      "name": "Side run over cones",
+      "cat": "feet",
+      "goals": [
+        "speed"
+      ],
+      "trains": [
+        "speed"
+      ],
+      "equip": [
+        "cones"
+      ],
+      "how": [
+        "Lay 6 low cones or small hurdles in a line.",
+        "Run sideways over them, knees high, both feet between each.",
+        "Stop, then come back the other way."
+      ],
+      "levels": [
+        {
+          "label": "Step over",
+          "sets": 3,
+          "work": 15,
+          "rest": 25
+        },
+        {
+          "label": "Quick",
+          "sets": 4,
+          "work": 15,
+          "rest": 30
+        },
+        {
+          "label": "With a dribble",
+          "sets": 4,
+          "work": 20,
+          "rest": 35
+        }
+      ],
+      "tags": {
+        "difficulty": 2,
+        "effort": "medium",
+        "impact": "low",
+        "body": [
+          "hips",
+          "calves"
+        ],
+        "with": "solo",
+        "place": [
+          "court",
+          "gym"
+        ],
+        "minutes": 3,
+        "minAge": 10,
+        "season": [
+          "off-season",
+          "pre-season",
+          "in-season",
+          "playoffs"
+        ],
+        "careIf": [
+          "ankle"
+        ]
+      },
+      "source": {
+        "ref": "ns12",
+        "title": "NSCA: Twelve-Station Agility Circuit (basketball)",
+        "url": "https://www.nsca.com/education/articles/kinetic-select/twelve-station-agility-circuit/",
+        "match": "same"
+      },
+      "icon": {
+        "pose": "knee",
+        "props": [
+          "ground",
+          "cones",
+          "arrowLR"
+        ],
+        "gear": []
+      }
+    }
+  ]
+}

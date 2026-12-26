@@ -1,0 +1,107 @@
+{
+  "id": "mobility",
+  "name": "Mobility and recovery",
+  "tab": "Mobility",
+  "desc": "Move freely, feel fresh tomorrow",
+  "icon": "flow",
+  "coach": "lena-ortiz",
+  "goal": "Free ankles, hips and back, and a body that is ready for the next day.",
+  "cats": {
+    "ankle": "Ankles and feet",
+    "hip": "Hips",
+    "spine": "Back",
+    "hamstring": "Hamstrings",
+    "shoulder": "Shoulders",
+    "roll": "Foam roller",
+    "reset": "Reset",
+    "warmup": "Warm-up"
+  },
+  "dose": {
+    "perWeek": "Most days, 10 to 15 minutes",
+    "minutes": 12,
+    "hardOn": "nothing",
+    "notes": "Good after practice, at night and on rest days. Long holds belong after training, not right before a game."
+  },
+  "safety": "A gentle pull is fine. Pain is not.",
+  "session": {
+    "minutes": 12,
+    "finish": [
+      "reset"
+    ]
+  },
+  "tiers": [
+    "Very stiff",
+    "Stiff",
+    "Normal",
+    "Free"
+  ],
+  "measure": {
+    "kind": "entry",
+    "name": "Knee to wall",
+    "unit": "cm",
+    "better": "higher",
+    "dp": 1,
+    "min": 0,
+    "max": 25,
+    "attempts": 3,
+    "retest": "Every 4 weeks",
+    "title": "Mobility and recovery",
+    "kick": "Knee to wall",
+    "blurb": "Move freely today and feel fresh tomorrow.",
+    "best": "Your best reach",
+    "none": "No test yet",
+    "what": "ankle",
+    "ask": "Toe to wall in centimetres, stiffer ankle",
+    "placeholder": "e.g. 9.5",
+    "method": "manual",
+    "steps": [
+      [
+        "Face a wall",
+        "Put a ruler or tape on the floor, starting at the wall."
+      ],
+      [
+        "Touch your knee to the wall",
+        "One foot forward, heel flat. Slide the foot back until your knee only just touches."
+      ],
+      [
+        "Measure toe to wall",
+        "Heel must stay down. Do both ankles."
+      ],
+      [
+        "Write down the stiffer side",
+        "A difference of more than about 2 cm between sides is worth telling an athletic trainer."
+      ]
+    ],
+    "bench": [
+      [
+        "Top of normal, youth players",
+        13.1
+      ],
+      [
+        "Bottom of normal, youth players",
+        8.4
+      ],
+      [
+        "Very stiff, below",
+        6.1
+      ]
+    ],
+    "bars": [
+      2,
+      6.1,
+      8.4,
+      10.8
+    ],
+    "benchNote": "From 693 basketball players aged 10 to 17. Normal is the same at every playing level. More is not always better: aim for normal, with both sides even. Free starts at the middle of the normal range.",
+    "evidence": "published",
+    "sources": [
+      "ankle"
+    ],
+    "retestDays": 28
+  },
+  "alsoTrack": [
+    "Left ankle against right ankle",
+    "Deep squat hold with heels down",
+    "Sleep: 8 to 10 hours a night at high school age"
+  ]
+}

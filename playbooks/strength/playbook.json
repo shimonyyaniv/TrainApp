@@ -1,0 +1,115 @@
+{
+  "id": "strength",
+  "name": "Strength",
+  "tab": "Strength",
+  "desc": "Get strong, hold your ground",
+  "icon": "weight",
+  "coach": "maya-cole",
+  "goal": "Build a strong base: squat, hinge, push, pull, carry and a solid core.",
+  "cats": {
+    "warmup": "Warm-up",
+    "squat": "Squat",
+    "hinge": "Hinge",
+    "single": "Single leg",
+    "push": "Push",
+    "pull": "Pull",
+    "core": "Core",
+    "carry": "Carry"
+  },
+  "dose": {
+    "perWeek": "2 times, 3 at most, never on back-to-back days",
+    "minutes": 25,
+    "hardOn": "legs",
+    "notes": "Always leave 2 or 3 good reps in the tank. Add at most 10% weight per week. No max lifts."
+  },
+  "safety": "Form first. No max lifts. Barbell drills need a coach next to you.",
+  "tiers": [
+    "Starting out",
+    "Building",
+    "Solid",
+    "Strong",
+    "Very strong",
+    "Elite"
+  ],
+  "measure": {
+    "kind": "entry",
+    "name": "Pull-ups in a row",
+    "unit": "reps",
+    "better": "higher",
+    "dp": 0,
+    "min": 0,
+    "max": 60,
+    "attempts": 1,
+    "retest": "Every 4 sessions",
+    "title": "Strength",
+    "kick": "Pull-ups in a row",
+    "blurb": "Get strong enough to hold your ground.",
+    "best": "Your best set",
+    "none": "No test yet",
+    "what": "pull-up",
+    "ask": "Full pull-ups in one set",
+    "placeholder": "e.g. 6",
+    "method": "manual",
+    "steps": [
+      [
+        "Warm up",
+        "Do one easy strength warm-up first."
+      ],
+      [
+        "Hang long",
+        "Palms facing away, arms straight, feet off the floor."
+      ],
+      [
+        "Chin over the bar",
+        "Count only full reps. No kicking or swinging."
+      ],
+      [
+        "Stop when form breaks",
+        "One set. Zero is a fine baseline: slow lowers will get you your first one."
+      ]
+    ],
+    "bench": [
+      [
+        "Presidential award, age 17",
+        13
+      ],
+      [
+        "Presidential award, age 15",
+        11
+      ],
+      [
+        "National standard, age 15",
+        6
+      ],
+      [
+        "National standard, age 13",
+        3
+      ]
+    ],
+    "bars": [
+      0,
+      3,
+      6,
+      11,
+      13,
+      20
+    ],
+    "benchNote": "From the US Presidential and National fitness award standards for boys. We found no published pull-up numbers by basketball level, so this uses strength levels instead. Elite (20) is our estimate.",
+    "evidence": "published, not basketball-specific",
+    "sources": [
+      "pres"
+    ]
+  },
+  "alsoTrack": [
+    "Push-ups in a row (award standard at 15: 42, national: 30)",
+    "Goblet squat: the weight you can move for 8 clean reps",
+    "Single-leg squats to a bench, left against right"
+  ],
+  "session": {
+    "minutes": 25,
+    "finish": [
+      "core",
+      "carry"
+    ]
+  }
+}

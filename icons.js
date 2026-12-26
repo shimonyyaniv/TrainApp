@@ -39,9 +39,77 @@ const POSES = {
   jab:      [17,9, 17,15, 17,26, 12,32, 11,41, 26,32, 31,41, 21,21, 24,25, 19,22, 23,26],
   cross:    [22,10, 22,16, 22,27, 18,33, 16,41, 27,32, 31,40, 16,20, 13,24, 28,20, 31,23],
   climber:  [35,20, 32,23, 19,26, 25,32, 21,39, 12,32, 6,39, 32,31, 32,39, 31,31, 31,39],
+  bridge2:  [5,36, 10,37, 22,29, 31,26, 34,41, 31,26, 36,41, 15,40, 20,40, 15,40, 20,40],
   bridge:   [7,36, 12,37, 23,29, 29,26, 33,41, 31,22, 37,15, 17,40, 22,40, 17,40, 22,40],
   wallsit:  [11,11, 11,17, 11,28, 23,28, 23,41, 23,28, 24,41, 15,23, 21,27, 16,22, 22,26],
   bulgar:   [20,8, 20,14, 20,26, 27,31, 27,41, 15,35, 7,30, 19,20, 19,26, 22,20, 22,26],
+  /* on the floor, in the gym, stretching */
+  plank:    [6,26, 11,28, 24,31, 32,35, 40,39, 32,35, 40,39, 11,38, 18,39, 11,38, 18,39],
+  plankleg: [6,26, 11,28, 24,31, 32,35, 40,39, 33,26, 41,22, 11,38, 18,39, 11,38, 18,39],
+  highplank:[6,21, 11,24, 24,29, 32,34, 40,39, 32,34, 40,39, 11,32, 11,40, 11,32, 11,40],
+  pushup:   [5,32, 11,33, 24,35, 32,37, 40,39, 32,37, 40,39, 17,29, 12,40, 17,29, 12,40],
+  pushleg:  [5,32, 11,33, 24,34, 32,37, 40,39, 33,28, 41,24, 17,29, 12,40, 17,29, 12,40],
+  sideplank:[7,19, 11,24, 23,31, 32,35, 40,39, 32,35, 40,39, 11,32, 11,40, 14,16, 17,8],
+  copen:    [6,21, 11,26, 23,29, 30,28, 38,27, 28,33, 34,34, 10,34, 16,40, 16,19, 20,13],
+  bear:     [6,26, 12,26, 28,23, 24,32, 31,39, 30,31, 37,39, 9,33, 6,40, 15,33, 17,40],
+  quad:     [6,28, 12,26, 28,26, 28,39, 37,39, 28,39, 37,39, 12,33, 12,40, 12,33, 12,40],
+  birddog:  [9,20, 13,25, 26,25, 26,39, 35,39, 34,23, 42,20, 13,32, 13,40, 8,28, 2,24],
+  superman: [9,31, 14,34, 25,37, 33,34, 41,30, 33,35, 41,33, 8,37, 2,32, 8,37, 2,34],
+  cobra:    [9,20, 12,26, 24,38, 32,39, 41,40, 32,39, 41,40, 10,33, 11,40, 10,33, 11,40],
+  child:    [10,36, 15,33, 30,32, 23,39, 35,40, 23,39, 35,40, 9,40, 2,40, 9,40, 2,40],
+  downdog:  [14,33, 14,26, 23,12, 29,26, 35,41, 29,26, 33,41, 10,33, 5,40, 10,33, 7,40],
+  toetouch: [30,28, 27,22, 18,13, 18,27, 16,41, 19,27, 18,41, 30,31, 31,39, 30,31, 33,39],
+  sweep:    [34,20, 29,18, 18,18, 26,30, 34,40, 17,29, 14,41, 33,26, 36,32, 33,26, 38,31],
+  deadbug:  [6,36, 11,37, 24,37, 26,27, 36,27, 33,35, 42,33, 12,29, 12,21, 7,31, 3,26],
+  supineleg:[5,37, 10,38, 23,38, 25,27, 27,16, 32,39, 41,39, 16,33, 24,28, 15,39, 21,40],
+  kneechest:[5,37, 10,38, 23,38, 20,28, 29,30, 32,39, 41,39, 13,31, 20,29, 13,32, 21,30],
+  crossleg: [5,37, 10,38, 23,38, 26,30, 33,26, 32,39, 41,39, 11,31, 11,24, 14,39, 19,40],
+  figure4:  [5,37, 10,38, 22,38, 25,27, 36,27, 31,30, 25,25, 14,33, 21,32, 14,33, 22,33],
+  breath:   [5,37, 10,38, 24,38, 30,28, 35,40, 31,29, 36,40, 15,33, 20,35, 15,33, 20,35],
+  angel:    [5,37, 10,38, 24,38, 30,28, 35,40, 31,29, 36,40, 13,31, 8,25, 14,31, 20,25],
+  legswall: [8,37, 13,38, 30,38, 33,26, 34,13, 34,26, 36,13, 18,39, 23,40, 18,39, 23,40],
+  clam:     [5,31, 10,33, 23,36, 29,25, 34,37, 32,38, 36,39, 13,39, 6,40, 16,31, 23,32],
+  sideleg:  [5,31, 10,33, 23,36, 32,29, 40,22, 32,38, 41,40, 13,39, 6,40, 16,31, 22,32],
+  sidelow:  [5,31, 10,33, 23,36, 29,26, 30,39, 32,35, 41,32, 13,39, 6,40, 16,31, 22,32],
+  nordic:   [32,13, 28,17, 20,29, 15,39, 5,40, 15,39, 5,40, 34,22, 36,29, 34,22, 38,28],
+  spanish:  [18,9, 17,15, 14,28, 26,29, 26,41, 26,29, 28,41, 23,20, 29,20, 23,20, 29,20],
+  squat:    [22,10, 20,16, 13,28, 26,29, 22,41, 26,29, 24,41, 25,21, 27,16, 25,21, 27,16],
+  squatf:   [22,10, 22,17, 22,28, 14,31, 15,41, 30,31, 29,41, 15,20, 14,14, 29,20, 30,14],
+  deepsquat:[22,17, 21,23, 15,35, 28,29, 24,41, 28,29, 26,41, 27,29, 29,23, 27,29, 29,23],
+  hinge:    [35,14, 30,18, 15,20, 19,30, 17,41, 19,30, 20,41, 30,25, 29,32, 30,25, 31,32],
+  row:      [35,14, 30,18, 15,20, 19,30, 17,41, 19,30, 20,41, 22,15, 25,24, 31,25, 31,33],
+  airplane: [33,13, 28,17, 18,22, 20,32, 19,41, 10,19, 2,16, 30,24, 30,31, 30,24, 32,31],
+  thrust:   [8,18, 12,23, 24,24, 33,24, 34,41, 33,24, 35,41, 17,28, 23,24, 17,28, 24,25],
+  benchp:   [7,28, 12,30, 24,31, 32,31, 33,41, 32,31, 35,41, 12,22, 12,14, 14,22, 15,14],
+  inclinep: [12,17, 14,23, 22,34, 31,33, 32,41, 31,33, 34,41, 18,17, 19,9, 19,18, 22,10],
+  kneelpress:[22,11, 22,17, 20,28, 29,30, 29,41, 17,40, 8,41, 27,12, 27,4, 17,22, 16,28],
+  hang:     [22,8, 22,14, 22,25, 20,32, 19,39, 24,32, 25,39, 15,10, 15,3, 29,10, 29,3],
+  stancerow:[18,8, 18,14, 17,26, 14,33, 11,41, 21,33, 24,41, 12,20, 21,19, 24,18, 30,17],
+  chop:     [18,8, 18,14, 19,27, 13,33, 11,41, 25,33, 28,41, 25,13, 31,8, 24,15, 32,9],
+  sidelunge:[14,11, 16,17, 17,29, 10,31, 12,41, 27,35, 38,41, 20,23, 24,26, 13,23, 18,26],
+  yreach:   [19,8, 19,14, 18,26, 21,33, 18,41, 28,32, 38,37, 13,18, 17,24, 25,18, 21,24],
+  /* stretches on the feet and seated */
+  calfwall: [31,12, 28,17, 19,26, 27,32, 26,41, 12,33, 6,41, 33,18, 38,15, 33,19, 38,17],
+  wallknee: [23,11, 22,17, 18,28, 35,31, 29,41, 16,40, 7,41, 30,18, 38,18, 30,20, 38,20],
+  quadhold: [20,7, 20,13, 20,25, 20,33, 20,41, 16,33, 11,27, 14,20, 11,27, 29,14, 37,13],
+  sidebend: [28,8, 25,13, 21,25, 22,33, 22,41, 18,33, 27,41, 31,11, 37,9, 24,20, 23,26],
+  triangle: [9,19, 14,21, 22,18, 16,30, 11,41, 28,30, 34,41, 12,29, 11,35, 17,13, 19,4],
+  wallarm:  [19,7, 19,13, 19,25, 17,33, 15,41, 21,33, 24,41, 28,13, 37,11, 15,19, 15,25],
+  lstretch: [21,21, 17,17, 10,19, 11,30, 10,41, 11,30, 12,41, 24,23, 32,29, 24,23, 33,29],
+  yarms:    [22,8, 22,14, 22,26, 20,33, 19,41, 24,33, 25,41, 15,8, 9,2, 29,8, 35,2],
+  overtri:  [22,11, 22,17, 22,28, 20,34, 19,41, 24,34, 25,41, 31,9, 25,3, 13,9, 24,3],
+  sitfold:  [21,18, 18,23, 11,36, 24,35, 37,38, 24,37, 37,40, 25,27, 33,31, 25,28, 34,32],
+  sitchair: [15,9, 15,15, 14,27, 26,28, 27,38, 25,28, 23,41, 20,21, 25,25, 20,22, 25,26],
+  sit90:    [20,13, 20,19, 20,34, 32,33, 25,40, 10,33, 8,40, 27,25, 32,28, 13,25, 11,31],
+  straddle: [30,24, 25,26, 21,37, 29,38, 40,40, 13,38, 3,40, 31,31, 37,35, 28,32, 34,37],
+  deeplunge:[31,20, 27,24, 16,29, 30,30, 30,41, 11,36, 3,40, 26,32, 24,40, 28,32, 34,39],
+  benchhang:[6,24, 11,27, 24,28, 18,18, 27,20, 33,32, 35,41, 13,20, 19,18, 13,21, 20,20],
+  rollcalf: [9,17, 11,23, 16,34, 27,35, 39,34, 27,35, 39,36, 6,31, 5,40, 7,31, 8,40],
+  rollback: [7,30, 13,31, 24,33, 31,27, 34,41, 31,27, 36,41, 11,24, 6,27, 12,25, 7,28],
+  /* moving */
+  backpedal:[18,9, 19,15, 23,26, 17,31, 19,39, 29,31, 34,40, 13,19, 11,14, 25,20, 23,26],
+  cut:      [13,12, 17,17, 22,27, 30,31, 36,41, 17,34, 10,39, 11,21, 7,17, 24,21, 28,18],
+  bike:     [27,8, 23,13, 14,22, 25,24, 21,33, 21,28, 17,38, 28,18, 34,18, 28,19, 34,19],
   boxstep:  [19,6, 19,12, 19,24, 25,23, 25,30, 18,32, 18,40, 15,17, 13,22, 24,17, 27,12],
 };
 
@@ -74,57 +142,38 @@ const P_ = {
   line: 'M33 35v7',
   zig: 'M4 6l6 4 6-4 6 4',
   spots: 'M5 38h.1M33 38h.1M40 38h.1',
+  hbar: 'M10 3h24',
+  cone: 'M35 41l2.5-7 2.5 7z',
+  tee: 'M22 2v7M16 2h12',
+  square: 'M31 3h9v9h-9z',
+  hex: 'M35 2l5 3v6l-5 3-5-3V5z',
+  ex: 'M31 4l9 9M40 4l-9 9',
+  wye: 'M36 12V7M36 7l-4-5M36 7l4-5',
+  clock: 'M38 2a4.4 4.4 0 1 0 .1 0M38 4.5v2.2l1.5 1',
+  heart: 'M38 11c-7-4-5-9-2.2-8.6 1.2.1 2.2 1.3 2.2 2.2 0-.9 1-2.1 2.2-2.2 2.8-.4 4.8 4.6-2.2 8.6z',
+  shield: 'M8 2l5 2v3c0 3-2 5-5 6-3-1-5-3-5-6V4z',
+  pauseL: 'M4 4v8M8 4v8',
+  arrowDownL: 'M8 4v14m-4-4 4 4 4-4',
+  arrowRL: 'M4 8h12m-4-4 4 4-4 4',
+  person: 'M39 20v11M39 31l-3 10M39 31l3 10M39 23l-5 3M39 15.5v.1',
+  holder: 'M3 26v9M3 29l5 9M3 21.5v.1',
+  ladder: 'M3 40.5h38M3 36.5h38M8 36.5v4M16 36.5v4M24 36.5v4M32 36.5v4M40 36.5v4',
+  rope: 'M15 21C2 34 8 43 22 43S42 34 29 21',
+  wheels: 'M12 33a5 5 0 1 0 .1 0M33 33a5 5 0 1 0 .1 0M12 38l5-10 12-1 4 11M34 19l-5 8',
+  towel: 'M33 31q8 3 4 10',
+  towelfloor: 'M20 42q4-3 7 0t7 0 7 0',
+  arch: 'M12 21q8-8 16 0',
+  bandR: 'M30 17q6-2 11 0M41 12v10',
+  bandknee: 'M24 28q9-2 17-2M41 20v12',
+  bandlegs: 'M12 36h20',
   bounce: 'M35 31l3-2M35 36l3 2',
 };
 const BOX = (x, y, w, h) => `<rect class="dm" x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5"/>`;
 const BALL = (x, y) => `<circle cx="${x}" cy="${y}" r="3.4" fill="currentColor" stroke="none"/>`;
 
-/* drill id → [pose, muted props, extra elements] */
+/* Game-day drills keep their art here: drill id → [pose, muted props, extra elements].
+   Every other drill carries its own in playbooks/<practice>/drills.json: icon { pose, props, gear }. */
 const DRILL_ART = {
-  pogo:        ['hop', 'ground hopTicks'],
-  askip:       ['knee', 'ground speed'],
-  opener:      ['twist', 'ground rotate'],
-  slidewarm:   ['slide', 'ground arrowLR'],
-  wall:        ['lean', 'ground wallR'],
-  fall:        ['fall', 'ground speed'],
-  fourstep:    ['sprint', 'ground steps4'],
-  incline:     ['sprint', 'hill'],
-  kneelstart:  ['kneel', 'ground arrowR'],
-  climber:     ['climber', 'ground'],
-  bandstart:   ['sprint', 'ground band'],
-  broad:       ['broad', 'ground trail'],
-  skater:      ['skater', 'ground arrowLR'],
-  splitjump:   ['splitair', 'ground arrowUp'],
-  boxexplode:  ['boxstep', 'ground arrowUp', BOX(20, 30, 14, 11)],
-  beepstart:   ['ready', 'ground waves'],
-  arrowstart:  ['stance', 'ground arrowLR'],
-  jabgo:       ['jab', 'ground arrowR', BALL(26, 26)],
-  rip:         ['holdball', 'ground crossArc', BALL(28, 27)],
-  crossstep:   ['cross', 'ground crossArc'],
-  slidesprint: ['slide', 'ground arrowR'],
-  leanstep:    ['fall', 'ground steps2'],
-  squatjump:   ['jump', 'ground hopTicks'],
-  linehops:    ['hop', 'ground line arrowLR'],
-  singlehop:   ['oneleg', 'ground arrowR'],
-  glutebridge: ['bridge', 'ground'],
-  isosplit:    ['lunge', 'ground pause'],
-  calfraise:   ['toes', 'ground arrowUp'],
-  reactstep:   ['ready', 'ground bang'],
-  fourway:     ['stance', 'ground arrow4'],
-  shadowjab:   ['jab', 'ground arrowR'],
-  fastfeet:    ['stance', 'ground feetTicks'],
-  dropstep:    ['stance', 'ground rotate'],
-  snapdown:    ['armsback', 'ground arrowDown'],
-  legswing:    ['swing', 'ground wallL'],
-  cmj:         ['jump', 'ground arrowUp'],
-  tuck:        ['tuck', 'ground hopTicks'],
-  approach:    ['jump', 'ground speed'],
-  onefoot:     ['layup', 'ground arrowUp'],
-  boxjump:     ['broad', 'ground trail', BOX(30, 31, 12, 10)],
-  depth:       ['crouch', 'ground arrowDown', BOX(2, 30, 10, 11)],
-  rimtouch:    ['reach', 'ground hoopR'],
-  bulgarian:   ['bulgar', 'ground', BOX(2, 31, 9, 10)],
-  wallsit:     ['wallsit', 'ground wallL pause'],
   'gd-buildup':  ['sprint', 'ground speed'],
   'gd-stance':   ['ready', 'ground arrowR'],
   'gd-closeout': ['closeout', 'ground arrowR'],
@@ -134,6 +183,26 @@ const DRILL_ART = {
   'gd-layups':   ['layup', 'ground hoopR speed', BALL(28, 3)],
   'gd-form':     ['shoot', 'ground hoopR', BALL(26, 3)],
   'gd-spot':     ['shoot', 'ground hoopR spots', BALL(26, 3)],
+};
+
+/* Gear a drill holds or uses, placed from the pose's own hands. Also 'box:x,y,w,h' and 'ball:x,y'. */
+const RING = (x, y, r) => `<circle class="dm" cx="${x}" cy="${y}" r="${r}"/>`;
+const DUMB = (x, y) => `<path d="M${x - 4} ${y}h8" stroke-width="2"/><path d="M${x - 4} ${y - 2}v4M${x + 4} ${y - 2}v4" stroke-width="3"/>`;
+const GEAR = {
+  /* two weights, drawn as one when the hands are close together */
+  db: p => Math.hypot(p[16] - p[20], p[17] - p[21]) < 9 ? DUMB((p[16] + p[20]) / 2, (p[17] + p[21]) / 2) : DUMB(p[16], p[17]) + DUMB(p[20], p[21]),
+  dbone: p => DUMB(p[16], p[17]),
+  kb: p => BALL((p[16] + p[20]) / 2 + 2, (p[17] + p[21]) / 2 + 1),
+  bb: p => { const y = (p[17] + p[21]) / 2; return `<path d="M3 ${y}h38" stroke-width="2"/><path d="M5 ${y - 5}v10M39 ${y - 5}v10" stroke-width="3.4"/>`; },
+  medhigh: p => BALL((p[16] + p[20]) / 2 + 2, Math.max(4, (p[17] + p[21]) / 2 - 2)),
+  ballin: () => BALL(36, 17), ballhigh: () => BALL(35, 5), ballup: () => BALL(27, 4), ballfar: () => BALL(31, 26),
+  ballfloor: () => BALL(32, 36), ballknee: p => BALL(p[6], p[7] - 4), smallball: () => `<circle cx="27" cy="40" r="2" fill="currentColor" stroke="none"/>`,
+  balldrop: () => BALL(37, 24), hands: () => '<path class="dm" d="M7 19l-3-3M37 19l3-3"/>',
+  rollC: () => RING(33, 38.5, 3.5), rollH: () => RING(22, 38.5, 3.5), rollQ: () => RING(28, 37, 3.5), rollB: () => RING(15, 37.5, 3.5),
+};
+const gearArt = (g, pose) => {
+  const [k, at] = g.split(':'), n = at ? at.split(',').map(Number) : [];
+  return k === 'box' ? BOX(...n) : k === 'ball' ? BALL(...n) : GEAR[k](pose);
 };
 
 function figure(p) {
@@ -146,7 +215,8 @@ const _artCache = {};
 /* Returns the drill's pictogram as an SVG string (falls back to a standing figure). */
 function drillArt(id) {
   if (_artCache[id]) return _artCache[id];
-  const [pose, props = '', extra = ''] = DRILL_ART[id] || ['stand', 'ground'];
+  const ic = DRILLS.find(d => d.id === id)?.icon;
+  const [pose, props = '', extra = ''] = ic ? [ic.pose, ic.props.join(' '), ic.gear.map(g => gearArt(g, POSES[ic.pose])).join('')] : DRILL_ART[id] || ['stand', 'ground'];
   const d = props.split(' ').filter(Boolean).map(k => P_[k]).join('');
   return (_artCache[id] = `<svg class="dart" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
     (d ? `<path class="dm" d="${d}"/>` : '') + extra + figure(POSES[pose]) + `</svg>`);
