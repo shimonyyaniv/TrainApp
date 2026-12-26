@@ -1,0 +1,21 @@
+{
+  "id": "fall",
+  "title": "Falling starts",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Stand tall, then lean forward from the ankles",
+    "When you are about to fall, sprint out 5 m",
+    "First steps short and powerful, push the ground back"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Straight-line lean from the ankles with no hip bend, then explosive 5 m sprint out of frame as the prompt specifies (clip ends on the sprint-out, so no closing nod).",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 1
+}
