@@ -1,0 +1,21 @@
+{
+  "id": "skater",
+  "title": "Skater bounds",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Stand on one leg",
+    "Push sideways to land on the other leg",
+    "Land soft, knee over toes"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Six alternating skater bounds, ~1 m side to side, single-leg soft landings with knee over toes and the free foot tucked behind, steady rhythm; fixed front view, ends with a tall reset and short nod.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 6
+}
