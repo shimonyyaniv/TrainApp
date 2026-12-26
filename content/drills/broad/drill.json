@@ -1,0 +1,21 @@
+{
+  "id": "broad",
+  "title": "Broad jumps",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Swing the arms back and sit the hips back",
+    "Jump as far forward as you can",
+    "Land soft on both feet and hold"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Two broad jumps: arms swing back and hips sit back, ~2 m forward jump, soft two-foot landing held 1 s, walk back to the start between reps; fixed side view, ends tall facing camera with a short nod.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 2
+}
