@@ -72,7 +72,7 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 21 | [Broad jumps](broad.md) | `broad` | No equipment, moves a few metres | Dani Ross |done |
 | 22 | [Skater bounds](skater.md) | `skater` | No equipment, moves a few metres | Dani Ross |done |
 | 23 | [Beep starts](beepstart.md) | `beepstart` | No equipment, moves a few metres | Dani Ross |done |
-| 24 | [Arrow starts](arrowstart.md) | `arrowstart` | No equipment, moves a few metres | Dani Ross |  |
+| 24 | [Arrow starts](arrowstart.md) | `arrowstart` | No equipment, moves a few metres | Dani Ross |done |
 | 25 | [Crossover step starts](crossstep.md) | `crossstep` | No equipment, moves a few metres | Dani Ross |  |
 | 26 | [Slide to sprint](slidesprint.md) | `slidesprint` | No equipment, moves a few metres | Dani Ross |  |
 | 27 | [Lean & 2-step burst](leanstep.md) | `leanstep` | No equipment, moves a few metres | Dani Ross |  |
