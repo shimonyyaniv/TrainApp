@@ -1,0 +1,502 @@
+# TrainApp — full coach-video production plan
+
+Written 25 December 2026. Covers every remaining drill clip, the Dani Ross motivation-pitch finish, and the five new coach intro clips.
+
+## The budget reality (measured, not guessed)
+
+- Video generation is capped at **6 generations per work session / request chain** (hit three times in production on 21 Dec 2026; a fresh subagent inside the same chain does not reset it).
+- A new session starts with Yaniv's "Go" (or a scheduled run). So a **safe chunk = 5 new clips + 1 generation held back as a re-roll buffer** = 6 generations max per session.
+- Images (coach references, posters) do not consume the video budget. Text work (writing prompts) does not either.
+
+## Totals
+
+| Item | Count |
+|---|---|
+| Distinct drills in the app (53 prompt drills ∪ 268 playbook drills) | 277 |
+| Drills already done (wall, pogo, askip, opener, climber, splitjump, squatjump, linehops, glutebridge) | 9 |
+| Drill clips remaining | 268 |
+| Dani motivation pitch finish | 1 clip, 2 generations |
+| New coach intro clips (Maya, Theo, Lena, Nia, Sam) | 5 |
+| **Total clips remaining** | **274** |
+| Base generations (drills 268 + motivation 2 + intros 5) | 275 |
+| **Chunks / sessions (5 clips + 1 buffer each)** | **58** |
+
+## Per-chunk workflow (every chunk, every session)
+
+1. Pull `main` first (`pull --rebase` before every commit; Claude pushes to this repo too — never force-push).
+2. Prompt source: prompt-queue drills use `content/prompts/<id>.md`. Playbook-only drills (Phase D) have **no video prompt yet** — write one first, in the established format (setting, action, cues, camera, sound, avoid list), from the drill's `how`/`cue`/`equip` fields in its playbook `drills.json`. Prompt writing is text work and is part of the same session; it does not consume video budget.
+3. Generate from the assigned coach's own reference image (`content/coach/<slug>/reference.webp`) — never another coach's. 8 s, vertical 9:16, audio kept (sneaker sounds and breaths, no music, no speech for drill clips), coach resets to a tall neutral stance and gives their signature finish.
+4. QC from a contact sheet: same coach/kit/signature lime item, technique matches the cues, no logos, no text, no extra limbs, full body in frame. Flawed → re-roll from the chunk buffer (max 1 per chunk; a second flaw parks the drill at the end of its phase and it is recorded, not pushed).
+5. Encode H.264, 720×1280, 30 fps, AAC audio kept, faststart, under 3 MB. Poster = clean mid-move frame, JPG 720×1280.
+6. One commit per drill: `Add coach video: <drill-id>` — containing `content/drills/<id>/video.mp4`, `poster.jpg`, `drill.json` (`status: "ready"`, correct `coach` slug), `notes.md`; add the id to `content/drills/index.json`; mark `done` in the `content/prompts/README.md` table for prompt-queue drills. Push after each drill, in chunk order.
+7. Spoken clips (motivation, intros): transcribe-verify the exact script line before pushing. Never pass an earlier spoken clip as a video reference — it restores its own audio over the new line (learned 21 Dec). Use the reference image + a still frame instead.
+8. Update `production-progress.md` at the end of the session with chunk number, SHAs, re-rolls and anything parked.
+
+## Coach assignment
+
+By playbook: first-step + speed → **Dani Ross**; vertical + strength → **Maya Cole**; conditioning → **Theo Banks**; mobility + prevention → **Lena Ortiz**; defense → **Nia Brooks**. Head coach **Sam Whitaker** demonstrates no drills.
+The 9 `gd-*` prompt drills are in no playbook. Muse's assignment, for Claude to confirm: `gd-closeout`, `gd-stance` → Nia Brooks (defense); `gd-buildup`, `gd-pound`, `gd-combo`, `gd-form`, `gd-spot`, `gd-layups`, `gd-mikan` → Dani Ross.
+The other former "generic" prompt drills are remapped by their playbook goals: snapdown, cmj, tuck, approach, onefoot, boxjump, depth, wallsit, rimtouch → Maya Cole (vertical/strength).
+
+## Phase A — finish Dani's existing prompt queue (README order)
+
+Chunk 1 is special: the motivation pitch costs 2 generations for 1 clip, so it carries 3 drills (5 generations + 1 buffer).
+### Chunk 1 — Phase A · Dani Ross · motivation finish + prompt queue
+
+- MOTIVATION PITCH finish (parts 2+3, stitch with verified part 1 → `content/coach/dani-ross/motivation.mp4`, commit "Add coach motivation pitch: dani-ross")
+- `isosplit`
+- `calfraise`
+- `reactstep`
+
+### Chunk 2 — Phase A · Dani Ross · prompt queue
+
+- `fastfeet`
+- `legswing`
+- `slidewarm`
+- `fall`
+- `kneelstart`
+
+### Chunk 3 — Phase A · Dani Ross · prompt queue
+
+- `broad`
+- `skater`
+- `beepstart`
+- `arrowstart`
+- `crossstep`
+
+### Chunk 4 — Phase A · Dani Ross · prompt queue
+
+- `slidesprint`
+- `leanstep`
+- `singlehop`
+- `fourway`
+- `shadowjab`
+
+### Chunk 5 — Phase A · Dani Ross · prompt queue
+
+- `dropstep`
+- `fourstep`
+- `incline`
+- `bandstart`
+- `boxexplode`
+
+### Chunk 6 — Phase A · Dani Ross · prompt queue
+
+- `bulgarian`
+- `jabgo`
+- `rip`
+
+## Phase B — coach references + intro clips
+
+References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach reference: <slug>"). **Sam Whitaker's reference is still pending** — one image generation, no video budget; do it at the start of this chunk's session, then his intro can be generated from it.
+### Chunk 7 — Phase B · intro clips (scripts in each coach profile)
+
+- `intro: maya-cole`
+- `intro: theo-banks`
+- `intro: lena-ortiz`
+- `intro: nia-brooks`
+- `intro: sam-whitaker`
+- Note: One commit per intro: "Add coach intro: <slug>", files in content/coach/<slug>/ (intro.mp4, intro-poster.jpg, coach.json intro.status "ready").
+
+## Phase C — remaining prompt-queue drills, remapped to their coaches
+
+### Chunk 8 — Phase C · Maya Cole · prompt queue
+
+- `snapdown`
+- `cmj`
+- `tuck`
+- `approach`
+- `onefoot`
+
+### Chunk 9 — Phase C · Maya Cole · prompt queue
+
+- `boxjump`
+- `depth`
+- `wallsit`
+- `rimtouch`
+
+### Chunk 10 — Phase C · Dani Ross · prompt queue
+
+- `gd-buildup`
+- `gd-pound`
+- `gd-combo`
+- `gd-mikan`
+- `gd-layups`
+
+### Chunk 11 — Phase C · Dani Ross · prompt queue
+
+- `gd-form`
+- `gd-spot`
+
+### Chunk 12 — Phase C · Nia Brooks · prompt queue
+
+- `gd-stance`
+- `gd-closeout`
+
+## Phase D — playbook-only drills, by coach/playbook, safest first
+
+Ordered inside each coach group by equipment risk from `drills.json`: no equipment → props (cones, bands, boxes, ladders) → ball → ball and hoop. **Each drill needs its video prompt written first** (see workflow step 2) — allow the session's text time for 5 prompt drafts before generating.
+
+### Chunk 13 — Phase D · Dani Ross · playbook drills
+
+- `sp-gate`
+- `sp-highknee`
+- `sp-scissors`
+- `sp-linetravel`
+- `sp-180`
+
+### Chunk 14 — Phase D · Dani Ross · playbook drills
+
+- `sp-hexagon`
+- `sp-carioca`
+- `sp-skips`
+- `sp-stride`
+- `sp-fly`
+
+### Chunk 15 — Phase D · Dani Ross · playbook drills
+
+- `sp-34court`
+- `sp-bound`
+- `sp-baseline`
+- `sp-gears`
+- `sp-switch`
+
+### Chunk 16 — Phase D · Dani Ross · playbook drills
+
+- `sp-wave`
+- `sp-runcut`
+- `sp-daylight`
+- `sp-getpast`
+- `sp-plantcut`
+
+### Chunk 17 — Phase D · Dani Ross · playbook drills
+
+- `sp-stick`
+- `sp-quickfb`
+- `sp-5105`
+- `sp-tdrill`
+- `sp-illinois`
+
+### Chunk 18 — Phase D · Dani Ross · playbook drills
+
+- `sp-fivecone`
+- `sp-ladder`
+- `sp-ladside`
+- `sp-hurdleside`
+- `sp-shuffleball`
+
+### Chunk 19 — Phase D · Dani Ross · playbook drills
+
+- `sp-balldrop`
+- `sp-sidedrop`
+- `sp-xpaint`
+- `sp-stopshot`
+
+### Chunk 20 — Phase D · Maya Cole · playbook drills
+
+- `ju-pause`
+- `ju-stepstretch`
+- `ju-reach`
+- `ju-latcone`
+- `ju-fwdcone`
+
+### Chunk 21 — Phase D · Maya Cole · playbook drills
+
+- `ju-block`
+- `ju-depthbox`
+- `ju-seatedbox`
+- `ju-latbound`
+- `ju-stepknee`
+
+### Chunk 22 — Phase D · Maya Cole · playbook drills
+
+- `ju-soleus`
+- `ju-mbthrow`
+- `st-inch`
+- `st-airsquat`
+- `st-hiphinge`
+
+### Chunk 23 — Phase D · Maya Cole · playbook drills
+
+- `st-bridge`
+- `st-slrdl`
+- `st-slider`
+- `st-revlunge`
+- `st-sidelunge`
+
+### Chunk 24 — Phase D · Maya Cole · playbook drills
+
+- `st-pushup`
+- `st-pushleg`
+- `st-plank`
+- `st-sideplank`
+- `st-birddog`
+
+### Chunk 25 — Phase D · Maya Cole · playbook drills
+
+- `st-deadbug`
+- `st-bear`
+- `st-goblet`
+- `st-boxsquat`
+- `st-front`
+
+### Chunk 26 — Phase D · Maya Cole · playbook drills
+
+- `st-back`
+- `st-rdl`
+- `st-trapbar`
+- `st-thrust`
+- `st-walklunge`
+
+### Chunk 27 — Phase D · Maya Cole · playbook drills
+
+- `st-dbsplit`
+- `st-stepup`
+- `st-bench`
+- `st-incline`
+- `st-press`
+
+### Chunk 28 — Phase D · Maya Cole · playbook drills
+
+- `st-chin`
+- `st-negchin`
+- `st-hang`
+- `st-dbrow`
+- `st-bentrow`
+
+### Chunk 29 — Phase D · Maya Cole · playbook drills
+
+- `st-bandrow`
+- `st-carry`
+- `st-suitcase`
+- `st-chop`
+- `st-hay`
+
+### Chunk 30 — Phase D · Theo Banks · playbook drills
+
+- `co-shadowrope`
+- `co-burpee`
+- `co-skater`
+- `co-shadowgame`
+- `co-walk`
+
+### Chunk 31 — Phase D · Theo Banks · playbook drills
+
+- `co-loco`
+- `co-rope`
+- `co-1515`
+- `co-1717`
+- `co-918`
+
+### Chunk 32 — Phase D · Theo Banks · playbook drills
+
+- `co-3030`
+- `co-sprint15`
+- `co-17s`
+- `co-lines`
+- `co-partner`
+
+### Chunk 33 — Phase D · Theo Banks · playbook drills
+
+- `co-shuttleladder`
+- `co-half`
+- `co-tempo`
+- `co-bikeeasy`
+- `co-bikeint`
+
+### Chunk 34 — Phase D · Theo Banks · playbook drills
+
+- `co-bikethresh`
+- `co-hill`
+- `co-lunges`
+- `co-steps`
+- `co-reaction`
+
+### Chunk 35 — Phase D · Theo Banks · playbook drills
+
+- `co-ballsprint`
+- `co-weave`
+- `co-layups`
+- `co-conegrab`
+- `co-arc`
+
+### Chunk 36 — Phase D · Theo Banks · playbook drills
+
+- `co-sideshot`
+- `co-2v2`
+
+### Chunk 37 — Phase D · Lena Ortiz · playbook drills
+
+- `mo-towel`
+- `mo-toecurl`
+- `mo-hipflex`
+- `mo-9090`
+- `mo-shinbox`
+
+### Chunk 38 — Phase D · Lena Ortiz · playbook drills
+
+- `mo-elbowinstep`
+- `mo-legcross`
+- `mo-straddle`
+- `mo-kneechest`
+- `mo-deepsquat`
+
+### Chunk 39 — Phase D · Lena Ortiz · playbook drills
+
+- `mo-catcow`
+- `mo-child`
+- `mo-cobra`
+- `mo-downdog`
+- `mo-tspine`
+
+### Chunk 40 — Phase D · Lena Ortiz · playbook drills
+
+- `mo-seatrot`
+- `mo-hamstring`
+- `mo-hamwalk`
+- `mo-triangle`
+- `mo-ytw`
+
+### Chunk 41 — Phase D · Lena Ortiz · playbook drills
+
+- `mo-angel`
+- `mo-tri`
+- `mo-breath`
+- `mo-wallrock`
+- `mo-anklemob`
+
+### Chunk 42 — Phase D · Lena Ortiz · playbook drills
+
+- `mo-calf`
+- `mo-soleus`
+- `mo-hipflexlie`
+- `mo-itb`
+- `mo-quad`
+
+### Chunk 43 — Phase D · Lena Ortiz · playbook drills
+
+- `mo-chest`
+- `mo-lat`
+- `mo-rollcalf`
+- `mo-rollham`
+- `mo-rollquad`
+
+### Chunk 44 — Phase D · Lena Ortiz · playbook drills
+
+- `mo-rollback`
+- `mo-legsup`
+- `mo-footroll`
+- `pr-stand`
+- `pr-rotate`
+
+### Chunk 45 — Phase D · Lena Ortiz · playbook drills
+
+- `pr-yreach`
+- `pr-linejump`
+- `pr-skate`
+- `pr-latjump`
+- `pr-cross`
+
+### Chunk 46 — Phase D · Lena Ortiz · playbook drills
+
+- `pr-adduct`
+- `pr-legraise`
+- `pr-toesquat`
+- `pr-3dlunge`
+- `pr-marble`
+
+### Chunk 47 — Phase D · Lena Ortiz · playbook drills
+
+- `pr-plankleg`
+- `pr-sideplank`
+- `pr-clam`
+- `pr-hipabd`
+- `pr-super`
+
+### Chunk 48 — Phase D · Lena Ortiz · playbook drills
+
+- `pr-run`
+- `pr-zigback`
+- `pr-hipout`
+- `pr-testpartner`
+- `pr-droplanding`
+
+### Chunk 49 — Phase D · Lena Ortiz · playbook drills
+
+- `pr-contact`
+- `pr-nordic`
+- `pr-copen`
+- `pr-lungerot`
+- `pr-slsquat`
+
+### Chunk 50 — Phase D · Lena Ortiz · playbook drills
+
+- `pr-stepdown`
+- `pr-spanish`
+- `pr-ankleband`
+- `pr-calfecc`
+- `pr-tib`
+
+### Chunk 51 — Phase D · Lena Ortiz · playbook drills
+
+- `pr-bandwalk`
+- `pr-toss`
+- `pr-ballroll`
+- `pr-squeeze`
+
+### Chunk 52 — Phase D · Nia Brooks · playbook drills
+
+- `de-stance`
+- `de-pushbreak`
+- `de-feet`
+- `de-lane`
+- `de-hipturn`
+
+### Chunk 53 — Phase D · Nia Brooks · playbook drills
+
+- `de-arrows`
+- `de-walltap`
+- `de-push`
+- `de-paint`
+- `de-zigzag`
+
+### Chunk 54 — Phase D · Nia Brooks · playbook drills
+
+- `de-bandslide`
+- `de-star`
+- `de-chop`
+- `de-csb`
+- `de-czz`
+
+### Chunk 55 — Phase D · Nia Brooks · playbook drills
+
+- `de-crossrun`
+- `de-sprintback`
+- `de-3touch`
+- `de-mirror`
+- `de-leader`
+
+### Chunk 56 — Phase D · Nia Brooks · playbook drills
+
+- `de-says`
+- `de-laneagility`
+- `de-zigball`
+- `de-wallpass`
+- `de-trace`
+
+### Chunk 57 — Phase D · Nia Brooks · playbook drills
+
+- `de-jumpball`
+- `de-manhole`
+- `de-deny`
+- `de-wallbox`
+- `de-twoclose`
+
+### Chunk 58 — Phase D · Nia Brooks · playbook drills
+
+- `de-contest`
+- `de-lehigh`
+- `de-1v1close`
+- `de-back1v1`
+
+**End of plan: 58 chunks.** When a chunk finishes, the next session simply starts at the next chunk number — progress is tracked in `production-progress.md`.
