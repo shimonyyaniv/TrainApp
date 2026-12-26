@@ -66,7 +66,7 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 15 | [Leg swings](legswing.md) | `legswing` | In place, no equipment | Dani Ross |done |
 | 16 | [Max countermovement jumps](cmj.md) | `cmj` | In place, no equipment | generic |  |
 | 17 | [Tuck jumps](tuck.md) | `tuck` | In place, no equipment | generic |  |
-| 18 | [Defensive slides](slidewarm.md) | `slidewarm` | No equipment, moves a few metres | Dani Ross |  |
+| 18 | [Defensive slides](slidewarm.md) | `slidewarm` | No equipment, moves a few metres | Dani Ross |done |
 | 19 | [Falling starts](fall.md) | `fall` | No equipment, moves a few metres | Dani Ross |  |
 | 20 | [Half-kneeling starts](kneelstart.md) | `kneelstart` | No equipment, moves a few metres | Dani Ross |  |
 | 21 | [Broad jumps](broad.md) | `broad` | No equipment, moves a few metres | Dani Ross |  |
