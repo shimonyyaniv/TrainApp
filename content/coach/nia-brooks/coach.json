@@ -22,8 +22,8 @@
     "She was undersized at every level, so she learned to win with her feet and her eyes.",
     "Now she teaches players to love the part of the game nobody claps for."
   ],
-  "avatar": null,
-  "image": null,
+  "avatar": "avatar.jpg",
+  "image": "still.jpg",
   "intro": {
     "status": "none",
     "video": "intro.mp4",
@@ -35,5 +35,5 @@
   },
   "profile": "../nia-brooks.md",
   "prompt": "prompt.md",
-  "reference": null
+  "reference": "reference.webp"
 }
