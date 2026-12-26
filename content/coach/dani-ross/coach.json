@@ -30,6 +30,16 @@
     "height": 1280,
     "audio": "Coach speaks his pitch to camera; plays muted with a sound toggle"
   },
+  "motivation": {
+    "status": "ready",
+    "video": "motivation.mp4",
+    "poster": "motivation-poster.jpg",
+    "durationSeconds": 29,
+    "aspectRatio": "9:16",
+    "width": 720,
+    "height": 1280,
+    "audio": "Coach speaks his motivation pitch to camera; plays muted with a sound toggle"
+  },
   "profile": "../dani-ross.md",
   "reference": "../reference.webp",
   "pronouns": [
