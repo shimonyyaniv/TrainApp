@@ -1,0 +1,20 @@
+{
+  "id": "isosplit",
+  "title": "Split squat hold",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Long lunge, back knee just off the floor.",
+    "Chest up, front shin vertical.",
+    "Hold it. Push the floor away hard."
+  ],
+  "notes": "Made in Muse on 2026-12-21. Isometric split squat hold for the full clip, back knee hovering, breathing only; turns to camera for his nod at the end.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
