@@ -8,14 +8,15 @@ Design: see [DESIGN.md](DESIGN.md) (the "Night" design system: dark, lime accent
 
 ## What it does (v0.1)
 - Onboarding: enter a name, pick a practice to start with
-- **Training** tab: start the session, Measure / Workout tiles
 - **Results** tab: best burst time, improvement since the first test, progress graph, all measurements
 - **Measurement** (Measure on the Burst exercise card): setup guide (5 m marks, phone 4-5 m away on its side),
   record in-app after a 10-second countdown with beeps (or pick a Slo-Mo video), scrub to the first-movement and finish frames, save. Each measurement is 3 attempts; the best one is saved (he can stop early and keep the best so far). Each measurement adds a point
   to the graph (x = measurement #1, #2, #3...); the list below shows each one's date. Stopwatch entry as a fallback.
-- **Practices** on the home page: tap one to make it today's practice. Six of them are measured by typing in a result (a sprint time,
+- **Today** tab: the head coach's pick for the day (from simple load rules in `headPick()`), a row to switch practice, level, workout and week.
+- **Practices** tab: every practice by group. Each opens a page with its goal, coach, level and full drill library, with filters. Every drill has
+  its own page with steps, levels, gear and source. Six of them are measured by typing in a result (a sprint time,
   pull-ups, Yo-Yo distance and so on) after a short guide. First step and Jump High are filmed.
-- **Head coach**: a page with the coaching staff, the practices each coach leads and the athlete's level in every one.
+- **Coaches** tab: the head coach, the coaching staff, the practices each coach leads and the athlete's level in every one.
 - **Jump High** card: its own drill program (plyometrics, jump technique, leg strength) and its own measurement.
   Film a max jump from the side, mark the take-off and landing frames, and the app works out the height from
   the time in the air (h = g·t²/8). Shown in inches with cm underneath; higher is better. A measured height can
