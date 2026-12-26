@@ -1,0 +1,21 @@
+{
+  "id": "beepstart",
+  "title": "Beep starts",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Get in your stance and wait",
+    "The phone beeps GO at a random moment",
+    "Explode out 5 m"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Holds an athletic stance completely still for ~2 s (no drift, rock or false step), then explodes ~5 m with short powerful steps and sprints out of frame; fixed side view. Per its prompt the clip ends on the sprint-out, so no closing nod (same pattern as fall).",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 1
+}
