@@ -1,0 +1,21 @@
+{
+  "id": "crossstep",
+  "title": "Crossover step starts",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Stance, feet shoulder width",
+    "Turn your hips and cross the far leg over",
+    "Sprint 5 m diagonally"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Stance facing camera, feet shoulder width; turns the hips with the far leg crossing over, then sprints ~5 m diagonally out of frame; fixed front view. Per its prompt the clip ends on the sprint-out, so no closing nod. Note: the crossover reads during the hip turn in front view.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 1
+}
