@@ -1,0 +1,21 @@
+{
+  "id": "reactstep",
+  "title": "Reaction first step",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Get in your stance and stay ready.",
+    "Every time the phone beeps, explode 2 steps forward.",
+    "Back to your spot, wait for the next beep."
+  ],
+  "notes": "Made in Muse on 2026-12-21. Two explosive 2-step bursts from a still stance with a calm pause between; minor caveat: lead foot touches the right frame edge at full extension on the first burst (same class as squatjump caveat).",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 2
+}

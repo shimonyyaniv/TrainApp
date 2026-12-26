@@ -60,7 +60,7 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 9 | [Single-leg glute bridge](glutebridge.md) | `glutebridge` | In place, no equipment | Dani Ross |done |
 | 10 | [Split squat hold](isosplit.md) | `isosplit` | In place, no equipment | Dani Ross |done |
 | 11 | [Single-leg calf raises](calfraise.md) | `calfraise` | In place, no equipment | Dani Ross |done |
-| 12 | [Reaction first step](reactstep.md) | `reactstep` | In place, no equipment | Dani Ross |  |
+| 12 | [Reaction first step](reactstep.md) | `reactstep` | In place, no equipment | Dani Ross |done |
 | 13 | [Fast feet to first step](fastfeet.md) | `fastfeet` | In place, no equipment | Dani Ross |  |
 | 14 | [Snap-downs](snapdown.md) | `snapdown` | In place, no equipment | generic |  |
 | 15 | [Leg swings](legswing.md) | `legswing` | In place, no equipment | Dani Ross |  |
