@@ -23,13 +23,15 @@
   "avatar": "avatar.jpg",
   "image": "still.jpg",
   "intro": {
-    "status": "none",
+    "status": "ready",
     "video": "intro.mp4",
-    "poster": null,
+    "poster": "intro-poster.jpg",
     "durationSeconds": 10,
     "aspectRatio": "9:16",
     "width": 720,
-    "height": 1280
+    "height": 1280,
+    "audio": "Coach speaks his intro line to camera; plays muted with a sound toggle",
+    "line": "I'm Coach Whitaker. I've coached a lot of players, and nobody did it alone. I'll plan your season and bring in the right coach each day. You bring the work."
   },
   "profile": "../sam-whitaker.md",
   "prompt": "prompt.md",
