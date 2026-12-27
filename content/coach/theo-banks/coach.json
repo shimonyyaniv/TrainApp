@@ -25,13 +25,15 @@
   "avatar": "avatar.jpg",
   "image": "still.jpg",
   "intro": {
-    "status": "none",
+    "status": "ready",
     "video": "intro.mp4",
-    "poster": null,
+    "poster": "intro-poster.jpg",
     "durationSeconds": 10,
     "aspectRatio": "9:16",
     "width": 720,
-    "height": 1280
+    "height": 1280,
+    "audio": "Coach speaks his intro line to camera; plays muted with a sound toggle",
+    "line": "I'm Coach Banks. Anyone can run in the first quarter. I'll get you ready for the fourth. Go hard, breathe, go again. You with me?"
   },
   "profile": "../theo-banks.md",
   "prompt": "prompt.md",
