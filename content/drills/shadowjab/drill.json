@@ -1,0 +1,21 @@
+{
+  "id": "shadowjab",
+  "title": "Shadow jab & go",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Triple threat, hands where the ball would be",
+    "Jab, then push off into a long, low first step",
+    "Two steps, reset. Alternate sides"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Triple threat with empty hands (no ball appears), jab into a long low first step, two steps, reset; 2 reps, one each side; fixed three-quarter front view, ends tall with nod. Wristband reads ambiguously in the clasped-hands frames but is clearly on the left wrist in the final tall frame.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 2
+}
