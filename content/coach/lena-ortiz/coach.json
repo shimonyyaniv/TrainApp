@@ -27,13 +27,15 @@
   "avatar": "avatar.jpg",
   "image": "still.jpg",
   "intro": {
-    "status": "none",
+    "status": "ready",
     "video": "intro.mp4",
-    "poster": null,
+    "poster": "intro-poster.jpg",
     "durationSeconds": 10,
     "aspectRatio": "9:16",
     "width": 720,
-    "height": 1280
+    "height": 1280,
+    "audio": "Coach speaks her intro line to camera; plays muted with a sound toggle",
+    "line": "I'm Coach Ortiz. You can't score from the bench. Give me ten quiet minutes and I'll help you stay on the court. Take a breath. Let's start."
   },
   "profile": "../lena-ortiz.md",
   "prompt": "prompt.md",
