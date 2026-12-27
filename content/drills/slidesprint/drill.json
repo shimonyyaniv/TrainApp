@@ -1,0 +1,21 @@
+{
+  "id": "slidesprint",
+  "title": "Slide to sprint",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Defensive stance",
+    "Two quick slides",
+    "Open the hips and sprint 5 m"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Low defensive stance, two quick slides staying low with feet never clicking, then opens the hips and sprints ~5 m out of frame; fixed front view. Per its prompt the sprint exits frame; nod given before the sprint-out.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 1
+}
