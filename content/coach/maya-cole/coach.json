@@ -26,13 +26,15 @@
   "avatar": "avatar.jpg",
   "image": "still.jpg",
   "intro": {
-    "status": "none",
+    "status": "ready",
     "video": "intro.mp4",
-    "poster": null,
+    "poster": "intro-poster.jpg",
     "durationSeconds": 10,
     "aspectRatio": "9:16",
     "width": 720,
-    "height": 1280
+    "height": 1280,
+    "audio": "Coach speaks her intro line to camera; plays muted with a sound toggle",
+    "line": "I'm Coach Cole. Everybody wants to fly. I start with the landing. Get strong, land quiet, and the height will come. Let's build it."
   },
   "profile": "../maya-cole.md",
   "prompt": "prompt.md",
