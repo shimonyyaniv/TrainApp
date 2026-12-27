@@ -79,7 +79,7 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 28 | [Single-leg hops](singlehop.md) | `singlehop` | No equipment, moves a few metres | Dani Ross |done |
 | 29 | [Four-way reaction](fourway.md) | `fourway` | No equipment, moves a few metres | Dani Ross |done |
 | 30 | [Shadow jab & go](shadowjab.md) | `shadowjab` | No equipment, moves a few metres | Dani Ross |done |
-| 31 | [Drop step & recover](dropstep.md) | `dropstep` | No equipment, moves a few metres | Dani Ross |  |
+| 31 | [Drop step & recover](dropstep.md) | `dropstep` | No equipment, moves a few metres | Dani Ross |done |
 | 32 | [Approach jumps](approach.md) | `approach` | No equipment, moves a few metres | generic |  |
 | 33 | [One-foot take-offs](onefoot.md) | `onefoot` | No equipment, moves a few metres | generic |  |
 | 34 | [Build-up runs](gd-buildup.md) | `gd-buildup` | No equipment, moves a few metres | generic |  |

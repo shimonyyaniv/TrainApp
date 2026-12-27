@@ -26,6 +26,7 @@
     "leanstep",
     "singlehop",
     "fourway",
-    "shadowjab"
+    "shadowjab",
+    "dropstep"
   ]
 }
