@@ -1,0 +1,21 @@
+{
+  "id": "fourstep",
+  "title": "Four step drill",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Lay 5 markers: gaps of about 75, 100, 125 and 150 cm",
+    "Run through, one step in each gap",
+    "Big arm drive, lean forward"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Runs through a line of low lime-green floor markers with widening gaps, one step in each gap, forward lean, big arm drive, about 5 m; walks back to the start; fixed side view, ends tall with nod. Marker line reads slightly long in the widest frames.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 1
+}
