@@ -30,6 +30,7 @@
     "dropstep",
     "fourstep",
     "incline",
-    "bandstart"
+    "bandstart",
+    "boxexplode"
   ]
 }
