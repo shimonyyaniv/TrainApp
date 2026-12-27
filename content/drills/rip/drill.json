@@ -1,0 +1,21 @@
+{
+  "id": "rip",
+  "title": "Rip-through first step",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Triple threat, ball on your hip",
+    "Rip the ball low across your knees",
+    "Cross-step past the defender, ball stays low"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Triple threat, ball on the hip; rips the ball low across the knees, cross-step past an imaginary defender with one dribble, ball stays low, about 2 m, resets; 2 reps; fixed three-quarter front view, ends tall with nod.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 2
+}
