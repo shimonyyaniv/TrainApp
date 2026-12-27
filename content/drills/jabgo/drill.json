@@ -1,0 +1,21 @@
+{
+  "id": "jabgo",
+  "title": "Jab step & go",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Triple threat",
+    "Short jab with the lead foot, then push off it the same way",
+    "Low, long first step, ball out in front"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Triple threat with a basketball; short jab with the lead foot, pushes off it the same way into a low, long first step, ball pushed out in front, 2 dribbles about 2 m, resets; 2 reps, one each side; fixed three-quarter front view, ends tall with nod.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 2
+}
