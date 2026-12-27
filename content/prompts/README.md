@@ -75,7 +75,7 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 24 | [Arrow starts](arrowstart.md) | `arrowstart` | No equipment, moves a few metres | Dani Ross |done |
 | 25 | [Crossover step starts](crossstep.md) | `crossstep` | No equipment, moves a few metres | Dani Ross |done |
 | 26 | [Slide to sprint](slidesprint.md) | `slidesprint` | No equipment, moves a few metres | Dani Ross |done |
-| 27 | [Lean & 2-step burst](leanstep.md) | `leanstep` | No equipment, moves a few metres | Dani Ross |  |
+| 27 | [Lean & 2-step burst](leanstep.md) | `leanstep` | No equipment, moves a few metres | Dani Ross |done |
 | 28 | [Single-leg hops](singlehop.md) | `singlehop` | No equipment, moves a few metres | Dani Ross |  |
 | 29 | [Four-way reaction](fourway.md) | `fourway` | No equipment, moves a few metres | Dani Ross |  |
 | 30 | [Shadow jab & go](shadowjab.md) | `shadowjab` | No equipment, moves a few metres | Dani Ross |  |
