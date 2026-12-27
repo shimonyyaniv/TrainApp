@@ -23,6 +23,7 @@
     "arrowstart",
     "crossstep",
     "slidesprint",
-    "leanstep"
+    "leanstep",
+    "singlehop"
   ]
 }
