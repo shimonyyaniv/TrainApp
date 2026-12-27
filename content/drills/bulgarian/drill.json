@@ -1,0 +1,21 @@
+{
+  "id": "bulgarian",
+  "title": "Bulgarian split squats",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Back foot up on a bench or box behind you",
+    "Lower until the front thigh is about level",
+    "Drive up through the front heel"
+  ],
+  "notes": "Made in Muse on 2026-12-21. Back foot up on a black bench behind him; lowers until the front thigh is about level, drives up through the front heel, 3 slow controlled reps; torso upright, front knee tracks over the toes; fixed side view, ends tall facing camera with nod.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 3
+}
