@@ -86,7 +86,7 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 35 | [Stance starts](gd-stance.md) | `gd-stance` | No equipment, moves a few metres | generic |  |
 | 36 | [Closeouts](gd-closeout.md) | `gd-closeout` | No equipment, moves a few metres | generic |  |
 | 37 | [Four step drill](fourstep.md) | `fourstep` | Needs a prop | Dani Ross |done |
-| 38 | [Hill sprints](incline.md) | `incline` | Needs a prop | Dani Ross |  |
+| 38 | [Hill sprints](incline.md) | `incline` | Needs a prop | Dani Ross |done |
 | 39 | [Band-resisted starts](bandstart.md) | `bandstart` | Needs a prop | Dani Ross |  |
 | 40 | [Single-leg box explosion](boxexplode.md) | `boxexplode` | Needs a prop | Dani Ross |  |
 | 41 | [Box jumps](boxjump.md) | `boxjump` | Needs a prop | generic |  |
