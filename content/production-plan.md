@@ -93,10 +93,10 @@ References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach re
 
 - ~~`intro: maya-cole`~~ — DONE early, pulled forward into Chunk 6 (2026-12-26, commit b52b3d8)
 - ~~`intro: theo-banks`~~ — DONE early, pulled forward into Chunk 6 (2026-12-26, commit 01c2274)
-- `intro: lena-ortiz`
-- `intro: nia-brooks`
-- `intro: sam-whitaker`
-- Chunk 7 therefore shrinks to 3 intros (lena-ortiz, nia-brooks, sam-whitaker) with 3 spare generations of buffer.
+- ~~`intro: lena-ortiz`~~ — DONE in Chunk 7 (2026-12-27, commit 8115a73)
+- `intro: nia-brooks` — PARKED in Chunk 7 (2026-12-27): 3 generations all rendered the scripted word "scorer" as "score" (transcript-verified on full-speed and slowed audio each time); no take pushed, intro.status stays "none". Retry in a fresh session, ideally leading a chunk; try a different emphasis/wording strategy.
+- ~~`intro: sam-whitaker`~~ — DONE in Chunk 7 (2026-12-27, commit 63f5624)
+- Chunk 7 therefore shrank to 3 intros (lena-ortiz, nia-brooks, sam-whitaker); 5 of 6 generations were spent (3 intros + 2 extra Nia attempts), so no Phase C drills were pulled forward. Chunk 8 keeps its full list below.
 - Note: One commit per intro: "Add coach intro: <slug>", files in content/coach/<slug>/ (intro.mp4, intro-poster.jpg, coach.json intro.status "ready").
 
 ## Phase C — remaining prompt-queue drills, remapped to their coaches
