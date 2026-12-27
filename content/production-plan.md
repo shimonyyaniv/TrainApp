@@ -91,11 +91,12 @@ Chunk 1 is special: the motivation pitch costs 2 generations for 1 clip, so it c
 References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach reference: <slug>"). **Sam Whitaker's reference is still pending** — one image generation, no video budget; do it at the start of this chunk's session, then his intro can be generated from it.
 ### Chunk 7 — Phase B · intro clips (scripts in each coach profile)
 
-- `intro: maya-cole`
-- `intro: theo-banks`
+- ~~`intro: maya-cole`~~ — DONE early, pulled forward into Chunk 6 (2026-12-26, commit b52b3d8)
+- ~~`intro: theo-banks`~~ — DONE early, pulled forward into Chunk 6 (2026-12-26, commit 01c2274)
 - `intro: lena-ortiz`
 - `intro: nia-brooks`
 - `intro: sam-whitaker`
+- Chunk 7 therefore shrinks to 3 intros (lena-ortiz, nia-brooks, sam-whitaker) with 3 spare generations of buffer.
 - Note: One commit per intro: "Add coach intro: <slug>", files in content/coach/<slug>/ (intro.mp4, intro-poster.jpg, coach.json intro.status "ready").
 
 ## Phase C — remaining prompt-queue drills, remapped to their coaches
