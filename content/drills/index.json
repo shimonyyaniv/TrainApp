@@ -24,6 +24,7 @@
     "crossstep",
     "slidesprint",
     "leanstep",
-    "singlehop"
+    "singlehop",
+    "fourway"
   ]
 }
