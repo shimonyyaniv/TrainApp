@@ -95,6 +95,7 @@ References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach re
 - ~~`intro: theo-banks`~~ — DONE early, pulled forward into Chunk 6 (2026-12-26, commit 01c2274)
 - ~~`intro: lena-ortiz`~~ — DONE in Chunk 7 (2026-12-27, commit 8115a73)
 - `intro: nia-brooks` — PARKED in Chunk 7 (2026-12-27): 3 generations all rendered the scripted word "scorer" as "score" (transcript-verified on full-speed and slowed audio each time); no take pushed, intro.status stays "none". Retry in a fresh session, ideally leading a chunk; try a different emphasis/wording strategy.
+- `intro: nia-brooks` — RE-SCRIPTED 2026-12-28 (Yaniv approved): intro script line changed from "Give me their best scorer." to "Give me their best player." in content/coach/nia-brooks.md (commit 0712204). Retry with the new line LEADS Chunk 10.
 - `intro: nia-brooks` — RETRIED in Chunk 8 (2026-12-28) with slow split delivery + phonetic direction: STILL PARKED. Best take (v5, hyphenated "score-er") transcribes as "score err" / slowed "score error" — the "-er" is audible only as a separate over-separated beat, not the natural word "scorer", so it fails exact transcript verification; the take also runs 16 s vs the 10 s intro spec. Other takes repeated "score" or mangled the line. Takes kept in ~/workspace/video-projects/d7b468f4-f7ba-5422-af73-069ad5cb674f/. intro.status stays "none". NEXT: a re-script decision is needed (Claude/Yaniv) — e.g. rewording the line to drop "scorer" — before any further generation. The Chunk 8 session's generation budget was consumed by the Nia takes, so the Chunk 8 drills below were NOT generated and carry over to Chunk 9 unchanged.
 - ~~`intro: sam-whitaker`~~ — DONE in Chunk 7 (2026-12-27, commit 63f5624)
 - Chunk 7 therefore shrank to 3 intros (lena-ortiz, nia-brooks, sam-whitaker); 5 of 6 generations were spent (3 intros + 2 extra Nia attempts), so no Phase C drills were pulled forward. Chunk 8 keeps its full list below.
@@ -104,21 +105,22 @@ References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach re
 
 ### Chunk 8 — Phase C · Maya Cole · prompt queue
 
-- NOTE (2026-12-28): none of these drills were generated in the Chunk 8 session — its generation budget was consumed by the nia-brooks intro retry (see Phase B note). All five carry over to the next chunk unchanged, ahead of the Chunk 9 list.
+- NOTE (2026-12-28): none of these drills were generated in the Chunk 8 session — its generation budget was consumed by the nia-brooks intro retry (see Phase B note). All five carried over and were COMPLETED in the Chunk 9 session (2026-12-28): snapdown 9c13cf4, cmj f439a29, tuck 3e051ed, approach 6c58b1b, onefoot c2516e6 (minor caveat: slight camera drift). 5 generations used, spare re-roll not needed. Index now 40/53.
 - `snapdown`
 - `cmj`
 - `tuck`
 - `approach`
 - `onefoot`
 
-### Chunk 9 — Phase C · Maya Cole · prompt queue
+### Chunk 10 — Nia Brooks intro retry + Phase C · Maya Cole · prompt queue
 
+- `intro: nia-brooks` — retry with the re-scripted "best player" line (leads the chunk)
 - `boxjump`
 - `depth`
 - `wallsit`
 - `rimtouch`
 
-### Chunk 10 — Phase C · Dani Ross · prompt queue
+### Chunk 11 — Phase C · Dani Ross · prompt queue
 
 - `gd-buildup`
 - `gd-pound`
@@ -126,12 +128,12 @@ References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach re
 - `gd-mikan`
 - `gd-layups`
 
-### Chunk 11 — Phase C · Dani Ross · prompt queue
+### Chunk 12 — Phase C · Dani Ross · prompt queue
 
 - `gd-form`
 - `gd-spot`
 
-### Chunk 12 — Phase C · Nia Brooks · prompt queue
+### Chunk 13 — Phase C · Nia Brooks · prompt queue
 
 - `gd-stance`
 - `gd-closeout`
@@ -140,7 +142,7 @@ References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach re
 
 Ordered inside each coach group by equipment risk from `drills.json`: no equipment → props (cones, bands, boxes, ladders) → ball → ball and hoop. **Each drill needs its video prompt written first** (see workflow step 2) — allow the session's text time for 5 prompt drafts before generating.
 
-### Chunk 13 — Phase D · Dani Ross · playbook drills
+### Chunk 14 — Phase D · Dani Ross · playbook drills
 
 - `sp-gate`
 - `sp-highknee`
@@ -148,7 +150,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `sp-linetravel`
 - `sp-180`
 
-### Chunk 14 — Phase D · Dani Ross · playbook drills
+### Chunk 15 — Phase D · Dani Ross · playbook drills
 
 - `sp-hexagon`
 - `sp-carioca`
@@ -156,7 +158,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `sp-stride`
 - `sp-fly`
 
-### Chunk 15 — Phase D · Dani Ross · playbook drills
+### Chunk 16 — Phase D · Dani Ross · playbook drills
 
 - `sp-34court`
 - `sp-bound`
@@ -164,7 +166,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `sp-gears`
 - `sp-switch`
 
-### Chunk 16 — Phase D · Dani Ross · playbook drills
+### Chunk 17 — Phase D · Dani Ross · playbook drills
 
 - `sp-wave`
 - `sp-runcut`
@@ -172,7 +174,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `sp-getpast`
 - `sp-plantcut`
 
-### Chunk 17 — Phase D · Dani Ross · playbook drills
+### Chunk 18 — Phase D · Dani Ross · playbook drills
 
 - `sp-stick`
 - `sp-quickfb`
@@ -180,7 +182,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `sp-tdrill`
 - `sp-illinois`
 
-### Chunk 18 — Phase D · Dani Ross · playbook drills
+### Chunk 19 — Phase D · Dani Ross · playbook drills
 
 - `sp-fivecone`
 - `sp-ladder`
@@ -188,14 +190,14 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `sp-hurdleside`
 - `sp-shuffleball`
 
-### Chunk 19 — Phase D · Dani Ross · playbook drills
+### Chunk 20 — Phase D · Dani Ross · playbook drills
 
 - `sp-balldrop`
 - `sp-sidedrop`
 - `sp-xpaint`
 - `sp-stopshot`
 
-### Chunk 20 — Phase D · Maya Cole · playbook drills
+### Chunk 21 — Phase D · Maya Cole · playbook drills
 
 - `ju-pause`
 - `ju-stepstretch`
@@ -203,7 +205,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `ju-latcone`
 - `ju-fwdcone`
 
-### Chunk 21 — Phase D · Maya Cole · playbook drills
+### Chunk 22 — Phase D · Maya Cole · playbook drills
 
 - `ju-block`
 - `ju-depthbox`
@@ -211,7 +213,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `ju-latbound`
 - `ju-stepknee`
 
-### Chunk 22 — Phase D · Maya Cole · playbook drills
+### Chunk 23 — Phase D · Maya Cole · playbook drills
 
 - `ju-soleus`
 - `ju-mbthrow`
@@ -219,7 +221,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `st-airsquat`
 - `st-hiphinge`
 
-### Chunk 23 — Phase D · Maya Cole · playbook drills
+### Chunk 24 — Phase D · Maya Cole · playbook drills
 
 - `st-bridge`
 - `st-slrdl`
@@ -227,7 +229,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `st-revlunge`
 - `st-sidelunge`
 
-### Chunk 24 — Phase D · Maya Cole · playbook drills
+### Chunk 25 — Phase D · Maya Cole · playbook drills
 
 - `st-pushup`
 - `st-pushleg`
@@ -235,7 +237,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `st-sideplank`
 - `st-birddog`
 
-### Chunk 25 — Phase D · Maya Cole · playbook drills
+### Chunk 26 — Phase D · Maya Cole · playbook drills
 
 - `st-deadbug`
 - `st-bear`
@@ -243,7 +245,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `st-boxsquat`
 - `st-front`
 
-### Chunk 26 — Phase D · Maya Cole · playbook drills
+### Chunk 27 — Phase D · Maya Cole · playbook drills
 
 - `st-back`
 - `st-rdl`
@@ -251,7 +253,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `st-thrust`
 - `st-walklunge`
 
-### Chunk 27 — Phase D · Maya Cole · playbook drills
+### Chunk 28 — Phase D · Maya Cole · playbook drills
 
 - `st-dbsplit`
 - `st-stepup`
@@ -259,7 +261,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `st-incline`
 - `st-press`
 
-### Chunk 28 — Phase D · Maya Cole · playbook drills
+### Chunk 29 — Phase D · Maya Cole · playbook drills
 
 - `st-chin`
 - `st-negchin`
@@ -267,7 +269,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `st-dbrow`
 - `st-bentrow`
 
-### Chunk 29 — Phase D · Maya Cole · playbook drills
+### Chunk 30 — Phase D · Maya Cole · playbook drills
 
 - `st-bandrow`
 - `st-carry`
@@ -275,7 +277,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `st-chop`
 - `st-hay`
 
-### Chunk 30 — Phase D · Theo Banks · playbook drills
+### Chunk 31 — Phase D · Theo Banks · playbook drills
 
 - `co-shadowrope`
 - `co-burpee`
@@ -283,7 +285,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `co-shadowgame`
 - `co-walk`
 
-### Chunk 31 — Phase D · Theo Banks · playbook drills
+### Chunk 32 — Phase D · Theo Banks · playbook drills
 
 - `co-loco`
 - `co-rope`
@@ -291,7 +293,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `co-1717`
 - `co-918`
 
-### Chunk 32 — Phase D · Theo Banks · playbook drills
+### Chunk 33 — Phase D · Theo Banks · playbook drills
 
 - `co-3030`
 - `co-sprint15`
@@ -299,7 +301,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `co-lines`
 - `co-partner`
 
-### Chunk 33 — Phase D · Theo Banks · playbook drills
+### Chunk 34 — Phase D · Theo Banks · playbook drills
 
 - `co-shuttleladder`
 - `co-half`
@@ -307,7 +309,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `co-bikeeasy`
 - `co-bikeint`
 
-### Chunk 34 — Phase D · Theo Banks · playbook drills
+### Chunk 35 — Phase D · Theo Banks · playbook drills
 
 - `co-bikethresh`
 - `co-hill`
@@ -315,7 +317,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `co-steps`
 - `co-reaction`
 
-### Chunk 35 — Phase D · Theo Banks · playbook drills
+### Chunk 36 — Phase D · Theo Banks · playbook drills
 
 - `co-ballsprint`
 - `co-weave`
@@ -323,12 +325,12 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `co-conegrab`
 - `co-arc`
 
-### Chunk 36 — Phase D · Theo Banks · playbook drills
+### Chunk 37 — Phase D · Theo Banks · playbook drills
 
 - `co-sideshot`
 - `co-2v2`
 
-### Chunk 37 — Phase D · Lena Ortiz · playbook drills
+### Chunk 38 — Phase D · Lena Ortiz · playbook drills
 
 - `mo-towel`
 - `mo-toecurl`
@@ -336,7 +338,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `mo-9090`
 - `mo-shinbox`
 
-### Chunk 38 — Phase D · Lena Ortiz · playbook drills
+### Chunk 39 — Phase D · Lena Ortiz · playbook drills
 
 - `mo-elbowinstep`
 - `mo-legcross`
@@ -344,7 +346,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `mo-kneechest`
 - `mo-deepsquat`
 
-### Chunk 39 — Phase D · Lena Ortiz · playbook drills
+### Chunk 40 — Phase D · Lena Ortiz · playbook drills
 
 - `mo-catcow`
 - `mo-child`
@@ -352,7 +354,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `mo-downdog`
 - `mo-tspine`
 
-### Chunk 40 — Phase D · Lena Ortiz · playbook drills
+### Chunk 41 — Phase D · Lena Ortiz · playbook drills
 
 - `mo-seatrot`
 - `mo-hamstring`
@@ -360,7 +362,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `mo-triangle`
 - `mo-ytw`
 
-### Chunk 41 — Phase D · Lena Ortiz · playbook drills
+### Chunk 42 — Phase D · Lena Ortiz · playbook drills
 
 - `mo-angel`
 - `mo-tri`
@@ -368,7 +370,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `mo-wallrock`
 - `mo-anklemob`
 
-### Chunk 42 — Phase D · Lena Ortiz · playbook drills
+### Chunk 43 — Phase D · Lena Ortiz · playbook drills
 
 - `mo-calf`
 - `mo-soleus`
@@ -376,7 +378,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `mo-itb`
 - `mo-quad`
 
-### Chunk 43 — Phase D · Lena Ortiz · playbook drills
+### Chunk 44 — Phase D · Lena Ortiz · playbook drills
 
 - `mo-chest`
 - `mo-lat`
@@ -384,7 +386,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `mo-rollham`
 - `mo-rollquad`
 
-### Chunk 44 — Phase D · Lena Ortiz · playbook drills
+### Chunk 45 — Phase D · Lena Ortiz · playbook drills
 
 - `mo-rollback`
 - `mo-legsup`
@@ -392,7 +394,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `pr-stand`
 - `pr-rotate`
 
-### Chunk 45 — Phase D · Lena Ortiz · playbook drills
+### Chunk 46 — Phase D · Lena Ortiz · playbook drills
 
 - `pr-yreach`
 - `pr-linejump`
@@ -400,7 +402,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `pr-latjump`
 - `pr-cross`
 
-### Chunk 46 — Phase D · Lena Ortiz · playbook drills
+### Chunk 47 — Phase D · Lena Ortiz · playbook drills
 
 - `pr-adduct`
 - `pr-legraise`
@@ -408,7 +410,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `pr-3dlunge`
 - `pr-marble`
 
-### Chunk 47 — Phase D · Lena Ortiz · playbook drills
+### Chunk 48 — Phase D · Lena Ortiz · playbook drills
 
 - `pr-plankleg`
 - `pr-sideplank`
@@ -416,7 +418,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `pr-hipabd`
 - `pr-super`
 
-### Chunk 48 — Phase D · Lena Ortiz · playbook drills
+### Chunk 49 — Phase D · Lena Ortiz · playbook drills
 
 - `pr-run`
 - `pr-zigback`
@@ -424,7 +426,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `pr-testpartner`
 - `pr-droplanding`
 
-### Chunk 49 — Phase D · Lena Ortiz · playbook drills
+### Chunk 50 — Phase D · Lena Ortiz · playbook drills
 
 - `pr-contact`
 - `pr-nordic`
@@ -432,7 +434,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `pr-lungerot`
 - `pr-slsquat`
 
-### Chunk 50 — Phase D · Lena Ortiz · playbook drills
+### Chunk 51 — Phase D · Lena Ortiz · playbook drills
 
 - `pr-stepdown`
 - `pr-spanish`
@@ -440,14 +442,14 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `pr-calfecc`
 - `pr-tib`
 
-### Chunk 51 — Phase D · Lena Ortiz · playbook drills
+### Chunk 52 — Phase D · Lena Ortiz · playbook drills
 
 - `pr-bandwalk`
 - `pr-toss`
 - `pr-ballroll`
 - `pr-squeeze`
 
-### Chunk 52 — Phase D · Nia Brooks · playbook drills
+### Chunk 53 — Phase D · Nia Brooks · playbook drills
 
 - `de-stance`
 - `de-pushbreak`
@@ -455,7 +457,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `de-lane`
 - `de-hipturn`
 
-### Chunk 53 — Phase D · Nia Brooks · playbook drills
+### Chunk 54 — Phase D · Nia Brooks · playbook drills
 
 - `de-arrows`
 - `de-walltap`
@@ -463,7 +465,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `de-paint`
 - `de-zigzag`
 
-### Chunk 54 — Phase D · Nia Brooks · playbook drills
+### Chunk 55 — Phase D · Nia Brooks · playbook drills
 
 - `de-bandslide`
 - `de-star`
@@ -471,7 +473,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `de-csb`
 - `de-czz`
 
-### Chunk 55 — Phase D · Nia Brooks · playbook drills
+### Chunk 56 — Phase D · Nia Brooks · playbook drills
 
 - `de-crossrun`
 - `de-sprintback`
@@ -479,7 +481,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `de-mirror`
 - `de-leader`
 
-### Chunk 56 — Phase D · Nia Brooks · playbook drills
+### Chunk 57 — Phase D · Nia Brooks · playbook drills
 
 - `de-says`
 - `de-laneagility`
@@ -487,7 +489,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `de-wallpass`
 - `de-trace`
 
-### Chunk 57 — Phase D · Nia Brooks · playbook drills
+### Chunk 58 — Phase D · Nia Brooks · playbook drills
 
 - `de-jumpball`
 - `de-manhole`
@@ -495,7 +497,7 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - `de-wallbox`
 - `de-twoclose`
 
-### Chunk 58 — Phase D · Nia Brooks · playbook drills
+### Chunk 59 — Phase D · Nia Brooks · playbook drills
 
 - `de-contest`
 - `de-lehigh`
