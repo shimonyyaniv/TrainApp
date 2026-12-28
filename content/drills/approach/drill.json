@@ -1,0 +1,21 @@
+{
+  "id": "approach",
+  "title": "Approach jumps",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "maya-cole",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Take 3 steps, the last two quick (right-left or left-right)",
+    "Plant both feet, arms swing back",
+    "Explode up and reach as high as you can"
+  ],
+  "notes": "Made in Muse on 2026-12-28. Takes 3 steps, the last two quick, plants both feet with arms swinging back, explodes up and reaches as high as possible, lands, then walks back. 1 rep; fixed side view, camera stays fixed.",
+  "source": "Muse, coach from content/coach/maya-cole/reference.webp",
+  "repsInVideo": 1
+}
