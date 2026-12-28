@@ -114,11 +114,13 @@ References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach re
 
 ### Chunk 10 — Nia Brooks intro retry + Phase C · Maya Cole · prompt queue
 
-- `intro: nia-brooks` — retry with the re-scripted "best player" line (leads the chunk)
-- `boxjump`
-- `depth`
-- `wallsit`
-- `rimtouch`
+- DONE 2026-12-28 (Yaniv "Go — Chunk 10"), 5 of 6 generations used, spare re-roll not needed:
+- `intro: nia-brooks` — DONE b35e992: first attempt with the re-scripted "best player" line transcript-verified EXACT; delivered at 13.0 s (15 s take trimmed of its held tail; speech ends 9.1 s) vs the 10 s intro norm. Intros now 6/6.
+- `boxjump` — DONE e806385
+- `depth` — DONE 47a980a
+- `wallsit` — DONE 2dcf97d
+- `rimtouch` — DONE 46b5738
+- Index now 44/53 prompt drills.
 
 ### Chunk 11 — Phase C · Dani Ross · prompt queue
 
