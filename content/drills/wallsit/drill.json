@@ -1,0 +1,20 @@
+{
+  "id": "wallsit",
+  "title": "Wall sit",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "maya-cole",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Back against the wall, slide down until knees are bent about 90°.",
+    "Feet flat, knees over ankles.",
+    "Hold. Push your back into the wall."
+  ],
+  "notes": "Made in Muse on 2026-12-28. Back flat against the wall, knees bent about 90 degrees, feet flat, knees over ankles, arms crossed on the chest. Holds still for the whole clip, only breathing moves; the hold continues to the final frame. Fixed side view.",
+  "source": "Muse, coach from content/coach/maya-cole/reference.webp"
+}
