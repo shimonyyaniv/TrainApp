@@ -62,7 +62,7 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 11 | [Single-leg calf raises](calfraise.md) | `calfraise` | In place, no equipment | Dani Ross |done |
 | 12 | [Reaction first step](reactstep.md) | `reactstep` | In place, no equipment | Dani Ross |done |
 | 13 | [Fast feet to first step](fastfeet.md) | `fastfeet` | In place, no equipment | Dani Ross |done |
-| 14 | [Snap-downs](snapdown.md) | `snapdown` | In place, no equipment | generic |  |
+| 14 | [Snap-downs](snapdown.md) | `snapdown` | In place, no equipment | generic |done |
 | 15 | [Leg swings](legswing.md) | `legswing` | In place, no equipment | Dani Ross |done |
 | 16 | [Max countermovement jumps](cmj.md) | `cmj` | In place, no equipment | generic |  |
 | 17 | [Tuck jumps](tuck.md) | `tuck` | In place, no equipment | generic |  |

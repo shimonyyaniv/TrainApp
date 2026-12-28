@@ -1,0 +1,21 @@
+{
+  "id": "snapdown",
+  "title": "Snap-downs",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "maya-cole",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Rise up on your toes, arms high",
+    "Snap your arms down and drop fast into a quarter squat",
+    "Stick it: chest up, knees over toes. This teaches landing"
+  ],
+  "notes": "Made in Muse on 2026-12-28. Rises up on the toes with arms high overhead, snaps the arms down and drops fast into a quarter squat and sticks it, chest up, knees over toes, holds 1 second. 3 reps; fixed side view, ends tall.",
+  "source": "Muse, coach from content/coach/maya-cole/reference.webp",
+  "repsInVideo": 3
+}
