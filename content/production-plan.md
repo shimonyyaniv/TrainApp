@@ -95,6 +95,7 @@ References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach re
 - ~~`intro: theo-banks`~~ — DONE early, pulled forward into Chunk 6 (2026-12-26, commit 01c2274)
 - ~~`intro: lena-ortiz`~~ — DONE in Chunk 7 (2026-12-27, commit 8115a73)
 - `intro: nia-brooks` — PARKED in Chunk 7 (2026-12-27): 3 generations all rendered the scripted word "scorer" as "score" (transcript-verified on full-speed and slowed audio each time); no take pushed, intro.status stays "none". Retry in a fresh session, ideally leading a chunk; try a different emphasis/wording strategy.
+- `intro: nia-brooks` — RETRIED in Chunk 8 (2026-12-28) with slow split delivery + phonetic direction: STILL PARKED. Best take (v5, hyphenated "score-er") transcribes as "score err" / slowed "score error" — the "-er" is audible only as a separate over-separated beat, not the natural word "scorer", so it fails exact transcript verification; the take also runs 16 s vs the 10 s intro spec. Other takes repeated "score" or mangled the line. Takes kept in ~/workspace/video-projects/d7b468f4-f7ba-5422-af73-069ad5cb674f/. intro.status stays "none". NEXT: a re-script decision is needed (Claude/Yaniv) — e.g. rewording the line to drop "scorer" — before any further generation. The Chunk 8 session's generation budget was consumed by the Nia takes, so the Chunk 8 drills below were NOT generated and carry over to Chunk 9 unchanged.
 - ~~`intro: sam-whitaker`~~ — DONE in Chunk 7 (2026-12-27, commit 63f5624)
 - Chunk 7 therefore shrank to 3 intros (lena-ortiz, nia-brooks, sam-whitaker); 5 of 6 generations were spent (3 intros + 2 extra Nia attempts), so no Phase C drills were pulled forward. Chunk 8 keeps its full list below.
 - Note: One commit per intro: "Add coach intro: <slug>", files in content/coach/<slug>/ (intro.mp4, intro-poster.jpg, coach.json intro.status "ready").
@@ -103,6 +104,7 @@ References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach re
 
 ### Chunk 8 — Phase C · Maya Cole · prompt queue
 
+- NOTE (2026-12-28): none of these drills were generated in the Chunk 8 session — its generation budget was consumed by the nia-brooks intro retry (see Phase B note). All five carry over to the next chunk unchanged, ahead of the Chunk 9 list.
 - `snapdown`
 - `cmj`
 - `tuck`
