@@ -90,7 +90,7 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 39 | [Band-resisted starts](bandstart.md) | `bandstart` | Needs a prop | Dani Ross |done |
 | 40 | [Single-leg box explosion](boxexplode.md) | `boxexplode` | Needs a prop | Dani Ross |done |
 | 41 | [Box jumps](boxjump.md) | `boxjump` | Needs a prop | generic |done |
-| 42 | [Drop jumps](depth.md) | `depth` | Needs a prop | generic |  |
+| 42 | [Drop jumps](depth.md) | `depth` | Needs a prop | generic |done |
 | 43 | [Bulgarian split squats](bulgarian.md) | `bulgarian` | Needs a prop | Dani Ross |done |
 | 44 | [Wall sit](wallsit.md) | `wallsit` | Needs a prop | generic |  |
 | 45 | [Jab step & go](jabgo.md) | `jabgo` | Ball | Dani Ross |done |

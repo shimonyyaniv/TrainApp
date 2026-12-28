@@ -1,0 +1,21 @@
+{
+  "id": "depth",
+  "title": "Drop jumps",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "maya-cole",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Stand on a low box (knee height or lower).",
+    "Step off, land on both feet.",
+    "Level 2+: bounce straight up the moment you land."
+  ],
+  "notes": "Made in Muse on 2026-12-28. Stands on a low black box, steps off (does not jump), lands on both feet and bounces straight up the moment she lands, lands soft, climbs back up between reps. 2 reps; fixed side view.",
+  "source": "Muse, coach from content/coach/maya-cole/reference.webp",
+  "repsInVideo": 2
+}
