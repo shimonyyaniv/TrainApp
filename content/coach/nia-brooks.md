@@ -19,7 +19,7 @@ Signature: slaps the floor once with both hands, then points at the camera.
 Make the reference first and get it approved. Then crop `avatar.jpg` (192×192, face) and `still.jpg` (full body) from it.
 
 ## Intro clip script (about 10 seconds, to camera)
-> "I'm Coach Brooks. Give me their best scorer. That's how I want you to think. Stay low, stay in front, make them hate it. Show me your stance."
+> "I'm Coach Brooks. Give me their best player. That's how I want you to think. Stay low, stay in front, make them hate it. Show me your stance."
 
 ## Generation notes
 - Always generate from this coach's own reference so face, hair and kit stay identical. Never use another coach's reference.
