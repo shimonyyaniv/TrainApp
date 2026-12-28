@@ -1,0 +1,21 @@
+{
+  "id": "cmj",
+  "title": "Max countermovement jumps",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "maya-cole",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Feet hip width",
+    "Quick dip, big arm swing, jump as high as you can",
+    "Land soft, reset fully. Every rep is a max effort"
+  ],
+  "notes": "Made in Muse on 2026-12-28. Feet hip width, quick dip with a big arm swing, jumps as high as possible, lands soft, resets fully. 2 max reps; fixed side view, ends tall.",
+  "source": "Muse, coach from content/coach/maya-cole/reference.webp",
+  "repsInVideo": 2
+}
