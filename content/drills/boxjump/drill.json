@@ -1,0 +1,21 @@
+{
+  "id": "boxjump",
+  "title": "Box jumps",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "maya-cole",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Stand a foot from the box.",
+    "Dip, swing your arms and jump up onto it.",
+    "Land soft and tall. Step down, never jump down."
+  ],
+  "notes": "Made in Muse on 2026-12-28. Stands about 30 cm from a sturdy black knee-height plyo box, dips, swings the arms and jumps up onto it, lands soft and tall, then steps down one foot at a time. 2 reps; fixed side view. The landing on the box reads as a soft absorption crouch before she stands tall.",
+  "source": "Muse, coach from content/coach/maya-cole/reference.webp",
+  "repsInVideo": 2
+}
