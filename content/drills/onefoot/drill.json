@@ -1,0 +1,21 @@
+{
+  "id": "onefoot",
+  "title": "One-foot take-offs",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "maya-cole",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Like a layup: 2\u20133 steps in",
+    "Take off from one foot, drive the other knee up hard",
+    "Reach high. Switch take-off foot each set"
+  ],
+  "notes": "Made in Muse on 2026-12-28. Like a layup: 2-3 steps in, takes off from one foot and drives the other knee up hard, reaches high with one arm, lands, then walks back. 1 rep; fixed side view. Minor caveat: slight camera drift follows the approach; mechanics and framing stay clean throughout.",
+  "source": "Muse, coach from content/coach/maya-cole/reference.webp",
+  "repsInVideo": 1
+}
