@@ -25,13 +25,15 @@
   "avatar": "avatar.jpg",
   "image": "still.jpg",
   "intro": {
-    "status": "none",
+    "status": "ready",
     "video": "intro.mp4",
-    "poster": null,
-    "durationSeconds": 10,
+    "poster": "intro-poster.jpg",
+    "durationSeconds": 13,
     "aspectRatio": "9:16",
     "width": 720,
-    "height": 1280
+    "height": 1280,
+    "audio": "Coach speaks her intro line to camera; plays muted with a sound toggle",
+    "line": "I'm Coach Brooks. Give me their best player. That's how I want you to think. Stay low, stay in front, make them hate it. Show me your stance."
   },
   "profile": "../nia-brooks.md",
   "prompt": "prompt.md",
