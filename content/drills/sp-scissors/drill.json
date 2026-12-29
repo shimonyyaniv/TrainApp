@@ -1,0 +1,21 @@
+{
+  "id": "sp-scissors",
+  "title": "Line scissors",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "One foot on each side of a line.",
+    "Swap feet fast, like scissors.",
+    "Stay light on the balls of your feet."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Straddling a lime line, fast front-to-back scissor swaps on the balls of the feet, on the spot, torso tall; fixed front view, nod finish.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 20
+}
