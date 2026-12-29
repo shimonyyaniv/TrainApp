@@ -84,7 +84,7 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 33 | [One-foot take-offs](onefoot.md) | `onefoot` | No equipment, moves a few metres | generic |done |
 | 34 | [Build-up runs](gd-buildup.md) | `gd-buildup` | No equipment, moves a few metres | generic |done |
 | 35 | [Stance starts](gd-stance.md) | `gd-stance` | No equipment, moves a few metres | generic |done |
-| 36 | [Closeouts](gd-closeout.md) | `gd-closeout` | No equipment, moves a few metres | generic |  |
+| 36 | [Closeouts](gd-closeout.md) | `gd-closeout` | No equipment, moves a few metres | generic |done |
 | 37 | [Four step drill](fourstep.md) | `fourstep` | Needs a prop | Dani Ross |done |
 | 38 | [Hill sprints](incline.md) | `incline` | Needs a prop | Dani Ross |done |
 | 39 | [Band-resisted starts](bandstart.md) | `bandstart` | Needs a prop | Dani Ross |done |
