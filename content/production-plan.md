@@ -168,11 +168,13 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 
 ### Chunk 16 — Phase D · Dani Ross · playbook drills
 
-- `sp-34court`
-- `sp-bound`
-- `sp-baseline`
-- `sp-gears`
-- `sp-switch`
+- `sp-34court` — DONE c328c1a
+- `sp-bound` — DONE b99b349
+- `sp-baseline` — DONE afdef8b
+- `sp-gears` — DONE d46d187
+- `sp-switch` — DONE efcdb20
+- Prompts pushed first: 9711d70. 5 generations used of 6, spare re-roll NOT needed, nothing parked.
+- Phase D progress: 15/224. Index now 68 drills total.
 
 ### Chunk 17 — Phase D · Dani Ross · playbook drills
 
