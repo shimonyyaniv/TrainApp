@@ -1,0 +1,20 @@
+{
+  "id": "sp-stride",
+  "title": "Three-quarter strides",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Run the length of the court at about 75% speed.",
+    "Tall chest, relaxed hands, feet landing under you.",
+    "Walk back. That is your rest."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Builds from a jog into long relaxed three-quarter-speed strides across the frame, eases off, walks back to the middle, tall finish; fixed side view.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}

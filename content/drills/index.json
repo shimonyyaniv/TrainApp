@@ -60,6 +60,7 @@
     "sp-180",
     "sp-hexagon",
     "sp-carioca",
-    "sp-skips"
+    "sp-skips",
+    "sp-stride"
   ]
 }
