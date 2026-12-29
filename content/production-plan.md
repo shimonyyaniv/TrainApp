@@ -159,11 +159,12 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 
 ### Chunk 15 — Phase D · Dani Ross · playbook drills
 
-- `sp-hexagon`
-- `sp-carioca`
-- `sp-skips`
-- `sp-stride`
-- `sp-fly`
+- `sp-hexagon` — DONE d917476
+- `sp-carioca` — DONE 563e90e
+- `sp-skips` — DONE 48713ef
+- `sp-stride` — DONE 1df9a55
+- `sp-fly` — DONE 69a7cbd (1 re-roll: first take had wall lettering in background)
+- Phase D progress: 10/224. Index now 63 drills total.
 
 ### Chunk 16 — Phase D · Dani Ross · playbook drills
 
