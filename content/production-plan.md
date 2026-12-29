@@ -178,11 +178,13 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 
 ### Chunk 17 — Phase D · Dani Ross · playbook drills
 
-- `sp-wave`
-- `sp-runcut`
-- `sp-daylight`
-- `sp-getpast`
-- `sp-plantcut`
+- `sp-wave` — DONE dece6b3
+- `sp-runcut` — DONE c80fb2a
+- `sp-daylight` — DONE 54989ce
+- `sp-getpast` — DONE 8723979
+- `sp-plantcut` — DONE 39443b3
+- Prompts pushed first: 19089e9. 6 generations used of 6 (5 drills + 1 spare re-roll on sp-getpast: first take had faint wall lettering in the finish frames; re-roll clean, plain walls throughout). Nothing parked.
+- Phase D progress: 20/224. Index now 73 drills total.
 
 ### Chunk 18 — Phase D · Dani Ross · playbook drills
 
