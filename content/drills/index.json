@@ -52,6 +52,7 @@
     "gd-form",
     "gd-spot",
     "gd-stance",
-    "gd-closeout"
+    "gd-closeout",
+    "sp-gate"
   ]
 }

@@ -111,7 +111,7 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 
 | # | Drill | id | Group | Coach | Clip |
 |---|---|---|---|---|---|
-| D1 | [Standing gate openers](sp-gate.md) | `sp-gate` | In place, no equipment | Dani Ross | |
+| D1 | [Standing gate openers](sp-gate.md) | `sp-gate` | In place, no equipment | Dani Ross |done |
 | D2 | [High-knee run](sp-highknee.md) | `sp-highknee` | In place, no equipment | Dani Ross | |
 | D3 | [Line scissors](sp-scissors.md) | `sp-scissors` | In place, no equipment | Dani Ross | |
 | D4 | [Travelling line hops](sp-linetravel.md) | `sp-linetravel` | No equipment, moves a few metres | Dani Ross | |
