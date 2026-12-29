@@ -69,6 +69,7 @@
     "sp-gears",
     "sp-switch",
     "sp-runcut",
-    "sp-wave"
+    "sp-wave",
+    "sp-plantcut"
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "id": "sp-plantcut",
+  "title": "Plant and cut run",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Jog 4 or 5 steps.",
+    "Plant on the outside leg, knee over the toes, and cut the other way.",
+    "Speed up for 5 steps, then slow down and repeat."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Jog in profile across the frame, hard plant on the outside leg (knee over toes, hips low) and a sharp cut back, five quick steps, second plant and cut the other way, ease off, tall finish with nod; fixed side view, plain paneled walls.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
