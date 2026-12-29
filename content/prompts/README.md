@@ -100,5 +100,5 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 49 | [Repeated rim touches](rimtouch.md) | `rimtouch` | Ball and hoop | generic |done |
 | 50 | [Mikan drill](gd-mikan.md) | `gd-mikan` | Ball and hoop | generic |done |
 | 51 | [Layup lines](gd-layups.md) | `gd-layups` | Ball and hoop | generic |done |
-| 52 | [Form shooting](gd-form.md) | `gd-form` | Ball and hoop | generic |  |
+| 52 | [Form shooting](gd-form.md) | `gd-form` | Ball and hoop | generic |done |
 | 53 | [Spot-up shots](gd-spot.md) | `gd-spot` | Ball and hoop | generic |  |

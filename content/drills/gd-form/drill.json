@@ -1,0 +1,21 @@
+{
+  "id": "gd-form",
+  "title": "Form shooting",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks, ball bounces and short breaths, no music, no speech",
+  "cues": [
+    "Start one step from the rim, one hand only",
+    "Elbow under the ball, hold your follow-through",
+    "Make 3, then take a step back"
+  ],
+  "notes": "Made in Muse on 2026-12-29. One step from the rim, one-handed form shots only: elbow under the ball, no guide hand, follow-through held; 3 makes in a row, then a step back at the end; fixed side view.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 3
+}
