@@ -132,13 +132,16 @@ References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach re
 
 ### Chunk 12 — Phase C · Dani Ross · prompt queue
 
-- `gd-form`
-- `gd-spot`
+- DONE 2026-12-29 (Yaniv "Go — Chunk 12"), 4 of 6 generations used, no re-rolls, nothing parked. Chunk 13's two drills were pulled forward into this session (established spare-capacity pattern), completing the prompt queue:
+- `gd-form` — DONE de28dfd
+- `gd-spot` — DONE f93a024
 
 ### Chunk 13 — Phase C · Nia Brooks · prompt queue
 
-- `gd-stance`
-- `gd-closeout`
+- COMPLETED EARLY in the Chunk 12 session (2026-12-29, see above):
+- `gd-stance` — DONE ced79e5
+- `gd-closeout` — DONE 4e1eb03 (minor caveat: raised hand briefly touches the top frame edge at the hands-high peak)
+- **PROMPT QUEUE COMPLETE: 53/53 prompt drills ready.** Phase D (playbook-only drills, prompts to be written per chunk) is next, starting at Chunk 14.
 
 ## Phase D — playbook-only drills, by coach/playbook, safest first
 
