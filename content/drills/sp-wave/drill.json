@@ -1,0 +1,20 @@
+{
+  "id": "sp-wave",
+  "title": "Wave drill",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Chop your feet and watch your partner's arms.",
+    "Arms up: run at them. Arms down: backpedal.",
+    "Arms out: stop, chop your feet and wait."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Solo reaction performance (partner signals unseen): front-facing foot chop in a low stance, sudden sprint toward camera on the imagined arms-up signal, low backpedal facing camera with no crossed feet, stop back into the chop, tall finish with nod; fixed front view. Court reads brighter (light wood floor) than the dark-court norm - cosmetic only.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
