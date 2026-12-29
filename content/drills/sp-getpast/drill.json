@@ -1,0 +1,20 @@
+{
+  "id": "sp-getpast",
+  "title": "Get past",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Mark a zone about 15 m by 15 m.",
+    "Attack your partner and try to reach the far side untouched.",
+    "Change direction hard, then accelerate. Swap roles."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Solo performance (defender unseen): low stance at the near edge of a lime-cone zone, two hard attacking steps, sharp low fake, hard change of direction off a low plant and a sprint clear to the far side untouched, gradual ease-off, tall finish with nod; fixed side view. First take had faint wall lettering in the finish frames and was re-rolled once with a plain-wall direction.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}

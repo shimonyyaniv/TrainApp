@@ -71,6 +71,7 @@
     "sp-runcut",
     "sp-wave",
     "sp-plantcut",
-    "sp-daylight"
+    "sp-daylight",
+    "sp-getpast"
   ]
 }
