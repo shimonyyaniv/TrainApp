@@ -1,0 +1,21 @@
+{
+  "id": "sp-highknee",
+  "title": "High-knee run",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Run on the spot or slowly forward.",
+    "Knees to hip height, toes pulled up.",
+    "Punch the foot down under your hip."
+  ],
+  "notes": "Made in Muse on 2026-12-29. On-the-spot high-knee run, knees to hip height, toes pulled up, opposite arm drive, fast even rhythm, slows to a tall stop; fixed side view, nod finish.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 20
+}
