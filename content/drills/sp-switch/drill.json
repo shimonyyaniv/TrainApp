@@ -1,0 +1,20 @@
+{
+  "id": "sp-switch",
+  "title": "Sprint and backpedal switch",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Sprint forward between two marks 10 m apart.",
+    "On \"switch\", sink your hips and backpedal.",
+    "Next call, plant and sprint forward again."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Solo performance (calls unseen): hard sprint from the left cone, instant hip-sink plant into a true low backpedal facing the far cone, second plant and full-speed sprint through the right cone, ease-off, tall finish; fixed side view.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
