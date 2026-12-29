@@ -1,0 +1,21 @@
+{
+  "id": "sp-180",
+  "title": "Half-turn line hops",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Stand sideways on a line.",
+    "Hop along it, turning halfway round in the air each time.",
+    "Land with both feet on the line."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Sideways on a lime line, hop along it turning 180 degrees in the air each hop, alternating facing front and back, landings on the line; fixed side view, nod finish.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 5
+}
