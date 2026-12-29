@@ -1,0 +1,20 @@
+{
+  "id": "gd-buildup",
+  "title": "Build-up runs",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Jog the first few steps, then build to about 80% speed",
+    "Stay tall and relaxed, arms driving",
+    "Walk back and go again, a little faster each time"
+  ],
+  "notes": "Made in Muse on 2026-12-29. Jogs in from one side building gradually to about 80% speed across the frame, tall and relaxed with arms driving, then slows and walks out the other side; fixed side view, full body in frame throughout.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
