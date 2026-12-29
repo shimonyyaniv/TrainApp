@@ -61,6 +61,7 @@
     "sp-hexagon",
     "sp-carioca",
     "sp-skips",
-    "sp-stride"
+    "sp-stride",
+    "sp-fly"
   ]
 }
