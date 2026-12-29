@@ -143,6 +143,6 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 |---|---|---|---|---|---|
 | D16 | [Wave drill](sp-wave.md) | `sp-wave` | Space, react | Dani Ross |done |
 | D17 | [Run and cut](sp-runcut.md) | `sp-runcut` | Court, cut | Dani Ross |done |
-| D18 | [Run to daylight](sp-daylight.md) | `sp-daylight` | Court, cut | Dani Ross | |
+| D18 | [Run to daylight](sp-daylight.md) | `sp-daylight` | Court, cut | Dani Ross |done |
 | D19 | [Get past](sp-getpast.md) | `sp-getpast` | Space, cut | Dani Ross | |
 | D20 | [Plant and cut run](sp-plantcut.md) | `sp-plantcut` | Court, cut | Dani Ross |done |

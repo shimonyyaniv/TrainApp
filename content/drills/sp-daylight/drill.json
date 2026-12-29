@@ -1,0 +1,20 @@
+{
+  "id": "sp-daylight",
+  "title": "Run to daylight",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Run at a cone 7 m away with your partner standing behind it.",
+    "They step to one side late.",
+    "Cut the other way and explode into the open space."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Solo performance (partner behind the cone unseen): hard straight run at a single lime cone, late read in the last two steps, hard outside-foot plant beside the cone and a sharp cut the other way into open space at full speed, gradual ease-off, tall finish with nod; fixed side view, cone stays upright.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}

@@ -70,6 +70,7 @@
     "sp-switch",
     "sp-runcut",
     "sp-wave",
-    "sp-plantcut"
+    "sp-plantcut",
+    "sp-daylight"
   ]
 }
