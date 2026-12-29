@@ -1,0 +1,20 @@
+{
+  "id": "sp-runcut",
+  "title": "Run and cut",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Run at a cone 5 m away.",
+    "Plant the outside foot wide, toes straight ahead, hips low.",
+    "Push off and accelerate away at 45\u00b0."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Low ready stance in profile, explosive run to a single lime cone, hard wide plant beside the cone (toes forward, hips low, knee over toes), sharp 45-degree push-off and acceleration across the frame, gradual ease-off, tall finish with nod; fixed side view, cone stays upright. After the cut he accelerates away from camera and reads small in frame briefly before the finish.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
