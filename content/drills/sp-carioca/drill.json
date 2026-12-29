@@ -1,0 +1,20 @@
+{
+  "id": "sp-carioca",
+  "title": "Carioca",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Move sideways, hips low, chest facing the same way.",
+    "Cross the back foot in front, step, then cross it behind.",
+    "Let the hips turn while the shoulders stay quiet."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Sideways grapevine out about 3 m and back, hips low, chest and shoulders facing camera throughout, cross in front then behind; fixed front view.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
