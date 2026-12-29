@@ -132,7 +132,7 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | # | Drill | id | Group | Coach | Clip |
 |---|---|---|---|---|---|
 | D11 | [Three-quarter court sprint](sp-34court.md) | `sp-34court` | Court, sprint | Dani Ross |done |
-| D12 | [Running bounds](sp-bound.md) | `sp-bound` | Court, sprint | Dani Ross | |
+| D12 | [Running bounds](sp-bound.md) | `sp-bound` | Court, sprint | Dani Ross |done |
 | D13 | [Baseline to half court](sp-baseline.md) | `sp-baseline` | Court, sprint | Dani Ross | |
 | D14 | [Reactive gears](sp-gears.md) | `sp-gears` | Court, react | Dani Ross | |
 | D15 | [Sprint and backpedal switch](sp-switch.md) | `sp-switch` | Space, react | Dani Ross | |
