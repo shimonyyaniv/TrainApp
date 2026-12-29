@@ -149,11 +149,13 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 
 ### Chunk 14 — Phase D · Dani Ross · playbook drills
 
-- `sp-gate`
-- `sp-highknee`
-- `sp-scissors`
-- `sp-linetravel`
-- `sp-180`
+- DONE 2026-12-29 (Yaniv "Go — Chunk 14"), 5 of 6 generations used, spare re-roll not needed, nothing parked. Prompts written from playbooks/speed/drills.json and pushed first (153ece6 "Add Phase D prompts: chunk 14 (speed)").
+- `sp-gate` — DONE f5da1c3
+- `sp-highknee` — DONE b4af87b
+- `sp-scissors` — DONE 14a23a4
+- `sp-linetravel` — DONE 1831361
+- `sp-180` — DONE 12008ba
+- Phase D progress: 5/224. Index now 58 drills total.
 
 ### Chunk 15 — Phase D · Dani Ross · playbook drills
 
