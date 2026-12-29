@@ -1,0 +1,20 @@
+{
+  "id": "sp-skips",
+  "title": "Skips, forward and sideways",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Skip with a tall chest and relaxed shoulders.",
+    "Push the floor away on every skip.",
+    "Go forward, back, then sideways."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Skips forward about 3 m with alternating knee drives, skips back to the start, finishes with sideways skips on the spot, tall finish; fixed side view.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
