@@ -136,3 +136,13 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | D13 | [Baseline to half court](sp-baseline.md) | `sp-baseline` | Court, sprint | Dani Ross |done |
 | D14 | [Reactive gears](sp-gears.md) | `sp-gears` | Court, react | Dani Ross |done |
 | D15 | [Sprint and backpedal switch](sp-switch.md) | `sp-switch` | Space, react | Dani Ross |done |
+
+### Chunk 17 — Phase D · Dani Ross · speed playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| D16 | [Wave drill](sp-wave.md) | `sp-wave` | Space, react | Dani Ross | |
+| D17 | [Run and cut](sp-runcut.md) | `sp-runcut` | Court, cut | Dani Ross | |
+| D18 | [Run to daylight](sp-daylight.md) | `sp-daylight` | Court, cut | Dani Ross | |
+| D19 | [Get past](sp-getpast.md) | `sp-getpast` | Space, cut | Dani Ross | |
+| D20 | [Plant and cut run](sp-plantcut.md) | `sp-plantcut` | Court, cut | Dani Ross | |
