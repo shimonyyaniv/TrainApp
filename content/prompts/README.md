@@ -126,3 +126,13 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | D8 | [Skips, forward and sideways](sp-skips.md) | `sp-skips` | No equipment, moves a few metres | Dani Ross | |
 | D9 | [Three-quarter strides](sp-stride.md) | `sp-stride` | Court, running | Dani Ross | |
 | D10 | [Flying 10s](sp-fly.md) | `sp-fly` | Court, sprint | Dani Ross | |
+
+### Chunk 16 — Phase D · Dani Ross · speed playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| D11 | [Three-quarter court sprint](sp-34court.md) | `sp-34court` | Court, sprint | Dani Ross | |
+| D12 | [Running bounds](sp-bound.md) | `sp-bound` | Court, sprint | Dani Ross | |
+| D13 | [Baseline to half court](sp-baseline.md) | `sp-baseline` | Court, sprint | Dani Ross | |
+| D14 | [Reactive gears](sp-gears.md) | `sp-gears` | Court, react | Dani Ross | |
+| D15 | [Sprint and backpedal switch](sp-switch.md) | `sp-switch` | Space, react | Dani Ross | |
