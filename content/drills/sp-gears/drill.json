@@ -1,0 +1,20 @@
+{
+  "id": "sp-gears",
+  "title": "Reactive gears",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Jog between two marks 20 m apart.",
+    "Your partner calls a gear: jog, three-quarter or full.",
+    "Change speed on the call without breaking form."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Solo performance (calls unseen): easy jog from the left cone, clear shift up to three-quarter speed mid-frame, then an explosion to a full sprint through the right cone, gradual ease-off, tall finish; fixed side view, cones stay upright.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
