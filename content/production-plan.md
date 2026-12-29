@@ -124,11 +124,11 @@ References: Dani (done), Maya, Theo, Lena, Nia pushed 25 Dec 2026 ("Add coach re
 
 ### Chunk 11 — Phase C · Dani Ross · prompt queue
 
-- `gd-buildup`
-- `gd-pound`
-- `gd-combo`
-- `gd-mikan`
-- `gd-layups`
+- `gd-buildup` — DONE d3128a4
+- `gd-pound` — DONE c567e78
+- `gd-combo` — DONE cf996f1
+- `gd-mikan` — DONE f489d94
+- `gd-layups` — DONE b05bfe3
 
 ### Chunk 12 — Phase C · Dani Ross · prompt queue
 
