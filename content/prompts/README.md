@@ -102,3 +102,17 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 51 | [Layup lines](gd-layups.md) | `gd-layups` | Ball and hoop | generic |done |
 | 52 | [Form shooting](gd-form.md) | `gd-form` | Ball and hoop | generic |done |
 | 53 | [Spot-up shots](gd-spot.md) | `gd-spot` | Ball and hoop | generic |done |
+
+## Phase D — playbook drills
+
+Playbook-only drills have no prompt in the original queue; each chunk's prompts are written from the drill's `how`/`cue`/`equip` fields in its playbook `drills.json`, in the same format as above, and committed before generation. Coach is assigned by playbook (speed + first-step → Dani Ross, vertical + strength → Maya Cole, conditioning → Theo Banks, mobility + prevention → Lena Ortiz, defense → Nia Brooks). Order follows `content/production-plan.md`, safest first inside each coach group.
+
+### Chunk 14 — Phase D · Dani Ross · speed playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| D1 | [Standing gate openers](sp-gate.md) | `sp-gate` | In place, no equipment | Dani Ross | |
+| D2 | [High-knee run](sp-highknee.md) | `sp-highknee` | In place, no equipment | Dani Ross | |
+| D3 | [Line scissors](sp-scissors.md) | `sp-scissors` | In place, no equipment | Dani Ross | |
+| D4 | [Travelling line hops](sp-linetravel.md) | `sp-linetravel` | No equipment, moves a few metres | Dani Ross | |
+| D5 | [Half-turn line hops](sp-180.md) | `sp-180` | No equipment, moves a few metres | Dani Ross | |
