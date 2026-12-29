@@ -1,0 +1,21 @@
+{
+  "id": "sp-hexagon",
+  "title": "Hexagon hops",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Picture a hexagon around you, about 60 cm per side.",
+    "Hop over each side and back to the middle.",
+    "Face the same way the whole time."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Hops out and back over all six sides of the lime hexagon, facing camera throughout, soft two-foot landings, ends tall in the middle; fixed front view.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 12
+}
