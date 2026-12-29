@@ -116,3 +116,13 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | D3 | [Line scissors](sp-scissors.md) | `sp-scissors` | In place, no equipment | Dani Ross |done |
 | D4 | [Travelling line hops](sp-linetravel.md) | `sp-linetravel` | No equipment, moves a few metres | Dani Ross |done |
 | D5 | [Half-turn line hops](sp-180.md) | `sp-180` | No equipment, moves a few metres | Dani Ross |done |
+
+### Chunk 15 — Phase D · Dani Ross · speed playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| D6 | [Hexagon hops](sp-hexagon.md) | `sp-hexagon` | In place, no equipment | Dani Ross | |
+| D7 | [Carioca](sp-carioca.md) | `sp-carioca` | No equipment, moves a few metres | Dani Ross | |
+| D8 | [Skips, forward and sideways](sp-skips.md) | `sp-skips` | No equipment, moves a few metres | Dani Ross | |
+| D9 | [Three-quarter strides](sp-stride.md) | `sp-stride` | Court, running | Dani Ross | |
+| D10 | [Flying 10s](sp-fly.md) | `sp-fly` | Court, sprint | Dani Ross | |
