@@ -1,0 +1,20 @@
+{
+  "id": "sp-34court",
+  "title": "Three-quarter court sprint",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Start with one foot on the baseline.",
+    "Sprint through the far free-throw line.",
+    "Run past the line, never slow down before it."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Low sprinter's stance on the baseline, explosive acceleration, full speed through the far free-throw line without slowing, gradual ease-off past it, tall finish; fixed side view, plain dark walls with no lettering.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
