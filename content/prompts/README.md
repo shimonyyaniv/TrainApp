@@ -95,7 +95,7 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 44 | [Wall sit](wallsit.md) | `wallsit` | Needs a prop | generic |done |
 | 45 | [Jab step & go](jabgo.md) | `jabgo` | Ball | Dani Ross |done |
 | 46 | [Rip-through first step](rip.md) | `rip` | Ball | Dani Ross |done |
-| 47 | [Pound dribbles](gd-pound.md) | `gd-pound` | Ball | generic |  |
+| 47 | [Pound dribbles](gd-pound.md) | `gd-pound` | Ball | generic |done |
 | 48 | [Combo moves](gd-combo.md) | `gd-combo` | Ball | generic |  |
 | 49 | [Repeated rim touches](rimtouch.md) | `rimtouch` | Ball and hoop | generic |done |
 | 50 | [Mikan drill](gd-mikan.md) | `gd-mikan` | Ball and hoop | generic |  |
