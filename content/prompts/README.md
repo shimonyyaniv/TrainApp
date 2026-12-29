@@ -99,6 +99,6 @@ In-place drills with no equipment first (easiest to loop, used most), then short
 | 48 | [Combo moves](gd-combo.md) | `gd-combo` | Ball | generic |done |
 | 49 | [Repeated rim touches](rimtouch.md) | `rimtouch` | Ball and hoop | generic |done |
 | 50 | [Mikan drill](gd-mikan.md) | `gd-mikan` | Ball and hoop | generic |done |
-| 51 | [Layup lines](gd-layups.md) | `gd-layups` | Ball and hoop | generic |  |
+| 51 | [Layup lines](gd-layups.md) | `gd-layups` | Ball and hoop | generic |done |
 | 52 | [Form shooting](gd-form.md) | `gd-form` | Ball and hoop | generic |  |
 | 53 | [Spot-up shots](gd-spot.md) | `gd-spot` | Ball and hoop | generic |  |

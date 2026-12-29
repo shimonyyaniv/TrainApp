@@ -1,0 +1,21 @@
+{
+  "id": "gd-layups",
+  "title": "Layup lines",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks, ball bounces and short breaths, no music, no speech",
+  "cues": [
+    "Two dribbles from the wing, finish with the outside hand",
+    "Right side, then left side",
+    "Easy pace, focus on footwork"
+  ],
+  "notes": "Made in Muse on 2026-12-29. Two dribbles from the right wing, outside (right) hand layup finish; then from the left wing with the left hand; easy pace, correct footwork, both finishes through the hoop; fixed three-quarter view from the baseline corner.",
+  "source": "Muse, coach from content/coach/reference.webp",
+  "repsInVideo": 2
+}
