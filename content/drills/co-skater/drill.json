@@ -1,0 +1,20 @@
+{
+  "id": "co-skater",
+  "title": "Speed skaters",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "theo-banks",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and breathing, no music, no speech",
+  "cues": [
+    "Step wide to one side.",
+    "Sweep the other leg behind you.",
+    "Low hips, quick rhythm."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Wide alternating skater bounds, trailing leg swept behind, low hips, quick rhythm, opposite arm swing; fixed front view, stopwatch click + double chest tap finish.",
+  "source": "Muse, coach from content/coach/theo-banks/reference.webp"
+}
