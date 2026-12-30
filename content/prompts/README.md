@@ -199,3 +199,13 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | M18 | [Jump and reach](ju-reach.md) | `ju-reach` | Power, wall | Maya Cole | |
 | M19 | [Side cone jumps](ju-latcone.md) | `ju-latcone` | Power, cones | Maya Cole | |
 | M20 | [Forward cone jumps](ju-fwdcone.md) | `ju-fwdcone` | Power, cones | Maya Cole | |
+
+### MVP-5 — Phase D · Theo Banks · conditioning playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| M21 | [Movement warm-up](co-loco.md) | `co-loco` | Warmup, court | Theo Banks | |
+| M22 | [Jump rope](co-rope.md) | `co-rope` | Warmup, rope | Theo Banks | |
+| M23 | [15 on, 15 off](co-1515.md) | `co-1515` | Interval, court | Theo Banks | |
+| M24 | [17 on, 17 off](co-1717.md) | `co-1717` | Interval, court | Theo Banks | |
+| M25 | [9 on, 18 off](co-918.md) | `co-918` | Interval, court | Theo Banks | |
