@@ -177,3 +177,14 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | M8 | [Half-kneeling hip flexor stretch](mo-hipflex.md) | `mo-hipflex` | Hip, floor work | Lena Ortiz done |
 | M9 | [90-90 hip stretch](mo-9090.md) | `mo-9090` | Hip, floor work | Lena Ortiz done |
 | M10 | [Seated hip switches](mo-shinbox.md) | `mo-shinbox` | Hip, floor work | Lena Ortiz done |
+
+
+### MVP-3 — Phase D · Nia Brooks · defense playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| M11 | [Stance hold](de-stance.md) | `de-stance` | Stance, no equipment | Nia Brooks | |
+| M12 | [Lateral push, one step](de-pushbreak.md) | `de-pushbreak` | Stance, no equipment | Nia Brooks | |
+| M13 | [Stance and chop](de-feet.md) | `de-feet` | Stance, no equipment | Nia Brooks | |
+| M14 | [Lane slides](de-lane.md) | `de-lane` | Slide, no equipment | Nia Brooks | |
+| M15 | [Hip turns](de-hipturn.md) | `de-hipturn` | Recover, no equipment | Nia Brooks | |
