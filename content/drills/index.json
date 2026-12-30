@@ -96,6 +96,7 @@
     "ju-pause",
     "ju-reach",
     "ju-fwdcone",
-    "ju-stepstretch"
+    "ju-stepstretch",
+    "ju-latcone"
   ]
 }
