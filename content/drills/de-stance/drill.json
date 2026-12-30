@@ -1,0 +1,20 @@
+{
+  "id": "de-stance",
+  "title": "Stance hold",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "nia-brooks",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker squeaks and breathing, no music, no speech",
+  "cues": [
+    "Feet wider than your shoulders, hips down, chest up.",
+    "Weight on the inside of your feet, hands out.",
+    "Hold it. Your head stays at the same height."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Drops into a wide low defensive stance, feet wider than shoulders, hips down, chest up, hands out and active, holds it still at a constant head height for most of the clip, floor slap with both hands, rises tall and points at camera; fixed front view.",
+  "source": "Muse, coach from content/coach/nia-brooks/reference.webp"
+}
