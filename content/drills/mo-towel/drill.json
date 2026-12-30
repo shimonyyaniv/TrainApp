@@ -1,0 +1,20 @@
+{
+  "id": "mo-towel",
+  "title": "Towel foot stretch",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "lena-ortiz",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Quiet breathing and soft floor sounds, no music, no speech",
+  "cues": [
+    "Sit with one leg straight.",
+    "Loop a towel around the ball of your foot.",
+    "Pull gently toward you. Switch halfway."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Seated towel looped around the ball of the straight foot with a gentle pull toward the shin, switches legs halfway, tall calm torso; fixed front three-quarter view, hand-on-ribs breath and soft nod finish.",
+  "source": "Muse, coach from content/coach/lena-ortiz/reference.webp"
+}
