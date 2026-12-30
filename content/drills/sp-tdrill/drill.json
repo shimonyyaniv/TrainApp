@@ -1,0 +1,20 @@
+{
+  "id": "sp-tdrill",
+  "title": "T drill",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Set four cones in a T, 10 m up and 5 m to each side.",
+    "Sprint up, shuffle left, shuffle all the way right, shuffle back.",
+    "Backpedal to the start. Never cross your feet."
+  ],
+  "notes": "Made in Muse on 2026-12-29. T scaled down for the 8 s clip (about 5 m up, 2.5 m each side), one full rep. Sprint up the stem, shuffle left, shuffle all the way right, shuffle back to centre (feet never cross), low backpedal to the start facing forward, tall finish with nod; fixed elevated three-quarter view, plain dark walls.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
