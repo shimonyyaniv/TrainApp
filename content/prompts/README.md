@@ -146,3 +146,13 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | D18 | [Run to daylight](sp-daylight.md) | `sp-daylight` | Court, cut | Dani Ross |done |
 | D19 | [Get past](sp-getpast.md) | `sp-getpast` | Space, cut | Dani Ross |done |
 | D20 | [Plant and cut run](sp-plantcut.md) | `sp-plantcut` | Court, cut | Dani Ross |done |
+
+### Chunk 18 — Phase D · Dani Ross · speed playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| D21 | [Sprint and stick](sp-stick.md) | `sp-stick` | Space, brake | Dani Ross | |
+| D22 | [Quick forward and back](sp-quickfb.md) | `sp-quickfb` | Space, brake | Dani Ross | |
+| D23 | [5-10-5 shuttle](sp-5105.md) | `sp-5105` | Cones, shuttle | Dani Ross | |
+| D24 | [T drill](sp-tdrill.md) | `sp-tdrill` | Cones, shuttle | Dani Ross | |
+| D25 | [Illinois run](sp-illinois.md) | `sp-illinois` | Cones, shuttle | Dani Ross | |
