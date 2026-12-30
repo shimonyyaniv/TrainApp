@@ -26,7 +26,7 @@ Written 25 December 2026. Covers every remaining drill clip, the Dani Ross motiv
 Pulled forward by Yaniv's approval on 29 December 2026. These 7 chunks run first, before the original order resumes at Chunk 19 afterwards. They are pulled forward from plan chunks 21, 31–32, 38–39, 53–54.
 
 - MVP-1 · Theo Banks (conditioning playbook): co-shadowrope (DONE 1d7b67b), co-burpee (DONE 42cacfb), co-skater (DONE 047889c), co-shadowgame (DONE 6b8834b), co-walk (DONE ce8765f) — COMPLETE 2026-12-30 (MVP-1 finished in the follow-up run: 2 generations used of 6, no re-rolls; co-walk minor caveat: camera angle shifts slightly at the finish), index 83, Phase D 30/224
-- MVP-2 · Lena Ortiz (mobility playbook): mo-towel (DONE b6b904c), mo-toecurl (PARKED — model_overloaded, retry next run), mo-hipflex (DONE 1b6006b), mo-9090 (PARKED — model_overloaded, retry next run), mo-shinbox (DONE a613ef3) — PARTIAL 2026-12-30 (6 generations used of 6, 1 re-roll on mo-towel), index 86, Phase D 33/224
+- MVP-2 · Lena Ortiz (mobility playbook): mo-towel (DONE b6b904c), mo-toecurl (DONE 1d5d8ed), mo-hipflex (DONE 1b6006b), mo-9090 (DONE ce5473d), mo-shinbox (DONE a613ef3) — COMPLETE 2026-12-30 (MVP-2 finished in the follow-up run: 2 generations used of 6, no re-rolls; the 2 drills parked on model_overloaded in the first MVP-2 run were generated fresh), index 88, Phase D 35/224
 - MVP-3 · Nia Brooks (defense playbook): de-stance, de-pushbreak, de-feet, de-lane, de-hipturn
 - MVP-4 · Maya Cole (vertical playbook): ju-pause, ju-stepstretch, ju-reach, ju-latcone, ju-fwdcone
 - MVP-5 · Theo Banks (conditioning): co-loco, co-rope, co-1515, co-1717, co-918
