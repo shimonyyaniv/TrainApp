@@ -1,0 +1,20 @@
+{
+  "id": "sp-5105",
+  "title": "5-10-5 shuttle",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Three cones in a line, 5 m apart. Start at the middle one.",
+    "Sprint 5 m, touch, turn and sprint 10 m, touch.",
+    "Finish through the middle. Turn low, push off the outside foot."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Cones scaled to about 2.5 m apart for the 8 s clip, one full rep. Low start at the middle cone, sprint and low hand-touch at the first cone, low turn off the outside foot, full-length sprint and touch at the far cone, low turn, sprint back through the middle, tall finish with nod; fixed side view, plain dark walls.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
