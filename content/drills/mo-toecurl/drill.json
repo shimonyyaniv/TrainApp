@@ -1,0 +1,20 @@
+{
+  "id": "mo-toecurl",
+  "title": "Towel toe curls",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "lena-ortiz",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Quiet breathing and soft floor sounds, no music, no speech",
+  "cues": [
+    "Sit with a towel flat on the floor.",
+    "Scrunch it toward you with your toes.",
+    "Push it back out. Switch feet."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Seated with a plain light towel flat under one bare foot, slow toe-curl scrunches gathering the fabric, pushes it back out flat, switches feet halfway, ends seated tall with hand-on-ribs breath and soft nod; fixed front three-quarter view angled slightly down, feet and towel clearly visible.",
+  "source": "Muse, coach from content/coach/lena-ortiz/reference.webp"
+}
