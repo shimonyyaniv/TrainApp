@@ -1,0 +1,21 @@
+{
+  "id": "ju-stepstretch",
+  "title": "Alternate-leg push-off",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "maya-cole",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker squeaks and short breaths, no music, no speech",
+  "cues": [
+    "One foot on a low box, one on the floor",
+    "Push off and switch feet in the air",
+    "Stay tall and light"
+  ],
+  "notes": "Made in Muse on 2026-12-30. One foot on a low black box, one on the floor, pushes off and switches feet in the air, staying tall and light with soft landings, about 6 alternating switches; fixed front view, signature palm-down finish.",
+  "source": "Muse, coach from content/coach/maya-cole/reference.webp",
+  "repsInVideo": 6
+}
