@@ -187,4 +187,4 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | M12 | [Lateral push, one step](de-pushbreak.md) | `de-pushbreak` | Stance, no equipment | Nia Brooks done |
 | M13 | [Stance and chop](de-feet.md) | `de-feet` | Stance, no equipment | Nia Brooks done |
 | M14 | [Lane slides](de-lane.md) | `de-lane` | Slide, no equipment | Nia Brooks | |
-| M15 | [Hip turns](de-hipturn.md) | `de-hipturn` | Recover, no equipment | Nia Brooks | |
+| M15 | [Hip turns](de-hipturn.md) | `de-hipturn` | Recover, no equipment | Nia Brooks done |
