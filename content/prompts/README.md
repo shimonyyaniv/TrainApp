@@ -174,6 +174,6 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 |---|---|---|---|---|---|
 | M6 | [Towel foot stretch](mo-towel.md) | `mo-towel` | Ankle, floor work | Lena Ortiz done |
 | M7 | [Towel toe curls](mo-toecurl.md) | `mo-toecurl` | Ankle, floor work | Lena Ortiz | |
-| M8 | [Half-kneeling hip flexor stretch](mo-hipflex.md) | `mo-hipflex` | Hip, floor work | Lena Ortiz | |
+| M8 | [Half-kneeling hip flexor stretch](mo-hipflex.md) | `mo-hipflex` | Hip, floor work | Lena Ortiz done |
 | M9 | [90-90 hip stretch](mo-9090.md) | `mo-9090` | Hip, floor work | Lena Ortiz | |
 | M10 | [Seated hip switches](mo-shinbox.md) | `mo-shinbox` | Hip, floor work | Lena Ortiz | |
