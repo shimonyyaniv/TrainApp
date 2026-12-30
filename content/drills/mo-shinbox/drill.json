@@ -1,0 +1,20 @@
+{
+  "id": "mo-shinbox",
+  "title": "Seated hip switches",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "lena-ortiz",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Quiet breathing and soft floor sounds, no music, no speech",
+  "cues": [
+    "Sit tall, feet wide, knees bent.",
+    "Drop both knees to one side, then the other.",
+    "Use your hands behind you if you need to."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Seated tall with feet wide and hands behind for support, slow shin-box switches dropping both knees to one side then the other, torso staying tall; fixed front view, hand-on-ribs breath and soft nod finish.",
+  "source": "Muse, coach from content/coach/lena-ortiz/reference.webp"
+}
