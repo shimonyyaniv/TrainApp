@@ -1,0 +1,20 @@
+{
+  "id": "co-burpee",
+  "title": "Burpees",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "theo-banks",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and breathing, no music, no speech",
+  "cues": [
+    "Hands down, jump your feet back to a plank.",
+    "Jump your feet in and stand.",
+    "Small jump at the top. Smooth, not sloppy."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Hands down, feet back to plank, feet in, stand with small jump at top, about 3 smooth reps (plank shown in profile), stopwatch click + double chest tap finish.",
+  "source": "Muse, coach from content/coach/theo-banks/reference.webp"
+}
