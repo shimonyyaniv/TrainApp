@@ -151,7 +151,7 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 
 | # | Drill | id | Group | Coach | Clip |
 |---|---|---|---|---|---|
-| D21 | [Sprint and stick](sp-stick.md) | `sp-stick` | Space, brake | Dani Ross | |
+| D21 | [Sprint and stick](sp-stick.md) | `sp-stick` | Space, brake | Dani Ross done |
 | D22 | [Quick forward and back](sp-quickfb.md) | `sp-quickfb` | Space, brake | Dani Ross | |
 | D23 | [5-10-5 shuttle](sp-5105.md) | `sp-5105` | Cones, shuttle | Dani Ross | |
 | D24 | [T drill](sp-tdrill.md) | `sp-tdrill` | Cones, shuttle | Dani Ross | |

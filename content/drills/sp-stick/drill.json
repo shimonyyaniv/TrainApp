@@ -1,0 +1,20 @@
+{
+  "id": "sp-stick",
+  "title": "Sprint and stick",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Sprint 5 m.",
+    "Drop your hips and stop in 2 or 3 short steps.",
+    "Freeze in your stance for 2 seconds, knees over toes."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Sprint in profile across the frame, hip-drop brake in short choppy steps into a low athletic freeze (knees over toes, chest up, held), stands tall, walks back, nod; fixed side view, plain dark walls.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
