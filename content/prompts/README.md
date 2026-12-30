@@ -156,3 +156,14 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | D23 | [5-10-5 shuttle](sp-5105.md) | `sp-5105` | Cones, shuttle | Dani Ross done |
 | D24 | [T drill](sp-tdrill.md) | `sp-tdrill` | Cones, shuttle | Dani Ross done |
 | D25 | [Illinois run](sp-illinois.md) | `sp-illinois` | Cones, shuttle | Dani Ross done |
+
+### MVP-1 — Phase D · Theo Banks · conditioning playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| M1 | [Shadow rope](co-shadowrope.md) | `co-shadowrope` | Warmup, no equipment | Theo Banks | |
+| M2 | [Burpees](co-burpee.md) | `co-burpee` | Circuit, no equipment | Theo Banks | |
+| M3 | [Speed skaters](co-skater.md) | `co-skater` | Circuit, no equipment | Theo Banks | |
+| M4 | [Shadow game](co-shadowgame.md) | `co-shadowgame` | Circuit, no equipment | Theo Banks | |
+| M5 | [Recovery walk](co-walk.md) | `co-walk` | Easy, no equipment | Theo Banks | |
+
