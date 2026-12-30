@@ -186,13 +186,15 @@ Ordered inside each coach group by equipment risk from `drills.json`: no equipme
 - Prompts pushed first: 19089e9. 6 generations used of 6 (5 drills + 1 spare re-roll on sp-getpast: first take had faint wall lettering in the finish frames; re-roll clean, plain walls throughout). Nothing parked.
 - Phase D progress: 20/224. Index now 73 drills total.
 
-### Chunk 18 — Phase D · Dani Ross · playbook drills
+### Chunk 18 — Phase D · Dani Ross · playbook drills — DONE 2026-12-29
 
-- `sp-stick`
-- `sp-quickfb`
-- `sp-5105`
-- `sp-tdrill`
-- `sp-illinois`
+- `sp-stick` — DONE 23c1e8e
+- `sp-quickfb` — DONE 6dece05
+- `sp-5105` — DONE 98af5f8
+- `sp-tdrill` — DONE cad60a0
+- `sp-illinois` — DONE 4c95d84
+- Prompts pushed first: 3929538. 5 generations used of 6 (one per drill), spare re-roll NOT used. Nothing parked. Multi-station drills scaled down to fit the 8 s clip (noted in each prompt).
+- Phase D progress: 25/224. Index now 78 drills total.
 
 ### Chunk 19 — Phase D · Dani Ross · playbook drills
 
