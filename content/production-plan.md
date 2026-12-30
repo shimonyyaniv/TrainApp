@@ -21,6 +21,18 @@ Written 25 December 2026. Covers every remaining drill clip, the Dani Ross motiv
 | Base generations (drills 268 + motivation 2 + intros 5) | 275 |
 | **Chunks / sessions (5 clips + 1 buffer each)** | **58** |
 
+## MVP order (29 Dec 2026)
+
+Pulled forward by Yaniv's approval on 29 December 2026. These 7 chunks run first, before the original order resumes at Chunk 19 afterwards. They are pulled forward from plan chunks 21, 31–32, 38–39, 53–54.
+
+- MVP-1 · Theo Banks (conditioning playbook): co-shadowrope, co-burpee, co-skater, co-shadowgame, co-walk
+- MVP-2 · Lena Ortiz (mobility playbook): mo-towel, mo-toecurl, mo-hipflex, mo-9090, mo-shinbox
+- MVP-3 · Nia Brooks (defense playbook): de-stance, de-pushbreak, de-feet, de-lane, de-hipturn
+- MVP-4 · Maya Cole (vertical playbook): ju-pause, ju-stepstretch, ju-reach, ju-latcone, ju-fwdcone
+- MVP-5 · Theo Banks (conditioning): co-loco, co-rope, co-1515, co-1717, co-918
+- MVP-6 · Lena Ortiz (mobility): mo-elbowinstep, mo-legcross, mo-straddle, mo-kneechest, mo-deepsquat
+- MVP-7 · Nia Brooks (defense): de-arrows, de-walltap, de-push, de-paint, de-zigzag
+
 ## Per-chunk workflow (every chunk, every session)
 
 1. Pull `main` first (`pull --rebase` before every commit; Claude pushes to this repo too — never force-push).
