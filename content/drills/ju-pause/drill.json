@@ -1,0 +1,21 @@
+{
+  "id": "ju-pause",
+  "title": "Pause squat jump",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "maya-cole",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Sink into a half squat and hold it 3 seconds",
+    "Jump straight up with no extra dip",
+    "This builds power without the bounce"
+  ],
+  "notes": "Made in Muse on 2026-12-30. Sinks into a half squat, hips back, chest up, knees over toes, arms swung back, holds completely still, then jumps straight up explosively with no extra dip, arms reaching high, lands soft on both feet in the same spot. 2 reps; fixed side view, signature palm-down finish.",
+  "source": "Muse, coach from content/coach/maya-cole/reference.webp",
+  "repsInVideo": 2
+}
