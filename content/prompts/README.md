@@ -167,3 +167,13 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | M4 | [Shadow game](co-shadowgame.md) | `co-shadowgame` | Circuit, no equipment | Theo Banks done |
 | M5 | [Recovery walk](co-walk.md) | `co-walk` | Easy, no equipment | Theo Banks done |
 
+
+### MVP-2 — Phase D · Lena Ortiz · mobility playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| M6 | [Towel foot stretch](mo-towel.md) | `mo-towel` | Ankle, floor work | Lena Ortiz | |
+| M7 | [Towel toe curls](mo-toecurl.md) | `mo-toecurl` | Ankle, floor work | Lena Ortiz | |
+| M8 | [Half-kneeling hip flexor stretch](mo-hipflex.md) | `mo-hipflex` | Hip, floor work | Lena Ortiz | |
+| M9 | [90-90 hip stretch](mo-9090.md) | `mo-9090` | Hip, floor work | Lena Ortiz | |
+| M10 | [Seated hip switches](mo-shinbox.md) | `mo-shinbox` | Hip, floor work | Lena Ortiz | |
