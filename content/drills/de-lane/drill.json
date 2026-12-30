@@ -1,0 +1,21 @@
+{
+  "id": "de-lane",
+  "title": "Lane slides",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "nia-brooks",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker squeaks and breathing, no music, no speech",
+  "cues": [
+    "Start with your outside foot on the lane line.",
+    "Slide across, touch the other line with your foot and go back.",
+    "Count your touches. Do not cross your feet."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Low wide defensive stance inside the lane, fast lateral slides across touching each lane line with the outside foot, about 4 touches, feet never cross, head level, chest facing camera, floor slap, rises tall and points at camera; fixed front view.",
+  "source": "Muse, coach from content/coach/nia-brooks/reference.webp",
+  "repsInVideo": 4
+}
