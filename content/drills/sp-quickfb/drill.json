@@ -1,0 +1,20 @@
+{
+  "id": "sp-quickfb",
+  "title": "Quick forward and back",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Run hard for 10 m, then stop with bent knees and hips.",
+    "Backpedal 5 m on the balls of your feet.",
+    "Sprint forward again."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Distances scaled down for the 8 s clip (about 5 m out, 3 m back). Sprint in profile, sharp low stop, immediate low backpedal on the balls of the feet facing the way he came (no turn, no crossed feet), second sprint through, tall finish with nod; fixed side view, plain dark walls.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
