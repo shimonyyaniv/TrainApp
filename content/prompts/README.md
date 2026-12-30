@@ -155,4 +155,4 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | D22 | [Quick forward and back](sp-quickfb.md) | `sp-quickfb` | Space, brake | Dani Ross done |
 | D23 | [5-10-5 shuttle](sp-5105.md) | `sp-5105` | Cones, shuttle | Dani Ross done |
 | D24 | [T drill](sp-tdrill.md) | `sp-tdrill` | Cones, shuttle | Dani Ross done |
-| D25 | [Illinois run](sp-illinois.md) | `sp-illinois` | Cones, shuttle | Dani Ross | |
+| D25 | [Illinois run](sp-illinois.md) | `sp-illinois` | Cones, shuttle | Dani Ross done |

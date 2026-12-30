@@ -1,0 +1,20 @@
+{
+  "id": "sp-illinois",
+  "title": "Illinois run",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "dani-ross",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Sprint 10 m, turn and come back to the middle.",
+    "Weave through four cones, up and back.",
+    "Sprint up and home again."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Course scaled to about 5 m for the 8 s clip, one full rep of the pattern. Sprint the length, low turn, sprint back to the middle, weave up and back through the four centre cones, sprint up the side and home, tall finish with nod; fixed elevated three-quarter view, plain dark walls. Floor reads black rather than wood - cosmetic variation within the dark-court norm.",
+  "source": "Muse, coach from content/coach/reference.webp"
+}
