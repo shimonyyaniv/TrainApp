@@ -161,7 +161,7 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 
 | # | Drill | id | Group | Coach | Clip |
 |---|---|---|---|---|---|
-| M1 | [Shadow rope](co-shadowrope.md) | `co-shadowrope` | Warmup, no equipment | Theo Banks | |
+| M1 | [Shadow rope](co-shadowrope.md) | `co-shadowrope` | Warmup, no equipment | Theo Banks done |
 | M2 | [Burpees](co-burpee.md) | `co-burpee` | Circuit, no equipment | Theo Banks | |
 | M3 | [Speed skaters](co-skater.md) | `co-skater` | Circuit, no equipment | Theo Banks | |
 | M4 | [Shadow game](co-shadowgame.md) | `co-shadowgame` | Circuit, no equipment | Theo Banks | |

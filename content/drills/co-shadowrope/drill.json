@@ -1,0 +1,20 @@
+{
+  "id": "co-shadowrope",
+  "title": "Shadow rope",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "theo-banks",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and breathing, no music, no speech",
+  "cues": [
+    "No rope needed. Turn your wrists as if you had one.",
+    "Small, quick jumps.",
+    "Stay tall and relaxed."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Small quick wrist circles with small two-foot bounces on the balls of the feet, tall and relaxed, no rope; fixed front view, stopwatch click + double chest tap finish.",
+  "source": "Muse, coach from content/coach/theo-banks/reference.webp"
+}
