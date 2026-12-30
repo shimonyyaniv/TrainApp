@@ -188,3 +188,14 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | M13 | [Stance and chop](de-feet.md) | `de-feet` | Stance, no equipment | Nia Brooks done |
 | M14 | [Lane slides](de-lane.md) | `de-lane` | Slide, no equipment | Nia Brooks done |
 | M15 | [Hip turns](de-hipturn.md) | `de-hipturn` | Recover, no equipment | Nia Brooks done |
+
+
+### MVP-4 — Phase D · Maya Cole · vertical playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| M16 | [Pause squat jump](ju-pause.md) | `ju-pause` | Power, no equipment | Maya Cole | |
+| M17 | [Alternate-leg push-off](ju-stepstretch.md) | `ju-stepstretch` | Warmup, low box | Maya Cole | |
+| M18 | [Jump and reach](ju-reach.md) | `ju-reach` | Power, wall | Maya Cole | |
+| M19 | [Side cone jumps](ju-latcone.md) | `ju-latcone` | Power, cones | Maya Cole | |
+| M20 | [Forward cone jumps](ju-fwdcone.md) | `ju-fwdcone` | Power, cones | Maya Cole | |
