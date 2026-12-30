@@ -25,7 +25,7 @@ Written 25 December 2026. Covers every remaining drill clip, the Dani Ross motiv
 
 Pulled forward by Yaniv's approval on 29 December 2026. These 7 chunks run first, before the original order resumes at Chunk 19 afterwards. They are pulled forward from plan chunks 21, 31–32, 38–39, 53–54.
 
-- MVP-1 · Theo Banks (conditioning playbook): co-shadowrope, co-burpee, co-skater, co-shadowgame, co-walk
+- MVP-1 · Theo Banks (conditioning playbook): co-shadowrope (DONE 1d7b67b), co-burpee (DONE 42cacfb), co-skater (DONE 047889c), co-shadowgame (PARKED — generation model_overloaded, retry next run), co-walk (PARKED — generation model_overloaded, retry next run) — PARTIAL 2026-12-29, 6/6 generations used, index 81, Phase D 28/224
 - MVP-2 · Lena Ortiz (mobility playbook): mo-towel, mo-toecurl, mo-hipflex, mo-9090, mo-shinbox
 - MVP-3 · Nia Brooks (defense playbook): de-stance, de-pushbreak, de-feet, de-lane, de-hipturn
 - MVP-4 · Maya Cole (vertical playbook): ju-pause, ju-stepstretch, ju-reach, ju-latcone, ju-fwdcone
