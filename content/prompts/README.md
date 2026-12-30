@@ -165,5 +165,5 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | M2 | [Burpees](co-burpee.md) | `co-burpee` | Circuit, no equipment | Theo Banks done |
 | M3 | [Speed skaters](co-skater.md) | `co-skater` | Circuit, no equipment | Theo Banks done |
 | M4 | [Shadow game](co-shadowgame.md) | `co-shadowgame` | Circuit, no equipment | Theo Banks done |
-| M5 | [Recovery walk](co-walk.md) | `co-walk` | Easy, no equipment | Theo Banks | |
+| M5 | [Recovery walk](co-walk.md) | `co-walk` | Easy, no equipment | Theo Banks done |
 

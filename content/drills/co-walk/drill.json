@@ -1,0 +1,20 @@
+{
+  "id": "co-walk",
+  "title": "Recovery walk",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "theo-banks",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and breathing, no music, no speech",
+  "cues": [
+    "Walk slowly after your last hard set.",
+    "In through the nose, long breath out.",
+    "Keep going until your breathing is calm."
+  ],
+  "notes": "Made in Muse on 2026-12-29. Slow calm recovery walk across and back, relaxed arms, long exhales; fixed side view, stopwatch click + double chest tap finish.",
+  "source": "Muse, coach from content/coach/theo-banks/reference.webp"
+}
