@@ -1,0 +1,21 @@
+{
+  "id": "ju-fwdcone",
+  "title": "Forward cone jumps",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "maya-cole",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and short breaths, no music, no speech",
+  "cues": [
+    "Line up 4 low cones about 1 m apart",
+    "Jump over each one, both feet together",
+    "Land soft and go again"
+  ],
+  "notes": "Made in Muse on 2026-12-30. Jumps forward over a line of low lime-green cones with both feet together, lands soft with knees over toes and goes straight into the next jump, walks back and finishes tall. Fixed side view, signature palm-down finish. Minor caveats: the line reads as 4 cones (the playbook count; the prompt had scaled it to 3) and the finger tape reads oversized in the jump frames.",
+  "source": "Muse, coach from content/coach/maya-cole/reference.webp",
+  "repsInVideo": 3
+}
