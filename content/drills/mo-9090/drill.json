@@ -1,0 +1,20 @@
+{
+  "id": "mo-9090",
+  "title": "90-90 hip stretch",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "lena-ortiz",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Quiet breathing and soft floor sounds, no music, no speech",
+  "cues": [
+    "Lie down with your calves on a bench or against a wall, hips and knees at 90\u00b0.",
+    "Cross one ankle over the other knee.",
+    "Relax and let the hip open. Switch sides."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Lies on her back with calves resting on a plain black bench, hips and knees at about 90 degrees, crosses one ankle over the opposite knee in a relaxed figure-four, switches sides halfway, never forces the knee down, ends seated tall with hand-on-ribs breath and soft nod; fixed side three-quarter low view.",
+  "source": "Muse, coach from content/coach/lena-ortiz/reference.webp"
+}
