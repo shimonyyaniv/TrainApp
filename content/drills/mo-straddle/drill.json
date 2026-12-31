@@ -1,0 +1,20 @@
+{
+  "id": "mo-straddle",
+  "title": "Side straddle",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "lena-ortiz",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Quiet breathing and soft floor sounds, no music, no speech",
+  "cues": [
+    "Sit with your legs wide.",
+    "Lean over one leg with a long back.",
+    "Then the other, then the middle."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Seated wide straddle, long-back lean over each leg then toward the middle, slow and never bouncing; fixed front view, seated hand-on-ribs breath and soft nod finish. Minor caveat: a plain wristwatch is visible in some frames.",
+  "source": "Muse, coach from content/coach/lena-ortiz/reference.webp"
+}
