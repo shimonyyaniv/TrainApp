@@ -30,7 +30,7 @@ Pulled forward by Yaniv's approval on 29 December 2026. These 7 chunks run first
 - MVP-3 · Nia Brooks (defense playbook): de-stance (DONE 47c270e), de-pushbreak (DONE cfd8fc7), de-feet (DONE f7645f3), de-lane (DONE 69ce866), de-hipturn (DONE feaff8e) — COMPLETE 2026-12-30 (MVP-3 finished in the follow-up run: 1 generation used of 6, no re-rolls; de-lane was generated fresh after 2 earlier model_overloaded failures), index 93, Phase D 40/224
 - MVP-4 · Maya Cole (vertical playbook): ju-pause (DONE 41bcb57), ju-stepstretch (DONE 172d728), ju-reach (DONE d300e2a), ju-latcone (DONE a892cdc), ju-fwdcone (DONE 4a278bd) — COMPLETE 2026-12-30 (MVP-4 finished in the follow-up run: 2 generations used of 6, no re-rolls; the 2 drills parked on model_overloaded in the partial run were generated fresh and QC-passed), index 98, Phase D 45/224
 - MVP-5 · Theo Banks (conditioning): co-loco, co-rope, co-1515, co-1717, co-918 — COMPLETE 2026-12-30 (prompts 4ab7b5d; after 8 blocked runs on model_overloaded, ninth run delivered all 5 in 5 generations, spare unused: co-loco c85d8ed, co-rope 4678dc7, co-1515 667f874, co-1717 fe4d70d, co-918 5ac31ac)
-- MVP-6 · Lena Ortiz (mobility): mo-elbowinstep, mo-legcross, mo-straddle, mo-kneechest, mo-deepsquat
+- MVP-6 · Lena Ortiz (mobility): mo-elbowinstep (DONE 919e230), mo-legcross (DONE 9224967), mo-straddle (DONE bda1849), mo-kneechest (DONE bbe14a9), mo-deepsquat (DONE b9c8571) — COMPLETE 2026-12-30 (prompts 0dc0661; 5 generations used of 6, spare unused, nothing parked), index 108, Phase D 55/224
 - MVP-7 · Nia Brooks (defense): de-arrows, de-walltap, de-push, de-paint, de-zigzag
 
 ## Per-chunk workflow (every chunk, every session)
