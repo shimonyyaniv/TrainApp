@@ -1,0 +1,20 @@
+{
+  "id": "co-rope",
+  "title": "Jump rope",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "theo-banks",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and breathing, no music, no speech",
+  "cues": [
+    "Small jumps, just clear the rope.",
+    "Turn it with your wrists.",
+    "Land soft on the balls of your feet."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Small wrist-turned two-foot jumps just clearing a plain black rope, soft ball-of-foot landings, steady rhythm; fixed front view, stopwatch click + double chest tap finish.",
+  "source": "Muse, coach from content/coach/theo-banks/reference.webp"
+}
