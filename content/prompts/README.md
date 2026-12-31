@@ -214,7 +214,7 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 
 | # | Drill | id | Group | Coach | Clip |
 |---|---|---|---|---|---|
-| M26 | [Lunge, elbow to instep](mo-elbowinstep.md) | `mo-elbowinstep` | Hip, floor work | Lena Ortiz | |
+| M26 | [Lunge, elbow to instep](mo-elbowinstep.md) | `mo-elbowinstep` | Hip, floor work | Lena Ortiz done |
 | M27 | [Leg crossover stretch](mo-legcross.md) | `mo-legcross` | Hip, floor work | Lena Ortiz | |
 | M28 | [Side straddle](mo-straddle.md) | `mo-straddle` | Hip, floor work | Lena Ortiz | |
 | M29 | [Knee to chest](mo-kneechest.md) | `mo-kneechest` | Hip, floor work | Lena Ortiz | |

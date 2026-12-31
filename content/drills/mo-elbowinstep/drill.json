@@ -1,0 +1,20 @@
+{
+  "id": "mo-elbowinstep",
+  "title": "Lunge, elbow to instep",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "lena-ortiz",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Quiet breathing and soft floor sounds, no music, no speech",
+  "cues": [
+    "Step into a long lunge.",
+    "Lower your elbow toward your front foot.",
+    "Hold 2 seconds, then switch legs."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Long lunge both sides, same-side elbow lowered toward inside of front foot, hands framing foot, hips sinking gently; fixed front three-quarter view, standing hand-on-ribs breath and soft nod finish.",
+  "source": "Muse, coach from content/coach/lena-ortiz/reference.webp"
+}
