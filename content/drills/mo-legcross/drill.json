@@ -1,0 +1,20 @@
+{
+  "id": "mo-legcross",
+  "title": "Leg crossover stretch",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "lena-ortiz",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Quiet breathing and soft floor sounds, no music, no speech",
+  "cues": [
+    "Lie on your back, arms wide.",
+    "Cross one leg over your body.",
+    "Both shoulders stay down. Breathe."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Supine arms wide, bent leg crossed over body both sides with shoulders down and head turned opposite, never forced; fixed front three-quarter view, seated hand-on-ribs breath and soft nod finish.",
+  "source": "Muse, coach from content/coach/lena-ortiz/reference.webp"
+}
