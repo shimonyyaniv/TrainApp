@@ -209,3 +209,13 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | M23 | [15 on, 15 off](co-1515.md) | `co-1515` | Interval, court | Theo Banks done |
 | M24 | [17 on, 17 off](co-1717.md) | `co-1717` | Interval, court | Theo Banks done |
 | M25 | [9 on, 18 off](co-918.md) | `co-918` | Interval, court | Theo Banks done |
+
+### MVP-6 — Phase D · Lena Ortiz · mobility playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| M26 | [Lunge, elbow to instep](mo-elbowinstep.md) | `mo-elbowinstep` | Hip, floor work | Lena Ortiz | |
+| M27 | [Leg crossover stretch](mo-legcross.md) | `mo-legcross` | Hip, floor work | Lena Ortiz | |
+| M28 | [Side straddle](mo-straddle.md) | `mo-straddle` | Hip, floor work | Lena Ortiz | |
+| M29 | [Knee to chest](mo-kneechest.md) | `mo-kneechest` | Hip, floor work | Lena Ortiz | |
+| M30 | [Deep squat hold](mo-deepsquat.md) | `mo-deepsquat` | Hip, floor work | Lena Ortiz | |
