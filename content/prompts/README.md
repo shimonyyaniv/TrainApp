@@ -204,7 +204,7 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 
 | # | Drill | id | Group | Coach | Clip |
 |---|---|---|---|---|---|
-| M21 | [Movement warm-up](co-loco.md) | `co-loco` | Warmup, court | Theo Banks | |
+| M21 | [Movement warm-up](co-loco.md) | `co-loco` | Warmup, court | Theo Banks done |
 | M22 | [Jump rope](co-rope.md) | `co-rope` | Warmup, rope | Theo Banks | |
 | M23 | [15 on, 15 off](co-1515.md) | `co-1515` | Interval, court | Theo Banks | |
 | M24 | [17 on, 17 off](co-1717.md) | `co-1717` | Interval, court | Theo Banks | |

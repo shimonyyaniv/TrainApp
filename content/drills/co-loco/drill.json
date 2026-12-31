@@ -1,0 +1,20 @@
+{
+  "id": "co-loco",
+  "title": "Movement warm-up",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "theo-banks",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and breathing, no music, no speech",
+  "cues": [
+    "Keep moving up and down the court at an easy pace.",
+    "Change every 18 seconds: jog, backpedal, skip, shuffle, hop.",
+    "No stopping. Finish warm, not tired."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Continuous easy warm-up sequence (jog, backpedal, shuffle, skip compressed into 8 s), relaxed, never stopping; fixed side view, stopwatch click + double chest tap finish.",
+  "source": "Muse, coach from content/coach/theo-banks/reference.webp"
+}
