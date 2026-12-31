@@ -1,0 +1,20 @@
+{
+  "id": "co-918",
+  "title": "9 on, 18 off",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "theo-banks",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Sneaker taps/squeaks and breathing, no music, no speech",
+  "cues": [
+    "Sprint nearly flat out for 9 seconds.",
+    "Walk for 18 seconds.",
+    "Stop the set if you slow down a lot."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Near-maximal sprint from a low ready stance, tall top-speed form, easing into recovery walk; fixed side view, stopwatch click + double chest tap finish.",
+  "source": "Muse, coach from content/coach/theo-banks/reference.webp"
+}
