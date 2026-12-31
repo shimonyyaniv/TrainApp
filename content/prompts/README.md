@@ -219,3 +219,13 @@ Playbook-only drills have no prompt in the original queue; each chunk's prompts 
 | M28 | [Side straddle](mo-straddle.md) | `mo-straddle` | Hip, floor work | Lena Ortiz done |
 | M29 | [Knee to chest](mo-kneechest.md) | `mo-kneechest` | Hip, floor work | Lena Ortiz done |
 | M30 | [Deep squat hold](mo-deepsquat.md) | `mo-deepsquat` | Hip, floor work | Lena Ortiz done |
+
+### MVP-7 — Phase D · Nia Brooks · defense playbook
+
+| # | Drill | id | Group | Coach | Clip |
+|---|---|---|---|---|---|
+| M31 | [Arrow slides](de-arrows.md) | `de-arrows` | React, no equipment | Nia Brooks | |
+| M32 | [Stance wall taps](de-walltap.md) | `de-walltap` | Stance, wall | Nia Brooks | |
+| M33 | [Lateral push slides](de-push.md) | `de-push` | Slide, space | Nia Brooks | |
+| M34 | [Paint pick-up slides](de-paint.md) | `de-paint` | Slide, cones | Nia Brooks | |
+| M35 | [Zig-zag slides](de-zigzag.md) | `de-zigzag` | Slide, court | Nia Brooks | |
