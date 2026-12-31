@@ -1,0 +1,20 @@
+{
+  "id": "mo-kneechest",
+  "title": "Knee to chest",
+  "status": "ready",
+  "video": "video.mp4",
+  "poster": "poster.jpg",
+  "coach": "lena-ortiz",
+  "durationSeconds": 8,
+  "aspectRatio": "9:16",
+  "width": 720,
+  "height": 1280,
+  "audio": "Quiet breathing and soft floor sounds, no music, no speech",
+  "cues": [
+    "Lie on your back.",
+    "Pull one knee to your chest.",
+    "Hold 5 seconds and relax. Switch."
+  ],
+  "notes": "Made in Muse on 2026-12-30. Supine, hands clasped around shin pulling one knee gently to chest, switches legs halfway, head/shoulders relaxed; fixed front three-quarter view, seated hand-on-ribs breath and soft nod finish.",
+  "source": "Muse, coach from content/coach/lena-ortiz/reference.webp"
+}
