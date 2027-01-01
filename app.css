@@ -821,6 +821,8 @@ button.schip{cursor:pointer}
 .ptile .uicon svg{width:28px;height:28px}
 .ptile b{font-size:16px;font-weight:600;line-height:1.2}
 .pt-sub{font-size:13px;color:var(--orange)}
+.ptile.soon b,.ptile.soon .uicon{opacity:.6}
+.ptile.soon .pt-sub{color:var(--mute)}
 .pt-coach{font-size:13px;color:var(--mute)}
 .ptile:last-child:nth-child(odd){grid-column:1/-1}
 .exart.ico{margin:-34px 0 -14px auto;width:132px;color:var(--orange-ink)}

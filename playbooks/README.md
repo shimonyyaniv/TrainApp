@@ -31,6 +31,10 @@ scripts/check-playbooks.mjs   checks all of this and writes the READMEs
 
 After any change run `node scripts/check-playbooks.mjs --write`. It stops on a missing source, an unknown tag, a duplicate id, two drills with the same icon, or benchmarks that are out of order.
 
+## When a practice opens
+`open` in `playbook.json` lists how many drills of each category need a coach clip before athletes can train the practice,
+for example `{ "slide": 3, "closeout": 2 }`. Until then it shows as "Coming soon". Leave `open` out and the practice is always open.
+
 ## A drill
 | Field | Meaning |
 |---|---|

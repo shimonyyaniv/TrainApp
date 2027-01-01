@@ -22,6 +22,13 @@ const fmtDate = iso => new Date(iso).toLocaleDateString(undefined, { month: 'sho
 const READY = [];
 const practice = sk => PRACTICES.find(p => p.id === sk);
 
+/* Only drills with a coach clip are offered, and a practice opens once its clips cover the kinds of drill in
+   its playbook's "open" list. Both follow content/drills/index.json, so new clips need no code change.
+   If that list could not be read (CLIPS is null), everything is offered. */
+const filmed = d => !CLIPS || CLIPS.has(d.id);
+const isOpen = sk => Object.entries(practice(sk)?.open || {}).every(([cat, n]) => drillsOf(sk).filter(d => d.cat === cat).length >= n);
+const openSks = () => READY.filter(isOpen);
+
 /* ---------- per-skill measurement ---------- */
 const cmToIn = cm => cm / 2.54;
 /* The two filmed tests need their own wording. Their benchmarks and level bars live in playbook.json.
@@ -73,7 +80,7 @@ function setupPractices() {
     S.eqv = 2; save();
   }
 }
-const curSk = () => READY.includes(U.sk) ? U.sk : (READY.includes(S.skill) ? S.skill : 'first-step');
+const curSk = () => READY.includes(U.sk) ? U.sk : (READY.includes(S.skill) && isOpen(S.skill) ? S.skill : 'first-step');
 const MX = (sk = curSk()) => MET[sk];
 const val = t => t.v ?? t.seconds;
 const testsOf = (sk = curSk()) => S.tests.filter(t => (t.skill || 'first-step') === sk);
@@ -228,14 +235,14 @@ function renderOnboarding() {
     });
     return;
   }
-  let pick = READY.includes(S.skill) ? S.skill : 'first-step';
+  let pick = READY.includes(S.skill) && isOpen(S.skill) ? S.skill : 'first-step';
   app.innerHTML = `<section class="ob">
     <div class="ob-body pad" style="padding-top:max(32px,env(safe-area-inset-top))">
       <h1>What do you want to work on, ${esc(S.name)}?</h1>
       <p class="lead">Pick where to start. You can switch any time.</p>
       <div class="skills" role="group" aria-label="Skills">
-        ${PRACTICE_GROUPS.map(g => `<h2 class="sk-group">${g.name}</h2>${g.practices.map(practice).map(p => `<button type="button" class="skill" data-id="${p.id}" aria-pressed="${p.id === pick}">
-          ${ICONS[p.icon]}<div><b>${p.name}</b><span>${p.desc}</span></div></button>`).join('')}`).join('')}
+        ${PRACTICE_GROUPS.map(g => `<h2 class="sk-group">${g.name}</h2>${g.practices.map(practice).map(p => `<button type="button" class="skill" data-id="${p.id}" aria-pressed="${p.id === pick}"${isOpen(p.id) ? '' : ' disabled'}>
+          ${ICONS[p.icon]}<div><b>${p.name}</b><span>${isOpen(p.id) ? p.desc : 'Coming soon'}</span></div></button>`).join('')}`).join('')}
       </div>
       <div class="spacer"></div>
       <div class="dots" aria-hidden="true"><i></i><i class="on"></i></div>
@@ -365,7 +372,7 @@ function skillCard(sk) {
 const levelText = sk => { const lv = S.skillLv?.[sk]; return lv ? (lv.due ? 'Bar test due' : tierName(lv.tier, sk)) : 'Not tested yet'; };
 
 /* home: switch today's practice without leaving the page */
-const practiceSwitch = () => `<nav class="pswitch" aria-label="Choose a practice">${READY.map(sk => `<button data-act="pick" data-sk="${sk}" aria-pressed="${sk === curSk()}">${ICONS[practice(sk).icon]}<span>${esc(practice(sk).tab)}</span></button>`).join('')}</nav>`;
+const practiceSwitch = () => `<nav class="pswitch" aria-label="Choose a practice">${openSks().map(sk => `<button data-act="pick" data-sk="${sk}" aria-pressed="${sk === curSk()}">${ICONS[practice(sk).icon]}<span>${esc(practice(sk).tab)}</span></button>`).join('')}</nav>`;
 
 /* the head coach's pick for today, from simple load rules (see content/coach/sam-whitaker/prompt.md):
    no hard legs the day after hard legs, two hard leg days a week, then the practice left alone the longest */
@@ -377,7 +384,7 @@ function headPick() {
   const light = recent || hard.length >= 2;
   const doneToday = new Set(log.filter(w => dayKey(w.at) === tk).map(w => w.sk));
   const last = sk => Math.max(0, ...log.filter(w => w.sk === sk).map(w => +w.at));
-  const pool = READY.filter(sk => !doneToday.has(sk) && !(light && hardLegs(sk)));
+  const pool = openSks().filter(sk => !doneToday.has(sk) && !(light && hardLegs(sk)));
   if (!pool.length) return null;
   const sk = pool.reduce((a, b) => last(b) < last(a) ? b : a), days = Math.round((new Date(tk) - new Date(dayKey(new Date(last(sk))))) / DAY_MS);
   const why = recent ? 'Your legs worked hard, so go lighter next.'
@@ -394,13 +401,13 @@ function headPickRow() {
 /* Practices tab: every practice, grouped by what it builds */
 function practiceTile(sk) {
   const p = practice(sk), c = coachForSkill(sk);
-  return `<button class="ptile" data-act="p-open" data-sk="${sk}">
-      <span class="uicon">${ICONS[p.icon]}</span><b>${esc(p.name)}</b><span class="pt-sub">${esc(levelText(sk))}</span>${c ? `<span class="pt-coach">${esc(coachName(c))}</span>` : ''}</button>`;
+  return `<button class="ptile${isOpen(sk) ? '' : ' soon'}" data-act="p-open" data-sk="${sk}">
+      <span class="uicon">${ICONS[p.icon]}</span><b>${esc(p.name)}</b><span class="pt-sub">${esc(isOpen(sk) ? levelText(sk) : 'Coming soon')}</span>${c ? `<span class="pt-coach">${esc(coachName(c))}</span>` : ''}</button>`;
 }
 const practiceLibrary = () => `<section class="pad ptab">${PRACTICE_GROUPS.map(g => `<h2 class="pt-group">${esc(g.name)}</h2><div class="ptiles">${g.practices.map(practiceTile).join('')}</div>`).join('')}</section>`;
 
 /* one practice: what it is for, the coach, the level, and its whole drill library */
-const drillsOf = sk => DRILLS.filter(d => d.cat !== 'gameday' && d.goals.includes(sk));
+const drillsOf = sk => DRILLS.filter(d => d.cat !== 'gameday' && d.goals.includes(sk) && filmed(d));
 const dots = n => `<i class="ddots" role="img" aria-label="${DIFF_NAME[n]}">${[1, 2, 3, 4, 5].map(k => `<s class="${k <= n ? 'on' : ''}"></s>`).join('')}</i>`;
 function drillRows() {
   const sk = curSk(), have = new Set(S.equip || []);
@@ -411,19 +418,22 @@ function drillRows() {
       || '<div class="empty">No drills match. Try another filter.</div>'}`;
 }
 function renderPractice() {
-  const sk = curSk(), p = practice(sk), m = MX(), c = coachForSkill(sk), cats = [...new Set(drillsOf(sk).map(catName))];
+  const sk = curSk(), p = practice(sk), m = MX(), c = coachForSkill(sk), open = isOpen(sk), cats = [...new Set(drillsOf(sk).map(catName))];
+  const more = DRILLS.some(d => d.goals.includes(sk) && !filmed(d));
   $('#app').innerHTML = bar(p.name) + `
     <section class="pad prpage">
       <div class="prhero"><span class="prart">${ICONS[p.icon]}</span><p>${esc(p.goal)}</p>
-        <div class="exbtns"><button class="btn ink" data-act="t-start" data-sk="${sk}">Start workout</button>
-          <button class="btn outline" data-act="measure" data-sk="${sk}">${ICONS.stopwatch}Measure</button></div></div>
+        ${open ? `<div class="exbtns"><button class="btn ink" data-act="t-start" data-sk="${sk}">Start workout</button>
+          <button class="btn outline" data-act="measure" data-sk="${sk}">${ICONS.stopwatch}Measure</button></div>`
+          : '<div class="minibanner"><b>Workouts coming soon</b><span>We are still filming the drills for this one.</span></div>'}</div>
       ${c ? coachRow(c) : ''}
     </section>
-    ${levelBar(sk)}
+    ${open || testsOf(sk).length ? levelBar(sk) : ''}
     <section class="pad prpage">
       <div class="prfacts"><div><span>Each week</span><b>${esc(p.dose.perWeek)}</b></div><div><span>Test</span><b>${esc(m.entry ? m.measureTitle : m.kick)}</b></div></div>
       ${p.dose.notes ? `<p class="muted">${esc(p.dose.notes)}</p>` : ''}
-      <h2>Drills</h2>
+      <h2>${open ? 'Drills' : 'Drills you can watch now'}</h2>
+      ${more && open ? '<p class="muted">More drills are added as their coach videos are ready.</p>' : ''}
       <div class="pcats" role="group" aria-label="Filter drills">
         ${S.equip ? `<button class="chip" data-act="p-fit" aria-pressed="${!!U.pfit}">Fits my gear</button>` : ''}
         ${cats.map(k => `<button class="chip" data-act="p-cat" data-c="${esc(k)}" aria-pressed="${U.pcat === k}">${esc(k)}</button>`).join('')}</div>
@@ -465,8 +475,11 @@ const TABS = [['training', 'Today'], ['practices', 'Practices'], ['coaches', 'Co
 function renderHome() {
   checkLevels();
   checkBadges();
-  const did = activeDays().has(todayKey()), m = MX();
   const tab = TABS.some(t => t[0] === U.tab) ? U.tab : 'training';
+  /* a practice that is not open yet can't be today's; Results keeps it if it has measurements */
+  const resultSks = READY.filter(sk => isOpen(sk) || testsOf(sk).length);
+  if (!(tab === 'results' ? resultSks : openSks()).includes(curSk())) U.sk = null;
+  const did = activeDays().has(todayKey()), m = MX();
   const header = tab === 'training'
     ? `<header class="top pad"><span class="brand"><span class="logo">${ICONS.bolt}</span>TrainApp</span>
       <button class="iconbtn round" data-act="settings" aria-label="Settings">${ICONS.gear}</button></header>`
@@ -489,7 +502,7 @@ function renderHome() {
     <section class="section pad stack">${weekStrip()}</section>`;
   const ts = testsOf();
   const results = `
-    <div class="pad"><div class="skilltabs" role="tablist">${READY.map(sk => `<button role="tab" data-act="r-sk" data-sk="${sk}" aria-selected="${sk === curSk()}">${esc(practice(sk).tab)}</button>`).join('')}</div></div>
+    <div class="pad"><div class="skilltabs" role="tablist">${resultSks.map(sk => `<button role="tab" data-act="r-sk" data-sk="${sk}" aria-selected="${sk === curSk()}">${esc(practice(sk).tab)}</button>`).join('')}</div></div>
     <section class="pad"><div class="rcard">${resultsCard()}</div></section>
     ${ts.length ? `<section class="section pad"><h2>All measurements</h2>${history()}</section>` : ''}
     ${benchSection()}
@@ -722,7 +735,7 @@ function lastActive(sk) {
 function checkLevels() {
   S.skillLv = S.skillLv || {};
   let dirty = false;
-  READY.forEach(sk => {
+  openSks().forEach(sk => {
     const ts = testsOf(sk), lv = S.skillLv[sk];
     if (!lv && ts.length) { S.skillLv[sk] = { tier: tierFor(bestOf(ts.map(val), sk), sk), at: ts[ts.length - 1].at }; dirty = true; return; }
     const last = lastActive(sk);
@@ -1415,7 +1428,7 @@ function buildSession(equip) {
   const have = new Set(equip), used = new Set(), plan = [];
   const ready = S.workouts.filter(w => (w.skill || 'first-step') === curSk()).length >= HARD_AFTER;
   const heavy = t => t && (t.supervise || t.difficulty === 5 || (t.difficulty === 4 && t.impact === 'high'));
-  const fits = d => d.goals.includes(curSk()) && d.equip.every(e => have.has(e)) && (ready || !heavy(d.tags));
+  const fits = d => filmed(d) && d.goals.includes(curSk()) && d.equip.every(e => have.has(e)) && (ready || !heavy(d.tags));
   // when each drill was last done (session index); never done = -1. Picking the oldest keeps sessions different.
   const last = {};
   S.workouts.forEach((w, i) => (w.drills || []).forEach(x => { last[x.id] = i; }));
@@ -1434,6 +1447,8 @@ function buildSession(equip) {
   const room = () => mains < maxMain && planSec(plan) < targetSec() - 180;
   for (const c of shuffle(MAINS)) if (room() && pick([c])) mains++;
   while (room() && pick(MAINS)) mains++;
+  // while clips are few, a fuller session matters more than saving drills for next time
+  while (planSec(plan) < targetSec() * 0.7 && pick(MAINS)) mains++;
   // some kinds of drill belong at the end, such as core work after the big lifts
   const finish = practice(curSk()).session?.finish || [], late = p => finish.includes(drillById(p.id).cat);
   return [...plan.filter(p => !late(p)), ...plan.filter(late)];
@@ -1668,7 +1683,7 @@ const coachForSkill = sk => COACHES.find(c => (c.goals || []).includes(sk));
 /* in a skill session the coach of that skill; on game day the first coach whose goals the drill has */
 const coachForDrill = d => U.mode === 'gameday' ? COACHES.find(c => (c.goals || []).some(g => d.goals.includes(g)))
   : (d.goals.includes(curSk()) ? coachForSkill(curSk()) : null);
-const coachDrills = c => DRILLS.filter(d => d.cat !== 'gameday' && d.goals.some(g => (c.goals || []).includes(g)));
+const coachDrills = c => DRILLS.filter(d => d.cat !== 'gameday' && filmed(d) && d.goals.some(g => (c.goals || []).includes(g)));
 const coachName = c => `Coach ${c.name}`;
 function coachChip(d) {
   const c = coachForDrill(d); if (!c) return '';
@@ -1683,7 +1698,7 @@ function staffSection() {
   return `<section class="pad staffs">
     ${h ? `<button class="hcard" data-act="c-open" data-id="${esc(h.id)}">${face(h)}<span class="bc-txt"><small>Your head coach</small><b>${esc(coachName(h))}</b><em>“${esc(h.motto)}”</em></span>${NEXT}</button>` : ''}
     ${COACHES.filter(c => !c.head).map(c => `<div class="staff">${coachRow(c)}
-      ${READY.filter(sk => c.goals.includes(sk)).map(sk => `<button class="staff-pr" data-act="p-open" data-sk="${sk}"><span>${esc(practice(sk).name)}</span><b>${esc(levelText(sk))}</b></button>`).join('')}</div>`).join('')}</section>`;
+      ${READY.filter(sk => c.goals.includes(sk)).map(sk => `<button class="staff-pr" data-act="p-open" data-sk="${sk}"><span>${esc(practice(sk).name)}</span><b>${esc(isOpen(sk) ? levelText(sk) : 'Coming soon')}</b></button>`).join('')}</div>`).join('')}</section>`;
 }
 function openCoach(id, then) { U.coach = id; U.coachThen = then; S.coachMet = { ...(S.coachMet || {}), [id]: new Date().toISOString() }; save(); U.view = 'coach'; render(); scrollTo(0, 0); }
 /* first session of a practice: meet the coach before the briefing */

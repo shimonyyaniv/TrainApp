@@ -20,8 +20,8 @@ content/drills/
 
 ## Adding a drill's media
 1. Make `content/drills/<id>/` with `drill.json`, `poster.jpg` and `video.mp4`.
-2. Add the id to `index.json`.
-3. Set `status` to `ready`.
+2. Set `status` to `ready`.
+3. Add the id to `index.json`. The app offers a drill only once it is listed here, so add it last.
 4. Keep clips short (around 8 s, 720×1280, H.264, no audio track needed, under about 3 MB).
 
 ## Offline

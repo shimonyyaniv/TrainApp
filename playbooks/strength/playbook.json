@@ -16,6 +16,7 @@
     "core": "Core",
     "carry": "Carry"
   },
+  "open": {"warmup": 2, "squat": 1, "hinge": 2, "single": 1, "push": 1, "pull": 1, "core": 2},
   "dose": {
     "perWeek": "2 times, 3 at most, never on back-to-back days",
     "minutes": 25,
