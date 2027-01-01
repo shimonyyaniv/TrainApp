@@ -1560,7 +1560,8 @@ fetch(COACH_DIR + 'index.json').then(r => r.ok ? r.json() : { coaches: [] })
   .then(ix => Promise.all((ix.coaches || []).map(id => fetch(`${COACH_DIR}${id}/coach.json`).then(r => r.ok ? r.json() : null).then(c => {
     if (!c) return;
     const f = n => n ? `${COACH_DIR}${id}/${n}` : null, it = c.intro || {};
-    return { ...c, id, avatar: f(c.avatar), image: f(c.image), video: it.status === 'ready' ? f(it.video) : null, poster: f(it.poster), secs: it.durationSeconds };
+    return { ...c, id, avatar: f(c.avatar), image: f(c.image), video: it.status === 'ready' ? f(it.video) : null, poster: f(it.poster), secs: it.durationSeconds,
+      talk: c.motivation?.status === 'ready' ? { video: f(c.motivation.video), poster: f(c.motivation.poster), secs: c.motivation.durationSeconds } : null };
   }).catch(() => null))))
   .then(list => { COACHES.push(...list.filter(Boolean)); if (!S.headCoach) { S.headCoach = COACHES.find(c => c.head)?.id || null; save(); }
     if (READY.length && S.name && S.skill && (!U.view || U.view === 'brief' || U.view === 'coach')) render(); }).catch(() => {});
@@ -1614,6 +1615,9 @@ function renderCoach() {
     </div>
     <div class="pad cp-body">
       ${c.motto ? `<blockquote class="cp-motto">“${esc(c.motto.replace(/^"|"$/g, ''))}”</blockquote>` : ''}
+      ${c.talk ? `<div class="cp-sec" id="c-talk"><h3>Before you train${c.talk.secs ? ` <small>${c.talk.secs} s</small>` : ''}</h3>
+        <video class="cp-talk" src="${esc(c.talk.video)}" poster="${esc(c.talk.poster || '')}" controls playsinline preload="none" aria-label="${esc(coachName(c))} gives a motivation talk"
+          onplay="document.querySelector('#c-vid')?.pause()" onerror="this.parentNode.remove()"></video></div>` : ''}
       ${c.story?.length ? `<div class="cp-sec"><h3>${their[0].toUpperCase() + their.slice(1)} story</h3>${c.story.map(s => `<p>${esc(s)}</p>`).join('')}</div>` : ''}
       ${c.expertise?.length ? `<div class="cp-chips">${c.expertise.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
       ${c.head ? staffSection() : ''}
