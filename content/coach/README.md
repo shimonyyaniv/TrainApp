@@ -6,11 +6,11 @@ Every coach is a fictional AI character with a look, a voice and an area of the 
 | Coach | Role | Practices | Look and clips | Prompt | Images |
 |---|---|---|---|---|---|
 | Dani Ross | Burst and speed | First step, Speed and agility | [profile](dani-ross.md) | [prompt](dani-ross/prompt.md) | ready |
-| Maya Cole | Jump and strength | Jump High, Strength | [profile](maya-cole.md) | [prompt](maya-cole/prompt.md) | needed |
-| Theo Banks | Conditioning | Conditioning | [profile](theo-banks.md) | [prompt](theo-banks/prompt.md) | needed |
-| Lena Ortiz | Mobility and injury prevention | Mobility and recovery, Injury prevention | [profile](lena-ortiz.md) | [prompt](lena-ortiz/prompt.md) | needed |
-| Nia Brooks | Defense | Defensive slides | [profile](nia-brooks.md) | [prompt](nia-brooks/prompt.md) | needed |
-| Sam Whitaker | Head coach | Plans the week, leads the staff | [profile](sam-whitaker.md) | [prompt](sam-whitaker/prompt.md) | needed |
+| Maya Cole | Jump and strength | Jump High, Strength | [profile](maya-cole.md) | [prompt](maya-cole/prompt.md) | ready |
+| Theo Banks | Conditioning | Conditioning | [profile](theo-banks.md) | [prompt](theo-banks/prompt.md) | ready |
+| Lena Ortiz | Mobility and injury prevention | Mobility and recovery, Injury prevention | [profile](lena-ortiz.md) | [prompt](lena-ortiz/prompt.md) | ready |
+| Nia Brooks | Defense | Defensive slides | [profile](nia-brooks.md) | [prompt](nia-brooks/prompt.md) | ready |
+| Sam Whitaker | Head coach | Plans the week, leads the staff | [profile](sam-whitaker.md) | [prompt](sam-whitaker/prompt.md) | ready |
 
 Profile files (`<slug>.md`) hold the look, story, personality, signature, the reference image prompt and the intro script.
 When you generate an image or clip, use that coach's profile and reference, never another coach's.
@@ -52,6 +52,8 @@ content/coach/
   athletes meet the coach the first time they start a session for that skill.
 - `intro.status`: `ready` plays `intro.mp4` (muted autoplay, tap for sound, plays once).
   Anything else shows `intro-poster.jpg` if it exists, else `still.jpg`.
+- `motivation` (optional): a longer talk to camera, same fields as `intro`. `ready` shows it as "Before you train" on the
+  coach's page, with normal video controls and sound. It loads only when tapped.
 
 ### Delivering an intro clip
 1. Put `intro.mp4` and `intro-poster.jpg` in `content/coach/<slug>/`.
