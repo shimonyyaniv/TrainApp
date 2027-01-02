@@ -15,6 +15,7 @@
     "ankle": "Ankles",
     "trunk": "Core and hips"
   },
+  "open": {"warmup": 2, "balance": 1, "land": 2, "ankle": 1, "hamgroin": 1, "knee": 2, "trunk": 1},
   "dose": {
     "perWeek": "2 to 3 times, all season",
     "minutes": 15,

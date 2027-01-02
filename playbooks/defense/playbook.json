@@ -22,6 +22,7 @@
     "brake": "Stopping",
     "shuttle": "Shuttles"
   },
+  "open": {"slide": 3, "closeout": 2, "react": 1},
   "dose": {
     "perWeek": "1 to 2 times",
     "minutes": 20,

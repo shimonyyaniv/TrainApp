@@ -21,6 +21,19 @@ Written 25 December 2026. Covers every remaining drill clip, the Dani Ross motiv
 | Base generations (drills 268 + motivation 2 + intros 5) | 275 |
 | **Chunks / sessions (5 clips + 1 buffer each)** | **58** |
 
+## Launch order (1 Jan 2027): do these first
+
+Yaniv is launching the app with the clips we have. The app now offers only drills with a clip, and three practices show as "Coming soon"
+until their clips cover the basics. When the weekly video limit resets, make these chunks first, in this order. Each practice opens
+by itself once its clips are in `content/drills/index.json`. This replaces the rest of the MVP order; go back to Chunk 19 afterwards
+and skip the drills already done here.
+
+- Launch-1 · Nia Brooks (defense), opens Defensive slides: `de-push`, `de-paint`, `de-arrows` (prompts exist), `de-chop`, `de-csb` (write the prompts first). `de-walltap` and `de-zigzag` from MVP-7 move to after Launch-5.
+- Launch-2 · Lena Ortiz (prevention): `pr-hipout`, `pr-stand`, `pr-skate`, `pr-latjump`, `pr-marble`
+- Launch-3 · Lena Ortiz (prevention), opens Injury prevention: `pr-adduct`, `pr-toesquat`, `pr-3dlunge`, `pr-clam`, `pr-plankleg`
+- Launch-4 · Maya Cole (strength): `st-airsquat`, `st-bridge`, `st-goblet`, `st-slrdl`, `st-rdl`
+- Launch-5 · Maya Cole (strength), opens Strength: `st-revlunge`, `st-pushup`, `st-dbrow`, `st-plank`, `st-deadbug`
+
 ## MVP order (29 Dec 2026)
 
 Pulled forward by Yaniv's approval on 29 December 2026. These 7 chunks run first, before the original order resumes at Chunk 19 afterwards. They are pulled forward from plan chunks 21, 31–32, 38–39, 53–54.

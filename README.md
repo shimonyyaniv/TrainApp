@@ -49,6 +49,12 @@ Design: see [DESIGN.md](DESIGN.md) (the "Night" design system: dark, lime accent
   No rating or level changes; it counts toward the streak. The parts of the game and their drills are set per sport
   in `SPORTS` (`drills.js`), so a new sport brings its own list.
 
+## What is open for the first launch
+The app offers only drills that have a coach clip, which means the ids in `content/drills/index.json`. A practice with too few
+clips for a proper session shows as "Coming soon". Adding a clip adds its drill, and opens the practice once the clips cover
+the `open` list in its `playbook.json`, with no code change. Nothing is removed from the library.
+`node scripts/check-playbooks.mjs` prints which practices are open and what the others still need.
+
 ## Practice library (`playbooks/`)
 268 drills in 8 practices, plus 9 drills just for the game day warm-up in `drills.js`. Each drill has a category, tags (difficulty,
 effort, impact, body parts, equipment and more), three how-to steps, 3 levels, an icon and a source. Descriptions are our own words.

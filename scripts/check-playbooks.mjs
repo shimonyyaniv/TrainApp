@@ -93,6 +93,15 @@ for (const d of all) {
   seenIcon[key] = at;
 }
 
+/* ---------- coach clips: the app offers exactly the drills listed in index.json ---------- */
+const clips = new Set(json('content/drills/index.json').drills);
+for (const id of clips) {
+  const dir = `content/drills/${id}`, m = existsSync(join(ROOT, `${dir}/drill.json`)) ? json(`${dir}/drill.json`) : {};
+  need(seenId[id], `${dir}: no drill has this id`);
+  need(m.status === 'ready' && m.video && existsSync(join(ROOT, `${dir}/${m.video}`)), `${dir}: listed in index.json without a ready clip`);
+}
+const missing = ({ id, book }) => Object.entries(book.open || {}).map(([cat, n]) => [cat, n - all.filter(d => d.cat === cat && d.goals.includes(id) && clips.has(d.id)).length]).filter(([, n]) => n > 0);
+
 /* ---------- playbooks ---------- */
 for (const { id, book: b, drills } of books) {
   const at = `playbooks/${id}`, m = b.measure, tiers = b.tiers || SPORTS.basketball.tiers, bars = m.barsIn || m.bars;
@@ -101,6 +110,7 @@ for (const { id, book: b, drills } of books) {
   need(coaches[b.coach]?.goals.includes(id), `${at}: coach "${b.coach}" does not list this practice in goals`);
   need(use.length >= MIN_DRILLS, `${at}: only ${use.length} drills, needs ${MIN_DRILLS}`);
   for (const d of drills) need(b.cats[d.cat], `${at}: category "${d.cat}" of ${d.id} has no name in cats`);
+  for (const [cat, n] of Object.entries(b.open || {})) need(use.filter(d => d.cat === cat).length >= n, `${at}: open asks for ${n} "${cat}" drills, more than there are`);
   need(bars.length === tiers.length, `${at}: ${bars.length} level bars for ${tiers.length} levels`);
   need(bars.every((v, i) => !i || (m.better === 'lower' ? v < bars[i - 1] : v > bars[i - 1])), `${at}: level bars must get harder every step`);
   need(m.evidence && m.benchNote, `${at}: say where the benchmarks come from (evidence, benchNote)`);
@@ -168,3 +178,4 @@ for (const b of books) {
 const count = {};
 all.forEach(d => { count[d.source.match] = (count[d.source.match] || 0) + 1; });
 console.log(`${books.length} practices, ${all.length} drills, ${Object.keys(coaches).length} coaches. Sources: ${Object.entries(count).map(([k, v]) => `${v} ${k}`).join(', ')}.`);
+console.log(books.map(b => { const m = missing(b), n = all.filter(d => d.goals.includes(b.id) && clips.has(d.id)).length; return `${b.id}: ${n} clips, ${m.length ? `coming soon, still needs ${m.map(([c, x]) => `${x} ${c}`).join(', ')}` : 'open'}`; }).join('\n'));
